@@ -4,38 +4,42 @@
    --------------------------------------------------------------------------- */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Surfaces (dark-first; lighter values swappable via prefers-color-scheme) */
-  --bg-canvas: #07090d;
-  --bg-surface: #0d1117;
-  --bg-surface-muted: #131923;
-  --bg-elevated: #1a2230;
-  --bg-overlay: rgba(7, 9, 13, 0.72);
+  /* Core Palette - Light Mode (Modern Corporate) */
+  --bg-canvas: #fbf8fa;
+  --bg-surface: #ffffff;
+
+  /* Tiered Surfaces (Light) */
+  --surface-container-lowest: #f1f5f9;
+  --surface-container-low: #f8fafc;
+  --surface-container: #fbf8fa;
+  --surface-container-high: #ffffff;
+  --surface-container-highest: #ffffff;
 
   /* Borders + dividers */
-  --border-subtle: #1f2733;
-  --border-strong: #2d3845;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
 
   /* Text hierarchy */
-  --fg-primary: #e6edf3;
-  --fg-secondary: #9aa6b2;
-  --fg-tertiary: #6b7785;
-  --fg-disabled: #444c56;
+  --fg-primary: #1b1b1d;
+  --fg-secondary: #4b5563;
+  --fg-tertiary: #6b7280;
+  --fg-disabled: #9ca3af;
 
   /* Foreground on accent */
-  --fg-on-primary: #07090d;
+  --fg-on-primary: #ffffff;
 
-  /* Accent (calm, technical — not neon) */
-  --accent: #6aa3ff;
-  --accent-hover: #80b1ff;
-  --accent-active: #5187e8;
-  --accent-muted: rgba(106, 163, 255, 0.12);
+  /* Accent (Intel-Blue) */
+  --accent: #2170e4;
+  --accent-hover: #1a5bb8;
+  --accent-active: #154a9a;
+  --accent-muted: rgba(33, 112, 228, 0.12);
 
   /* Semantic */
-  --success: #57c08f;
-  --warning: #e0a458;
-  --danger: #e06b6b;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
 
   /* Sizing */
   --radius-xs: 4px;
@@ -44,7 +48,7 @@
   --radius-lg: 14px;
   --radius-xl: 20px;
 
-  /* Spacing scale (4-px base; matches Tailwind spacing roughly) */
+  /* Spacing scale (4-px base) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -76,40 +80,88 @@
   --leading-relaxed: 1.7;
 
   /* Effects */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.2);
 
   --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent);
   --transition-fast: 120ms ease;
   --transition-base: 200ms ease;
 }
 
-/* Optional light scheme — kept as a courtesy. App ships dark. */
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root {
-    color-scheme: light;
-    --bg-canvas: #f7f8fa;
-    --bg-surface: #ffffff;
-    --bg-surface-muted: #f1f3f6;
-    --bg-elevated: #ffffff;
-    --bg-overlay: rgba(255, 255, 255, 0.72);
+    color-scheme: dark;
 
-    --border-subtle: #e5e8ec;
-    --border-strong: #cdd3da;
+    /* Core Palette - Dark Mode (Deep Slate) */
+    --bg-canvas: #0f172a;
+    --bg-surface: #1e293b;
 
-    --fg-primary: #0a0f14;
-    --fg-secondary: #4b5563;
-    --fg-tertiary: #6b7280;
-    --fg-disabled: #b3b8bf;
+    /* Tiered Surfaces (Dark) */
+    --surface-container-lowest: #0b1221;
+    --surface-container-low: #0f172a;
+    --surface-container: #1e293b;
+    --surface-container-high: #334155;
+    --surface-container-highest: #475569;
 
-    --fg-on-primary: #ffffff;
+    /* Borders + dividers */
+    --border-subtle: #1e293b;
+    --border-strong: #334155;
 
-    --accent: #2c5fd9;
-    --accent-hover: #3b6fe0;
-    --accent-active: #214cba;
-    --accent-muted: rgba(44, 95, 217, 0.12);
+    /* Text hierarchy */
+    --fg-primary: #e2e8f0;
+    --fg-secondary: #94a3b8;
+    --fg-tertiary: #64748b;
+    --fg-disabled: #475569;
+
+    /* Foreground on accent */
+    --fg-on-primary: #0f172a;
+
+    /* Accent (High-Vib Blue) */
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --accent-active: #3b82f6;
+    --accent-muted: rgba(96, 165, 250, 0.12);
+
+    /* Semantic */
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #f87171;
+
+    /* Effects */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
   }
+}
+
+/* Support for manual .dark class toggle */
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #0f172a;
+  --bg-surface: #1e293b;
+  --surface-container-lowest: #0b1221;
+  --surface-container-low: #0f172a;
+  --surface-container: #1e293b;
+  --surface-container-high: #334155;
+  --surface-container-highest: #475569;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --fg-primary: #e2e8f0;
+  --fg-secondary: #94a3b8;
+  --fg-tertiary: #64748b;
+  --fg-disabled: #475569;
+  --fg-on-primary: #0f172a;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-active: #3b82f6;
+  --accent-muted: rgba(96, 165, 250, 0.12);
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
 /* Reset + base */
