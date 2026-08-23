@@ -12,7 +12,7 @@ This document tracks the incremental implementation of the "Modern-Corporate" re
 
 ### Phase 1: Foundation (Tokens & Globals)
 - [x] Global Color Tokens (Light & Dark)
-- [ ] Typography System (Hanken Grotesk & Source Serif 4)
+- [x] Typography System (Hanken Grotesk & Source Serif 4)
 - [ ] Layout Constraints (Grid & Max-Widths)
 - [ ] Global Spacing Scale
 

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Hanken_Grotesk, Source_Serif_4, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ReticleDev } from "./reticle-dev";
 import { AuthProvider } from "@/lib/context/AuthContext";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const hankenGrotesk = Hanken_Grotesk({
+  variable: "--font-ui",
+  subsets: ["latin"],
+});
+
+const sourceSerif4 = Source_Serif_4({
+  variable: "--font-reading",
   subsets: ["latin"],
 });
 
@@ -21,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${hankenGrotesk.variable} ${sourceSerif4.variable} ${geistMono.variable}`}>
       <body>
         <AuthProvider>{children}</AuthProvider>
         {process.env.NODE_ENV === "development" ? <ReticleDev /> : null}
