@@ -60,6 +60,14 @@
   --space-12: 48px;
   --space-16: 64px;
 
+  /* Layout Constraints & Spacing Aliases */
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --gutter: 24px;
+  --max-content-width: 1200px;
+  --sidebar-width: 280px;
+
   /* Typography */
   --font-ui: var(--font-ui), -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
