@@ -1,0 +1,29 @@
+.input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  color: var(--fg-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--fg-tertiary);
+}
+
+.input:focus {
+  border-color: var(--intelligence-blue);
+  box-shadow: 0 0 0 2px var(--accent-muted);
+}
+
+.input:disabled {
+  background: var(--surface-container-lowest);
+  color: var(--fg-disabled);
+  cursor: not-allowed;
+}
