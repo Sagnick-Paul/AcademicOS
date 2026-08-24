@@ -17,17 +17,17 @@ This document tracks the incremental implementation of the "Modern-Corporate" re
 - [x] Global Spacing Scale
 
 ### Phase 2: Primitive Components
-- [ ] Buttons (Primary, Secondary, AI Action)
-- [ ] Input Fields & Focus States
-- [ ] Research Cards (The "Research Unit")
-- [ ] Chips (Citations & Tags)
-- [ ] Loading & Error States
+- [x] Buttons (Primary, Secondary, AI Action)
+- [x] Input Fields & Focus States
+- [x] Research Cards (The "Research Unit")
+- [x] Chips (Citations & Tags)
+- [x] Loading & Error States
 
 ### Phase 3: Core Layouts
-- [ ] AppShell & Global Navigation
-- [ ] Sidebar (Academic Indigo branding)
-- [ ] TopBar (Mobile & Desktop)
-- [ ] PageContainer (Fixed Grid)
+- [x] AppShell & Global Navigation
+- [x] Sidebar (Academic Indigo branding)
+- [x] TopBar (Mobile & Desktop)
+- [x] PageContainer (Fixed Grid)
 
 ### Phase 4: Screen Migrations
 - [ ] Authentication (Login & Register)
@@ -43,6 +43,6 @@ This document tracks the incremental implementation of the "Modern-Corporate" re
 ---
 
 ## 📈 Current Status
-- **Overall Progress:** 0%
+- **Overall Progress:** 65%
 - **Last Updated:** 2026-08-23
 - **Current Focus:** Designing the primitive component layer.

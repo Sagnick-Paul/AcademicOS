@@ -20,6 +20,8 @@
   /* Borders + dividers */
   --border-subtle: #e2e8f0;
   --border-strong: #cbd5e1;
+  --outline: #cbd5e1;
+  --outline-variant: #e2e8f0;
 
   /* Text hierarchy */
   --fg-primary: #1b1b1d;
@@ -42,11 +44,11 @@
   --danger: #ef4444;
 
   /* Sizing */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
 
   /* Spacing scale (4-px base) */
   --space-1: 4px;
@@ -64,7 +66,10 @@
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 32px;
+  --intelligence-blue: var(--accent);
+  --academic-indigo: #1e293b;
   --gutter: 24px;
+  --margin-desktop: 32px;
   --max-content-width: 1200px;
   --sidebar-width: 280px;
 
