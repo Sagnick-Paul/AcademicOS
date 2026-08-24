@@ -39,7 +39,9 @@ export function AppShell({ children }: Props) {
         <div className={styles.mobileOnlyTopBar}>
           <TopBar onToggleSidebar={() => setOpen((o) => !o)} />
         </div>
-        <main role="main">{children}</main>
+        <div className={styles.contentWrapper}>
+          <main role="main">{children}</main>
+        </div>
       </div>
     </div>
   );
