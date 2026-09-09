@@ -1,0 +1,310 @@
+"use client";
+
+import React, { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+export default function ChatPage() {
+  const router = useRouter();
+  const [input, setInput] = useState("");
+  const [messages, setMessages] = useState([
+    {
+      role: "assistant",
+      content: "Hello! I'm your Academic AI. I have access to your documents and courses. What would you like to study or research today?",
+      timestamp: "10:00 AM"
+    }
+  ]);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
+  const handleSendMessage = () => {
+    if (!input.trim()) return;
+
+    // User Message
+    const userMsg = {
+      role: "user",
+      content: input,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+
+    setMessages((prev) => [...prev, userMsg]);
+    setInput("");
+
+    // Mock AI Response
+    setTimeout(() => {
+      const aiMsg = {
+        role: "assistant",
+        content: "I'm currently in 'Visual-Only' mode. Once we connect the API, I'll be able to retrieve actual information from your documents to answer this!",
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      setMessages((prev) => [...prev, aiMsg]);
+    }, 1000);
+  };
+
+  const navItems = [
+    { label: "Dashboard", path: "/dashboard" },
+    { label: "Courses", path: "/courses" },
+    { label: "Documents", path: "/documents" },
+    { label: "Chat", path: "/chat" },
+  ];
+
+  return (
+    <div style={{
+      display: "flex",
+      height: "100vh",
+      width: "100vw",
+      backgroundColor: "#f0f2f5",
+      fontFamily: "sans-serif",
+      margin: 0,
+      padding: 0,
+      overflow: "hidden"
+    }}>
+      {/* Sidebar */}
+      <div style={{
+        width: "260px",
+        backgroundColor: "#1a1f2e", // Deep Corporate Navy
+        color: "white",
+        display: "flex",
+        flexDirection: "column",
+        padding: "24px 0",
+        flexShrink: 0
+      }}>
+        {/* Logo Area */}
+        <div style={{
+          padding: "0 24px 32px 24px",
+          fontSize: "20px",
+          fontWeight: "bold",
+          letterSpacing: "-0.5px",
+          color: "#fff"
+        }}>
+          AcademicOS
+        </div>
+
+        {/* Nav Links */}
+        <nav style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+          {navItems.map((item) => (
+            <div
+              key={item.label}
+              onClick={() => router.push(item.path)}
+              style={{
+                padding: "12px 24px",
+                fontSize: "14px",
+                fontWeight: "500",
+                cursor: "pointer",
+                color: item.label === "Chat" ? "#fff" : "#94a3b8",
+                backgroundColor: item.label === "Chat" ? "rgba(255,255,255,0.1)" : "transparent",
+                transition: "all 0.2s"
+              }}>
+              {item.label}
+            </div>
+          ))}
+        </nav>
+      </div>
+
+      {/* Main Area */}
+      <div style={{
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
+        overflow: "hidden"
+      }}>
+        {/* TOP BAR */}
+        <div style={{
+          height: "64px",
+          backgroundColor: "white",
+          borderBottom: "1px solid #e2e8f0",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "0 32px",
+          flexShrink: 0
+        }}>
+          <div style={{
+            fontSize: "18px",
+            fontWeight: "600",
+            color: "#1a1a1a"
+          }}>
+            Academic AI Chat
+          </div>
+
+          <div style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "12px"
+          }}>
+            <div style={{ textAlign: "right" }}>
+              <div style={{ fontSize: "14px", fontWeight: "600", color: "#1a1a1a" }}>User Name</div>
+              <div style={{ fontSize: "12px", color: "#666" }}>Student</div>
+            </div>
+            <div style={{
+              width: "36px",
+              height: "36px",
+              borderRadius: "50%",
+              backgroundColor: "#ddd",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "14px",
+              fontWeight: "bold",
+              color: "#666",
+              border: "1px solid #ccc"
+            }}>
+              UN
+            </div>
+          </div>
+        </div>
+
+        {/* Chat Content */}
+        <div style={{
+          flex: 1,
+          display: "flex",
+          overflow: "hidden",
+          backgroundColor: "#fff"
+        }}>
+          {/* Session History Sidebar */}
+          <div style={{
+            width: "300px",
+            borderRight: "1px solid #e2e8f0",
+            display: "flex",
+            flexDirection: "column",
+            backgroundColor: "#f8fafc"
+          }}>
+            <div style={{ padding: "20px", borderBottom: "1px solid #e2e8f0" }}>
+              <button style={{
+                width: "100%",
+                padding: "10px",
+                backgroundColor: "#2170e4",
+                color: "white",
+                border: "none",
+                borderRadius: "8px",
+                fontWeight: "600",
+                cursor: "pointer"
+              }}>
+                + New Session
+              </button>
+            </div>
+            <div style={{ flex: 1, overflowY: "auto", padding: "12px" }}>
+              <div style={{
+                padding: "12px",
+                borderRadius: "8px",
+                backgroundColor: "white",
+                border: "1px solid #e2e8f0",
+                fontSize: "13px",
+                color: "#64748b",
+                textAlign: "center",
+                marginTop: "20px"
+              }}>
+                No recent study sessions
+              </div>
+            </div>
+          </div>
+
+          {/* Actual Chat Window */}
+          <div style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            backgroundColor: "#fff",
+            position: "relative"
+          }}>
+            {/* Messages Area */}
+            <div style={{
+              flex: 1,
+              overflowY: "auto",
+              padding: "24px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "16px"
+            }}>
+              {messages.map((msg, idx) => (
+                <div key={idx} style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: msg.role === "user" ? "flex-end" : "flex-start",
+                  gap: "4px"
+                }}>
+                  <div style={{
+                    maxWidth: "70%",
+                    padding: "12px 16px",
+                    borderRadius: msg.role === "user" ? "16px 16px 2px 16px" : "16px 16px 16px 2px",
+                    backgroundColor: msg.role === "user" ? "#2170e4" : "#f1f5f9",
+                    color: msg.role === "user" ? "white" : "#1a1a1a",
+                    fontSize: "15px",
+                    lineHeight: "1.5",
+                    boxShadow: "0 2px 4px rgba(0,0,0,0.05)"
+                  }}>
+                    {msg.content}
+                  </div>
+                  <span style={{ fontSize: "11px", color: "#94a3b8", margin: "0 4px" }}>
+                    {msg.timestamp}
+                  </span>
+                </div>
+              ))}
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* Message Composer */}
+            <div style={{
+              padding: "24px",
+              borderTop: "1px solid #e2e8f0",
+              backgroundColor: "white"
+            }}>
+              <div style={{
+                display: "flex",
+                gap: "12px",
+                maxWidth: "800px",
+                margin: "0 auto",
+                alignItems: "center"
+              }}>
+                <div style={{
+                  flex: 1,
+                  position: "relative"
+                }}>
+                  <input
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
+                    placeholder="Ask your academic assistant..."
+                    style={{
+                      width: "100%",
+                      padding: "12px 16px",
+                      borderRadius: "12px",
+                      border: "1px solid #e2e8f0",
+                      fontSize: "15px",
+                      outline: "none",
+                      boxSizing: "border-box",
+                      boxShadow: "0 2px 4px rgba(0,0,0,0.02)"
+                    }}
+                  />
+                </div>
+                <button
+                  onClick={handleSendMessage}
+                  style={{
+                    backgroundColor: "#2170e4",
+                    color: "white",
+                    padding: "12px 20px",
+                    borderRadius: "12px",
+                    border: "none",
+                    fontWeight: "600",
+                    cursor: "pointer",
+                    fontSize: "14px",
+                    transition: "background 0.2s"
+                  }}
+                >
+                  Send
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

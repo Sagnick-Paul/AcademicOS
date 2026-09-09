@@ -10,7 +10,7 @@
  * so every call resolves to `{API_BASE}/{API_VERSION}/auth`, `.../documents`, etc.
  */
 
-const DEFAULT_API_URL = "http://localhost:8000";
+const DEFAULT_API_URL = "http://127.0.0.1:8000";
 const DEFAULT_API_VERSION = "/api/v1";
 
 export const API_BASE_URL: string =

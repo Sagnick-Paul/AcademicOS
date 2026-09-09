@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, Source_Serif_4, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ReticleDev } from "./reticle-dev";
 import { AuthProvider } from "@/lib/context/AuthContext";
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -24,12 +23,17 @@ export const metadata: Metadata = {
   description: "Your AI-powered academic operating system.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${hankenGrotesk.variable} ${sourceSerif4.variable} ${geistMono.variable}`}>
-      <body>
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        />
+      </head>
+      <body style={{ margin: 0, padding: 0 }}>
         <AuthProvider>{children}</AuthProvider>
-        {process.env.NODE_ENV === "development" ? <ReticleDev /> : null}
       </body>
     </html>
   );

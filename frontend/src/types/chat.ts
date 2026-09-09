@@ -34,7 +34,7 @@ export interface ChatSession {
   /** Phase 6B: optional course link. `null` = uncoursed. */
   course_id: UUID | null;
   /** Phase 6E: optional document link. `null` = undocumented. */
-  document_id: UUID | null;
+  document_id?: UUID | null;
   created_at: string;
   updated_at: string;
 }

@@ -52,6 +52,8 @@ export interface DocumentMetadata {
   semester?: string | null;
   academic_year?: string | null;
   tags?: string[] | null;
+  abstract?: string | null;
+  publication_date?: string | null;
 }
 
 export interface Document {
@@ -69,6 +71,7 @@ export interface Document {
   document_type: DocumentType;
   /** Phase 6C: structured metadata. `null` = none provided. */
   document_metadata: DocumentMetadata | null;
+  page_count?: number | null;
   created_at: string;
   updated_at: string;
 }

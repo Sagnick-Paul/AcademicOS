@@ -1,4 +1,4 @@
-import { apiFetch, API_PATHS } from "./client";
+import { apiFetch, apiFetchRaw, API_PATHS } from "./client";
 import type {
   Document,
   DocumentMetadata,
@@ -78,6 +78,8 @@ export const documentsApi = {
   },
 
   get: (id: string) => apiFetch<Document>(API_PATHS.documents.byId(id)),
+
+  getContent: (id: string) => apiFetchRaw(API_PATHS.documents.byId(id) + "/content"),
 
   update: (id: string, payload: DocumentUpdate) =>
     apiFetch<Document>(API_PATHS.documents.byId(id), {

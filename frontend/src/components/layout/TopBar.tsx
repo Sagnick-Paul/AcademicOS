@@ -1,38 +1,129 @@
 "use client";
 
-import { Logo } from "@/components/ui/Logo";
-import styles from "./TopBar.module.css";
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/lib/hooks/useAuth";
 
-interface Props {
-  onToggleSidebar(): void;
+interface TopBarProps {
+  title: string;
+  showBackButton?: boolean;
+  backPath?: string;
+  children?: React.ReactNode;
 }
 
-export function TopBar({ onToggleSidebar }: Props) {
+export function TopBar({ title, showBackButton = false, backPath = "/dashboard", children }: TopBarProps) {
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
-    <header className={styles.bar} role="banner">
-      <button
-        type="button"
-        aria-label="Open navigation"
-        className={styles.menuButton}
-        onClick={onToggleSidebar}
-      >
-        {/* 16x16 hamburger — pure CSS, no asset. */}
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          aria-hidden="true"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        >
-          <path d="M2 4h12M2 8h12M2 12h12" />
-        </svg>
-      </button>
-      <div className={styles.title}>
-        <Logo size="sm" />
+    <div style={{
+      height: "64px",
+      backgroundColor: "white",
+      borderBottom: "1px solid #e2e8f0",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      padding: "0 24px",
+      flexShrink: 0,
+      position: "relative",
+      zIndex: 100
+    }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+        {showBackButton && (
+          <button
+            onClick={() => router.push(backPath)}
+            style={{
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              fontSize: "20px",
+              color: "#666",
+              padding: "0"
+            }}
+          >
+            ←
+          </button>
+        )}
+        <span style={{ fontSize: "18px", fontWeight: "bold", color: "#1a1a1a" }}>
+          {title}
+        </span>
       </div>
-    </header>
+
+      <div style={{ display: "flex", alignItems: "center", gap: "12px", position: "relative" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          {children}
+        </div>
+        <div
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "12px",
+            cursor: "pointer",
+            padding: "4px 8px",
+            borderRadius: "20px",
+            transition: "background 0.2s",
+            backgroundColor: isMenuOpen ? "#f0f2f5" : "transparent"
+          }}
+        >
+          <span style={{ fontSize: "14px", fontWeight: "500", color: "#666" }}>
+            {user?.name || "User Name"}
+          </span>
+          <div style={{
+            width: "32px",
+            height: "32px",
+            backgroundColor: "#e2e8f0",
+            borderRadius: "50%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "12px",
+            color: "#666",
+            fontWeight: "bold"
+          }}>
+            {user?.name ? user.name.substring(0, 2).toUpperCase() : "UN"}
+          </div>
+        </div>
+
+        {isMenuOpen && (
+          <div style={{
+            position: "absolute",
+            top: "45px",
+            right: 0,
+            backgroundColor: "white",
+            border: "1px solid #e2e8f0",
+            borderRadius: "12px",
+            boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
+            width: "160px",
+            zIndex: 1000,
+            overflow: "hidden"
+          }}>
+            <button
+              onClick={() => {
+                logout();
+                router.push("/login");
+              }}
+              style={{
+                width: "100%",
+                padding: "12px 16px",
+                backgroundColor: "transparent",
+                border: "none",
+                textAlign: "left",
+                fontSize: "14px",
+                color: "#ef4444",
+                fontWeight: "500",
+                cursor: "pointer",
+                transition: "background 0.2s"
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "#fee2e2"}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "transparent"}
+            >
+              Sign Out
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

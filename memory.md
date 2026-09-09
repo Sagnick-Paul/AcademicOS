@@ -1,4 +1,3 @@
-
 # AcademicOS — Project Memory
 
 > **Purpose:** the next coding session reads this file first. It contains
@@ -31,7 +30,7 @@ D:/AI ML/projects/AcademicOS/
 **Frontend stack**
 
 - Next.js 16 App Router. Route groups: `(auth)` for login/register (public), `(app)` for dashboard/documents/chat (protected).
-- Styling: CSS Modules + CSS custom-property design tokens in `src/app/globals.css`. **No Tailwind. No UI library.** Dark-first theme.
+- Styling: CSS Modules + CSS custom-property design tokens in `src/app/globals.css`. **No Tailwind. No UI library.** Dual-mode (Light/Dark) support.
 - API: central typed `apiFetch<T>()` in `src/lib/api/client.ts` with bearer-token awareness and `APIError` normalization. Domain modules: `auth.ts`, `documents.ts`, `chat.ts`, `search.ts`.
 - Auth: `localStorage` (key `academicos:auth:token`) + React Context (`AuthContext` + `useAuth`). Bootstrap validates stored tokens against `/auth/me`.
 - Routing protection: `(app)/layout.tsx` redirects unauthenticated users to `/login`.
@@ -53,6 +52,7 @@ D:/AI ML/projects/AcademicOS/
 | 6A | Course Backend Foundation | ✅ Complete |
 | 6B | Course ↔ Documents/ChatSessions | ✅ Complete |
 | **6C** | **Document Types and Metadata** | **✅ Complete** |
+| **UI Redesign** | **Modern-Corporate Visual Overhaul** | **✅ Complete** |
 
 ---
 
@@ -206,17 +206,17 @@ pytest -q              # MUST end with 164 passed, 0 failed
 
 ## Exact next planned phase
 
-### Phase 4D — Document management + Library UI (NOT yet implemented)
+### UI Redesign — Modern-Corporate Visual Overhaul (Completed)
 
-Goals:
+Goal: Transition the frontend from "Technical-Dark" to a "Modern-Corporate" aesthetic with dual-mode support.
 
-- Document upload UI (drag-and-drop + click-to-browse) using `documentsApi.upload()`.
-- Library list view that shows each document's filename, upload status, file type, size.
-- Simple document detail view.
-- Wire "recent activity" on the dashboard to show recent `Document.created_at` instead of relying on counts.
-- Use real upload status + per-document error states.
-
-Do NOT start Phase 4D until explicitly authorized. Read this memory first, then read the git log of recent commits, then plan.
+Implemented:
+- Dual-mode support: Light and Dark modes using CSS variables in `globals.css`.
+- Typography: Hanken Grotesk (UI) and Source Serif 4 (Reading/AI responses).
+- Atomic Redesign: Updated primitives (Buttons, Inputs, Cards, Chips) and core layouts (AppShell, Sidebar, TopBar).
+- Screen Migrations: Updated Auth, Dashboard, Document Management, and Chat screens.
+- Specialized Modules: High-contrast Annotation Toolbar and the Source Drawer.
+- Polish: Shimmer skeletons for loading states.
 
 ---
 

@@ -55,7 +55,7 @@ class Settings(BaseSettings):
     # "mock" is forced automatically when ENVIRONMENT == "test".
     LLM_PROVIDER: str = "gemini"
     # Model identifier passed to the provider (e.g. "gemini-1.5-flash").
-    LLM_MODEL: str = "gemini-1.5-flash"
+    LLM_MODEL: str = "gemini-1.5-flash-latest"
     # Provider keys (placeholders — set real values in your local .env).
     OPENAI_API_KEY: str = ""
     ANTHROPIC_API_KEY: str = ""

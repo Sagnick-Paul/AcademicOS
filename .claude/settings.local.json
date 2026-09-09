@@ -90,7 +90,21 @@
       "Bash(rm -f \"D:/AI ML/projects/AcademicOS/graphify-out/.graphify_analysis.json\")",
       "Bash(graphify --version)",
       "Bash(graphify query *)",
-      "Bash(graphify --help)"
+      "Bash(graphify --help)",
+      "Bash(.venv\\\\Scripts\\\\python -m pytest app/tests/test_chat.py -v --tb=short)",
+      "Bash(.venv/Scripts/python -m pytest app/tests/test_chat.py -v --tb=short)",
+      "Bash(.venv/Scripts/python -m pip install pytest pytest-asyncio httpx -q)",
+      "Bash(claude mcp *)",
+      "mcp__stitch__create_project",
+      "mcp__stitch__upload_design_md",
+      "mcp__stitch__create_design_system",
+      "mcp__stitch__generate_screen_from_text",
+      "mcp__stitch__list_screens",
+      "mcp__stitch__list_projects",
+      "Bash(/c/msys64/mingw64/bin/python3 *)",
+      "Bash(xargs grep -l \"class Course\")",
+      "Bash(\" \"frontend/src/components/layout/TopBar.tsx\")",
+      "Bash(mv \"frontend/src/components/layout/TopBar.tsx`\" \"frontend/src/components/layout/TopBar.tsx\")"
     ]
   }
 }

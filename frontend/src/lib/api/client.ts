@@ -38,6 +38,15 @@ async function readError(response: Response): Promise<APIError> {
       : Array.isArray(detail)
         ? detail.map((d) => d.msg).join("; ")
         : `Request failed with status ${response.status}`;
+
+  // Global 401 handler: if the token is expired/invalid, clear auth and redirect to login.
+  if (response.status === 401 && typeof window !== "undefined") {
+    window.localStorage.removeItem("academicos:auth:token");
+    window.localStorage.removeItem("academicos:auth:user");
+    // Use location.href to force a full page reload and clear React state
+    window.location.href = "/login";
+  }
+
   return new APIError(message, response.status, payload);
 }
 
@@ -87,6 +96,39 @@ export async function apiFetch<T>(
   const text = await res.text();
   if (!text) return undefined as unknown as T;
   return JSON.parse(text) as T;
+}
+
+export async function apiFetchRaw(
+  path: string,
+  options: RequestOptions = {},
+): Promise<Response> {
+  const { method = "GET", body, formData, auth = true, signal } = options;
+  const url = `${API_ROOT}${resolvePath(path as never)}`;
+
+  const headers: Record<string, string> = { Accept: "application/octet-stream" };
+
+  let payload: BodyInit | undefined;
+  if (formData) {
+    payload = formData;
+  } else if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+    payload = JSON.stringify(body);
+  }
+
+  if (auth) {
+    const token = getAccessToken();
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+  }
+
+  const res = await fetch(url, {
+    method,
+    headers,
+    body: payload,
+    signal,
+  });
+
+  if (!res.ok) throw await readError(res);
+  return res;
 }
 
 /** Convenience: typed re-export of API path map so call sites don't import it twice. */
