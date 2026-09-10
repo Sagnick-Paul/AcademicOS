@@ -14,6 +14,10 @@ export default function CourseWorkspace() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editForm, setEditForm] = useState({ name: "", code: "", description: "" });
+
 
   const categories = [
     { id: 'all', label: 'All Resources', icon: '📚' },
@@ -31,6 +35,28 @@ export default function CourseWorkspace() {
   useEffect(() => {
     documentsApi.list({ course_id: id as string }).then(setDocuments).catch(console.error);
   }, [id]);
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploading(true);
+    try {
+      await documentsApi.upload(file, {
+        course_id: id as string,
+      });
+      // Refresh the document list by calling the API again
+      const updatedDocs = await documentsApi.list({ course_id: id as string });
+      setDocuments(updatedDocs);
+      alert("Resource uploaded successfully!");
+    } catch (err: any) {
+      console.error(err);
+      const errorMessage = err.detail || err.message || "Failed to upload resource.";
+      alert(`Upload Error: ${errorMessage}`);
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const filteredDocuments = activeCategory === 'all'
     ? documents
@@ -64,6 +90,20 @@ export default function CourseWorkspace() {
     }
   };
 
+  const handleSave = async () => {
+    try {
+      await coursesApi.update(id as string, editForm);
+      // Refresh course data
+      const updated = await coursesApi.get(id as string);
+      setCourse(updated);
+      setIsModalOpen(false);
+      alert("Course updated!");
+    } catch (e) {
+      console.error(e);
+      alert("Failed to update course");
+    }
+  };
+
   if (!course) return <div style={{ background: "#f0f2f5", height: "100vh" }}>Loading Course...</div>;
 
   return (
@@ -90,9 +130,33 @@ export default function CourseWorkspace() {
             {course.code}
           </span>
         </div>
-        <button style={{ padding: "6px 12px", borderRadius: "6px", border: "1px solid #ddd", backgroundColor: "white", cursor: "pointer", fontSize: "14px" }}>
-          Course Settings
-        </button>
+        <div style={{ display: "flex", gap: "12px" }}>
+          <button
+            onClick={() => document.getElementById('course-upload')?.click()}
+            style={{
+              padding: "6px 12px",
+              borderRadius: "6px",
+              backgroundColor: "#2170e4",
+              color: "white",
+              border: "none",
+              cursor: "pointer",
+              fontSize: "14px",
+              fontWeight: "600"
+            }}
+          >
+            + Upload Resource
+          </button>
+          <button
+            onClick={() => {
+              setEditForm({ name: course.name, code: course.code, description: course.description || "" });
+              setIsModalOpen(true);
+            }}
+            style={{ padding: "6px 12px", borderRadius: "6px", border: "1px solid #ddd", backgroundColor: "white", cursor: "pointer", fontSize: "14px" }}
+          >
+            Course Settings
+          </button>
+        </div>
+
       </div>
       <div style={{ display: "flex", height: "100vh", width: "100vw", backgroundColor: "#f0f2f5", fontFamily: "sans-serif", marginTop: "60px" }}>
         <div style={{
@@ -204,6 +268,39 @@ export default function CourseWorkspace() {
           </div>
         </div>
       </div>
+      {isModalOpen && (
+        <div style={{
+          position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
+          backgroundColor: "rgba(0,0,0,0.5)", display: "flex",
+          alignItems: "center", justifyContent: "center", zIndex: 100, backdropFilter: "blur(4px)"
+        }}>
+          <div style={{ backgroundColor: "white", padding: "30px", borderRadius: "16px", width: "400px", display: "flex", flexDirection: "column", gap: "16px" }}>
+            <h2 style={{ margin: 0 }}>Course Settings</h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+              <label style={{ fontSize: "12px", fontWeight: "600" }}>Course Name</label>
+              <input value={editForm.name} onChange={e => setEditForm({...editForm, name: e.target.value})} style={{ padding: "8px", borderRadius: "4px", border: "1px solid #ddd" }} />
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+              <label style={{ fontSize: "12px", fontWeight: "600" }}>Course Code</label>
+              <input value={editForm.code} onChange={e => setEditForm({...editForm, code: e.target.value})} style={{ padding: "8px", borderRadius: "4px", border: "1px solid #ddd" }} />
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+              <label style={{ fontSize: "12px", fontWeight: "600" }}>Description</label>
+              <textarea value={editForm.description} onChange={e => setEditForm({...editForm, description: e.target.value})} style={{ padding: "8px", borderRadius: "4px", border: "1px solid #ddd", height: "80px" }} />
+            </div>
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: "12px", marginTop: "10px" }}>
+              <button onClick={() => setIsModalOpen(false)} style={{ padding: "8px 16px", cursor: "pointer" }}>Cancel</button>
+              <button onClick={handleSave} style={{ padding: "8px 16px", backgroundColor: "#2170e4", color: "white", border: "none", borderRadius: "6px", cursor: "pointer" }}>Save Changes</button>
+            </div>
+          </div>
+        </div>
+      )}
+      <input
+        id="course-upload"
+        type="file"
+        style={{ display: "none" }}
+        onChange={handleFileUpload}
+      />
     </>
   );
 }
