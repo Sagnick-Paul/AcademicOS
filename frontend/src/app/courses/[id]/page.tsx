@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { coursesApi } from "@/lib/api/courses";
 import { documentsApi } from "@/lib/api/documents";
+import { chatApi } from "@/lib/api/chat";
 
 export default function CourseWorkspace() {
   const { id } = useParams();
@@ -10,6 +11,9 @@ export default function CourseWorkspace() {
   const [course, setCourse] = useState(null);
   const [documents, setDocuments] = useState([]);
   const [activeCategory, setActiveCategory] = useState('all');
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState("");
+  const [sessionId, setSessionId] = useState<string | null>(null);
 
   const categories = [
     { id: 'all', label: 'All Resources', icon: '📚' },
@@ -31,6 +35,34 @@ export default function CourseWorkspace() {
   const filteredDocuments = activeCategory === 'all'
     ? documents
     : documents.filter(doc => doc.document_type === activeCategory);
+
+  const handleSend = async () => {
+    if (!input.trim()) return;
+    const userMsg = { role: "user", content: input };
+    setMessages(prev => [...prev, userMsg]);
+    const currentInput = input;
+    setInput("");
+
+    try {
+      let currentSessionId = sessionId;
+      if (!currentSessionId) {
+        const session = await chatApi.createSession({
+          title: `Course AI: ${course.name}`,
+          course_id: id as string
+        });
+        currentSessionId = session.id;
+        setSessionId(session.id);
+      }
+
+      const response = await chatApi.sendMessage(currentSessionId, {
+        query: currentInput
+      });
+      setMessages(prev => [...prev, { role: "assistant", content: response.assistant_message.content }]);
+    } catch (e) {
+      console.error(e);
+      setMessages(prev => [...prev, { role: "assistant", content: "Error connecting to course AI." }]);
+    }
+  };
 
   if (!course) return <div style={{ background: "#f0f2f5", height: "100vh" }}>Loading Course...</div>;
 
@@ -131,7 +163,46 @@ export default function CourseWorkspace() {
             </div>
           )}
         </div>
-        <div style={{ width: "25%", backgroundColor: "white", borderLeft: "1px solid #ddd" }}>AI Assistant</div>
+        <div style={{
+          width: "25%",
+          backgroundColor: "white",
+          borderLeft: "1px solid #e2e8f0",
+          display: "flex",
+          flexDirection: "column",
+          height: "100%"
+        }}>
+          <div style={{ padding: "20px", borderBottom: "1px solid #e2e8f0", fontWeight: "bold" }}>
+            Course AI
+            <div style={{ fontSize: "11px", color: "#22c55e", fontWeight: "normal" }}>● Connected to {course.name} Knowledge Base</div>
+          </div>
+          <div style={{ flex: 1, overflowY: "auto", padding: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>
+            {messages.map((m, i) => (
+              <div key={i} style={{
+                alignSelf: m.role === "user" ? "flex-end" : "flex-start",
+                backgroundColor: m.role === "user" ? "#2170e4" : "#f1f5f9",
+                color: m.role === "user" ? "white" : "#1a1a1a",
+                padding: "8px 12px",
+                borderRadius: "12px",
+                fontSize: "13px",
+                maxWidth: "80%"
+              }}>
+                {m.content}
+              </div>
+            ))}
+          </div>
+          <div style={{ padding: "20px", borderTop: "1px solid #e2e8f0", display: "flex", gap: "8px" }}>
+            <input
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && handleSend()}
+              placeholder="Ask about the course..."
+              style={{ flex: 1, padding: "8px", borderRadius: "6px", border: "1px solid #ddd" }}
+            />
+            <button onClick={handleSend} style={{ backgroundColor: "#2170e4", color: "white", border: "none", padding: "8px 12px", borderRadius: "6px", cursor: "pointer" }}>
+              Send
+            </button>
+          </div>
+        </div>
       </div>
     </>
   );
