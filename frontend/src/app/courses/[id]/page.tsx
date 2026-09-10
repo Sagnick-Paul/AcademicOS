@@ -1,11 +1,14 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { coursesApi } from "@/lib/api/courses";
+import { documentsApi } from "@/lib/api/documents";
 
 export default function CourseWorkspace() {
   const { id } = useParams();
+  const router = useRouter();
   const [course, setCourse] = useState(null);
+  const [documents, setDocuments] = useState([]);
   const [activeCategory, setActiveCategory] = useState('all');
 
   const categories = [
@@ -20,6 +23,14 @@ export default function CourseWorkspace() {
   useEffect(() => {
     coursesApi.get(id as string).then(setCourse).catch(console.error);
   }, [id]);
+
+  useEffect(() => {
+    documentsApi.list({ course_id: id as string }).then(setDocuments).catch(console.error);
+  }, [id]);
+
+  const filteredDocuments = activeCategory === 'all'
+    ? documents
+    : documents.filter(doc => doc.document_type === activeCategory);
 
   if (!course) return <div style={{ background: "#f0f2f5", height: "100vh" }}>Loading Course...</div>;
 
@@ -82,7 +93,44 @@ export default function CourseWorkspace() {
             </div>
           ))}
         </div>
-        <div style={{ width: "55%", padding: "20px" }}>Resources</div>
+        <div style={{
+          width: "55%",
+          padding: "30px",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+          gap: "20px",
+          overflowY: "auto"
+        }}>
+          {filteredDocuments.length > 0 ? filteredDocuments.map(doc => (
+            <div key={doc.id} style={{
+              backgroundColor: "white",
+              padding: "16px",
+              borderRadius: "12px",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px"
+            }}>
+              <div style={{ fontSize: "24px" }}>📄</div>
+              <div style={{ fontWeight: "bold", fontSize: "14px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {doc.original_filename || doc.filename}
+              </div>
+              <span style={{ fontSize: "11px", color: "#666", backgroundColor: "#f1f5f9", padding: "2px 6px", borderRadius: "4px", width: "fit-content" }}>
+                {doc.document_type}
+              </span>
+              <button
+                onClick={() => router.push(`/documents/${doc.id}`)}
+                style={{ backgroundColor: "#2170e4", color: "white", border: "none", padding: "8px", borderRadius: "6px", cursor: "pointer", fontSize: "13px", fontWeight: "600" }}
+              >
+                Open
+              </button>
+            </div>
+          )) : (
+            <div style={{ gridColumn: "1/-1", textAlign: "center", color: "#94a3b8", padding: "40px" }}>
+              No resources found in this category.
+            </div>
+          )}
+        </div>
         <div style={{ width: "25%", backgroundColor: "white", borderLeft: "1px solid #ddd" }}>AI Assistant</div>
       </div>
     </>
