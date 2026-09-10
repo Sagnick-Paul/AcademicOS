@@ -6,6 +6,16 @@ import { coursesApi } from "@/lib/api/courses";
 export default function CourseWorkspace() {
   const { id } = useParams();
   const [course, setCourse] = useState(null);
+  const [activeCategory, setActiveCategory] = useState('all');
+
+  const categories = [
+    { id: 'all', label: 'All Resources', icon: '📚' },
+    { id: 'lecture_notes', label: 'Lecture Notes', icon: '📝' },
+    { id: 'textbook', label: 'Textbooks', icon: '🎓' },
+    { id: 'assignment', label: 'Assignments', icon: '✍️' },
+    { id: 'previous_year_question', label: 'PYQs', icon: '⏳' },
+    { id: 'reference', label: 'Research Papers', icon: '🔍' },
+  ];
 
   useEffect(() => {
     coursesApi.get(id as string).then(setCourse).catch(console.error);
@@ -42,7 +52,36 @@ export default function CourseWorkspace() {
         </button>
       </div>
       <div style={{ display: "flex", height: "100vh", width: "100vw", backgroundColor: "#f0f2f5", fontFamily: "sans-serif", marginTop: "60px" }}>
-        <div style={{ width: "20%", backgroundColor: "#1a1f2e", color: "white" }}>Navigation</div>
+        <div style={{
+          width: "20%",
+          backgroundColor: "#252b3a",
+          color: "white",
+          padding: "20px 0",
+          display: "flex",
+          flexDirection: "column",
+          gap: "4px"
+        }}>
+          {categories.map(cat => (
+            <div
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
+              style={{
+                padding: "12px 24px",
+                fontSize: "14px",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                backgroundColor: activeCategory === cat.id ? "rgba(33, 112, 228, 0.2)" : "transparent",
+                color: activeCategory === cat.id ? "#fff" : "#94a3b8",
+                borderLeft: activeCategory === cat.id ? "4px solid #2170e4" : "4px solid transparent",
+                transition: "all 0.2s"
+              }}
+            >
+              <span style={{ fontSize: "16px" }}>{cat.icon}</span> {cat.label}
+            </div>
+          ))}
+        </div>
         <div style={{ width: "55%", padding: "20px" }}>Resources</div>
         <div style={{ width: "25%", backgroundColor: "white", borderLeft: "1px solid #ddd" }}>AI Assistant</div>
       </div>
