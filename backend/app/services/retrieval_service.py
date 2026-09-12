@@ -54,6 +54,8 @@ class RetrievalService:
         limit: int = 5,
         score_threshold: Optional[float] = None,
         document_id: Optional[UUID] = None,
+        document_type: Optional[str] = None,
+        course_id: Optional[UUID] = None,
         mode: str = "semantic",
     ) -> List[RetrievedChunk]:
         """Search for relevant document chunks.
@@ -73,6 +75,9 @@ class RetrievalService:
         document_id:
             Optional additional filter restricting results to a single
             document.  Applied in **both** dense and keyword search paths.
+        course_id:
+            Optional additional filter restricting results to a single
+            course.  Applied in **both** dense and keyword search paths.
         mode:
             ``"semantic"`` (default) or ``"hybrid"``.
         """
@@ -83,6 +88,8 @@ class RetrievalService:
                 limit=limit,
                 score_threshold=score_threshold,
                 document_id=document_id,
+                document_type=document_type,
+                course_id=course_id,
             )
         return await self._retrieve_semantic(
             query=query,
@@ -90,6 +97,8 @@ class RetrievalService:
             limit=limit,
             score_threshold=score_threshold,
             document_id=document_id,
+            document_type=document_type,
+            course_id=course_id,
         )
 
     # ------------------------------------------------------------------ #
@@ -103,6 +112,8 @@ class RetrievalService:
         limit: int,
         score_threshold: Optional[float],
         document_id: Optional[UUID],
+        document_type: Optional[str],
+        course_id: Optional[UUID],
     ) -> List[RetrievedChunk]:
         """Dense-only retrieval (original Step 3 behaviour)."""
         query_vector = await self.embedding_provider.generate_embedding(query)
@@ -110,6 +121,10 @@ class RetrievalService:
         filter_dict: Dict[str, Any] = {"owner_id": str(owner_id)}
         if document_id:
             filter_dict["document_id"] = str(document_id)
+        if document_type:
+            filter_dict["document_type"] = document_type
+        if course_id:
+            filter_dict["course_id"] = str(course_id)
 
         vectors = await self.vector_store.search_vectors(
             collection_name=settings.QDRANT_COLLECTION,
@@ -132,6 +147,8 @@ class RetrievalService:
         limit: int,
         score_threshold: Optional[float],
         document_id: Optional[UUID],
+        document_type: Optional[str],
+        course_id: Optional[UUID],
     ) -> List[RetrievedChunk]:
         """Hybrid retrieval: dense + keyword → RRF → rerank → top-K."""
         candidate_k = limit * settings.CANDIDATE_MULTIPLIER
@@ -139,6 +156,10 @@ class RetrievalService:
         filter_dict: Dict[str, Any] = {"owner_id": str(owner_id)}
         if document_id:
             filter_dict["document_id"] = str(document_id)
+        if document_type:
+            filter_dict["document_type"] = document_type
+        if course_id:
+            filter_dict["course_id"] = str(course_id)
 
         # 1. One embedding call for the whole request.
         query_vector = await self.embedding_provider.generate_embedding(query)

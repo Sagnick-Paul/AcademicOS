@@ -184,6 +184,10 @@ class ChatRequest(BaseModel):
         le=8192,
         description="Maximum number of tokens the LLM may produce.",
     )
+    document_type: Optional[str] = Field(
+        None,
+        description="Optional category filter to restrict retrieval to specific document types.",
+    )
 
     @field_validator("query")
     @classmethod
@@ -258,6 +262,10 @@ class SendMessageRequest(BaseModel):
         ge=1,
         le=8192,
         description="Maximum number of tokens the LLM may produce.",
+    )
+    document_type: Optional[str] = Field(
+        None,
+        description="Optional category filter to restrict retrieval to specific document types.",
     )
 
     @field_validator("query")

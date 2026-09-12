@@ -82,6 +82,8 @@ class RAGService:
         query: str,
         owner_id: UUID,
         document_id: Optional[UUID] = None,
+        document_type: Optional[str] = None,
+        course_id: Optional[UUID] = None,
         mode: str = "semantic",
         top_k: int = 5,
         score_threshold: Optional[float] = None,
@@ -111,6 +113,8 @@ class RAGService:
             limit=top_k,
             score_threshold=score_threshold,
             document_id=document_id,
+            document_type=document_type,
+            course_id=course_id,
             mode=mode,
         )
 

@@ -375,6 +375,7 @@ async def send_message(
             owner_id=current_user.id,
             query=payload.query,
             document_id=payload.document_id,
+            document_type=payload.document_type,
             mode=payload.mode,
             top_k=payload.top_k,
             score_threshold=payload.score_threshold,
