@@ -89,6 +89,7 @@ async def upload_document(
     service: DocumentService = Depends(get_document_service),
     document_type: Optional[DocumentType] = Form(default=None),
     document_metadata: Optional[str] = Form(default=None),
+    course_id: Optional[UUID] = Form(default=None),
 ) -> DocumentResponse:
     """Accept a multipart file upload and persist it for the authenticated user.
 
@@ -122,6 +123,7 @@ async def upload_document(
                 if parsed_metadata is not None
                 else None
             ),
+            course_id=course_id,
         )
     except EmptyFileError:
         raise HTTPException(status_code=400, detail="Empty upload") from None

@@ -5,9 +5,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { chatApi } from "@/lib/api/chat";
 import type { ChatMessage, ChatSession, ChatSessionMessage } from "@/types/chat";
 import { TopBar } from "@/components/layout/TopBar";
+import { useTheme } from "@/lib/context/ThemeContext";
 
 export default function ChatPage() {
   const router = useRouter();
+  const { theme, toggleTheme } = useTheme();
   const searchParams = useSearchParams();
   const docId = searchParams.get("docId");
 
@@ -146,7 +148,7 @@ export default function ChatPage() {
       display: "flex",
       height: "100vh",
       width: "100vw",
-      backgroundColor: "#f0f2f5",
+      backgroundColor: "var(--bg-canvas)",
       fontFamily: "sans-serif",
       margin: 0,
       padding: 0,
@@ -155,8 +157,8 @@ export default function ChatPage() {
       {/* Sidebar */}
       <div style={{
         width: "260px",
-        backgroundColor: "#1a1f2e",
-        color: "white",
+        backgroundColor: "var(--bg-surface-alt)",
+        color: "var(--fg-primary)",
         display: "flex",
         flexDirection: "column",
         padding: "24px 0",
@@ -167,7 +169,7 @@ export default function ChatPage() {
           fontSize: "20px",
           fontWeight: "bold",
           letterSpacing: "-0.5px",
-          color: "#fff"
+          color: "var(--fg-primary)"
         }}>
           AcademicOS
         </div>
@@ -182,7 +184,7 @@ export default function ChatPage() {
                 fontSize: "14px",
                 fontWeight: "500",
                 cursor: "pointer",
-                color: item.label === "Chat" ? "#fff" : "#94a3b8",
+                color: item.label === "Chat" ? "var(--fg-primary)" : "var(--fg-secondary)",
                 backgroundColor: item.label === "Chat" ? "rgba(255,255,255,0.1)" : "transparent",
                 transition: "all 0.2s"
               }}>
@@ -286,7 +288,7 @@ export default function ChatPage() {
             flex: 1,
             display: "flex",
             flexDirection: "column",
-            backgroundColor: "#fff",
+            backgroundColor: "var(--bg-surface)",
             position: "relative"
           }}>
             {/* Messages Area */}
@@ -305,12 +307,12 @@ export default function ChatPage() {
                   alignItems: "center",
                   justifyContent: "center",
                   height: "100%",
-                  color: "#94a3b8",
+                  color: "var(--fg-muted)",
                   textAlign: "center",
                   gap: "12px"
                 }}>
                   <div style={{ fontSize: "48px" }}>🤖</div>
-                  <div style={{ fontSize: "18px", fontWeight: "500" }}>Ready to help you study!</div>
+                  <div style={{ fontSize: "18px", fontWeight: "500", color: "var(--fg-primary)" }}>Ready to help you study!</div>
                   <div style={{ fontSize: "14px" }}>Ask a question about your documents or a specific topic.</div>
                 </div>
               )}
@@ -325,15 +327,15 @@ export default function ChatPage() {
                     maxWidth: "70%",
                     padding: "12px 16px",
                     borderRadius: msg.role === "user" ? "16px 16px 2px 16px" : "16px 16px 16px 2px",
-                    backgroundColor: msg.role === "user" ? "#2170e4" : "#f1f5f9",
-                    color: msg.role === "user" ? "white" : "#1a1a1a",
+                    backgroundColor: msg.role === "user" ? "var(--accent)" : "var(--bg-surface-alt)",
+                    color: msg.role === "user" ? "white" : "var(--fg-primary)",
                     fontSize: "15px",
                     lineHeight: "1.5",
-                    boxShadow: "0 2px 4px rgba(0,0,0,0.05)"
+                    boxShadow: "0 2px 4px var(--shadow)"
                   }}>
                     {msg.content}
                   </div>
-                  <span style={{ fontSize: "11px", color: "#94a3b8", margin: "0 4px" }}>
+                  <span style={{ fontSize: "11px", color: "var(--fg-muted)", margin: "0 4px" }}>
                     {msg.timestamp || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
@@ -344,8 +346,8 @@ export default function ChatPage() {
             {/* Message Composer */}
             <div style={{
               padding: "24px",
-              borderTop: "1px solid #e2e8f0",
-              backgroundColor: "white"
+              borderTop: "1px solid var(--border)",
+              backgroundColor: "var(--bg-surface)"
             }}>
               <div style={{
                 display: "flex",
@@ -369,12 +371,13 @@ export default function ChatPage() {
                       width: "100%",
                       padding: "12px 16px",
                       borderRadius: "12px",
-                      border: "1px solid #e2e8f0",
+                      border: "1px solid var(--border)",
                       fontSize: "15px",
                       outline: "none",
                       boxSizing: "border-box",
-                      boxShadow: "0 2px 4px rgba(0,0,0,0.02)",
-                      backgroundColor: !activeSessionId ? "#f8fafc" : "white"
+                      boxShadow: "0 2px 4px var(--shadow)",
+                      backgroundColor: !activeSessionId ? "var(--bg-surface-alt)" : "var(--bg-surface)",
+                      color: "var(--fg-primary)"
                     }}
                   />
                 </div>
@@ -382,7 +385,7 @@ export default function ChatPage() {
                   onClick={handleSendMessage}
                   disabled={!activeSessionId || isLoading}
                   style={{
-                    backgroundColor: (!activeSessionId || isLoading) ? "#94a3b8" : "#2170e4",
+                    backgroundColor: (!activeSessionId || isLoading) ? "var(--fg-muted)" : "var(--accent)",
                     color: "white",
                     padding: "12px 20px",
                     borderRadius: "12px",

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/hooks/useAuth";
+import { useTheme } from "@/lib/context/ThemeContext";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -11,6 +12,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
   const { login } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,28 +31,50 @@ export default function LoginPage() {
 
   return (
     <div style={{
-      backgroundColor: "#f0f2f5",
+      backgroundColor: "var(--bg-canvas)",
       minHeight: "100vh",
       width: "100vw",
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
-      fontFamily: "sans-serif"
+      fontFamily: "sans-serif",
+      position: "relative"
     }}>
+      <button
+        onClick={toggleTheme}
+        style={{
+          position: "absolute",
+          top: "20px",
+          right: "20px",
+          padding: "8px 12px",
+          borderRadius: "6px",
+          border: "1px solid var(--border)",
+          backgroundColor: "var(--bg-surface)",
+          color: "var(--fg-primary)",
+          cursor: "pointer",
+          fontSize: "14px",
+          display: "flex",
+          alignItems: "center",
+          gap: "4px"
+        }}
+      >
+        {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+      </button>
       <div style={{
-        backgroundColor: "white",
+        backgroundColor: "var(--bg-surface)",
         padding: "60px",
         borderRadius: "24px",
-        boxShadow: "0 20px 50px rgba(0,0,0,0.08)",
+        boxShadow: "0 20px 50px var(--shadow)",
         width: "480px",
         textAlign: "center",
         display: "flex",
         flexDirection: "column",
-        gap: "32px"
+        gap: "32px",
+        color: "var(--fg-primary)"
       }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <h1 style={{ fontSize: "32px", fontWeight: "bold", margin: 0, color: "#1a1a1a" }}>Welcome Back</h1>
-          <p style={{ fontSize: "16px", color: "#666", margin: 0 }}>Please enter your details to sign in</p>
+          <h1 style={{ fontSize: "32px", fontWeight: "bold", margin: 0, color: "var(--fg-primary)" }}>Welcome Back</h1>
+          <p style={{ fontSize: "16px", color: "var(--fg-secondary)", margin: 0 }}>Please enter your details to sign in</p>
         </div>
 
         {error && (
@@ -69,7 +93,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "12px", textAlign: "left" }}>
-            <label style={{ fontSize: "15px", fontWeight: "600", color: "#444" }}>Email Address</label>
+            <label style={{ fontSize: "15px", fontWeight: "600", color: "var(--fg-secondary)" }}>Email Address</label>
             <input
               type="email"
               value={email}
@@ -79,7 +103,9 @@ export default function LoginPage() {
               style={{
                 padding: "14px",
                 borderRadius: "10px",
-                border: "1px solid #ddd",
+                border: "1px solid var(--border)",
+                backgroundColor: "var(--bg-surface)",
+                color: "var(--fg-primary)",
                 fontSize: "16px",
                 outline: "none",
                 width: "100%",
@@ -89,7 +115,7 @@ export default function LoginPage() {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "12px", textAlign: "left" }}>
-            <label style={{ fontSize: "15px", fontWeight: "600", color: "#444" }}>Password</label>
+            <label style={{ fontSize: "15px", fontWeight: "600", color: "var(--fg-secondary)" }}>Password</label>
             <input
               type="password"
               value={password}
@@ -99,7 +125,9 @@ export default function LoginPage() {
               style={{
                 padding: "14px",
                 borderRadius: "10px",
-                border: "1px solid #ddd",
+                border: "1px solid var(--border)",
+                backgroundColor: "var(--bg-surface)",
+                color: "var(--fg-primary)",
                 fontSize: "16px",
                 outline: "none",
                 width: "100%",
@@ -112,7 +140,7 @@ export default function LoginPage() {
             type="submit"
             disabled={isLoading}
             style={{
-              backgroundColor: isLoading ? "#94a3b8" : "#2170e4",
+              backgroundColor: isLoading ? "var(--fg-muted)" : "var(--accent)",
               color: "white",
               padding: "16px",
               borderRadius: "10px",
@@ -136,8 +164,8 @@ export default function LoginPage() {
           fontSize: "15px",
           marginTop: "4px"
         }}>
-          <a href="#" style={{ color: "#666", textDecoration: "none" }}>Forgot Password?</a>
-          <a href="#" style={{ color: "#2170e4", fontWeight: "600", textDecoration: "none" }}>Create Account</a>
+          <a href="#" style={{ color: "var(--fg-secondary)", textDecoration: "none" }}>Forgot Password?</a>
+          <a href="#" style={{ color: "var(--accent)", fontWeight: "600", textDecoration: "none" }}>Create Account</a>
         </div>
       </div>
     </div>

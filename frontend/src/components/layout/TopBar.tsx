@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/hooks/useAuth";
+import { useTheme } from "@/lib/context/ThemeContext";
 
 interface TopBarProps {
   title: string;
@@ -13,14 +14,15 @@ interface TopBarProps {
 
 export function TopBar({ title, showBackButton = false, backPath = "/dashboard", children }: TopBarProps) {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <div style={{
       height: "64px",
-      backgroundColor: "white",
-      borderBottom: "1px solid #e2e8f0",
+      backgroundColor: "var(--bg-surface)",
+      borderBottom: "1px solid var(--border)",
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
@@ -38,19 +40,37 @@ export function TopBar({ title, showBackButton = false, backPath = "/dashboard",
               border: "none",
               cursor: "pointer",
               fontSize: "20px",
-              color: "#666",
+              color: "var(--fg-secondary)",
               padding: "0"
             }}
           >
             ←
           </button>
         )}
-        <span style={{ fontSize: "18px", fontWeight: "bold", color: "#1a1a1a" }}>
+        <span style={{ fontSize: "18px", fontWeight: "bold", color: "var(--fg-primary)" }}>
           {title}
         </span>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: "12px", position: "relative" }}>
+        <button
+          onClick={toggleTheme}
+          style={{
+            padding: "6px 12px",
+            borderRadius: "6px",
+            border: "1px solid var(--border)",
+            backgroundColor: "var(--bg-surface)",
+            color: "var(--fg-primary)",
+            cursor: "pointer",
+            fontSize: "14px",
+            display: "flex",
+            alignItems: "center",
+            gap: "4px",
+            marginRight: "8px"
+          }}
+        >
+          {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+        </button>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           {children}
         </div>
@@ -91,10 +111,10 @@ export function TopBar({ title, showBackButton = false, backPath = "/dashboard",
             position: "absolute",
             top: "45px",
             right: 0,
-            backgroundColor: "white",
-            border: "1px solid #e2e8f0",
+            backgroundColor: "var(--bg-surface)",
+            border: "1px solid var(--border)",
             borderRadius: "12px",
-            boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
+            boxShadow: "0 10px 25px var(--shadow)",
             width: "160px",
             zIndex: 1000,
             overflow: "hidden"
@@ -116,7 +136,7 @@ export function TopBar({ title, showBackButton = false, backPath = "/dashboard",
                 cursor: "pointer",
                 transition: "background 0.2s"
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "#fee2e2"}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "var(--bg-surface-alt)"}
               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "transparent"}
             >
               Sign Out

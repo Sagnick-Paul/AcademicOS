@@ -182,10 +182,10 @@ export default function DocumentWorkspacePage() {
         justifyContent: "center",
         alignItems: "center",
         height: "100vh",
-        backgroundColor: "#f0f2f5",
+        backgroundColor: "var(--bg-canvas)",
         fontFamily: "sans-serif"
       }}>
-        <p style={{ color: "#666", fontSize: "16px" }}>Loading document...</p>
+        <p style={{ color: "var(--fg-secondary)", fontSize: "16px" }}>Loading document...</p>
       </div>
     );
   }
@@ -198,16 +198,16 @@ export default function DocumentWorkspacePage() {
         justifyContent: "center",
         alignItems: "center",
         height: "100vh",
-        backgroundColor: "#f0f2f5",
+        backgroundColor: "var(--bg-canvas)",
         fontFamily: "sans-serif"
       }}>
-        <h1 style={{ fontSize: "24px", color: "#1a1a1a", marginBottom: "8px" }}>Document Not Found</h1>
-        <p style={{ color: "#666", marginBottom: "24px" }}>The document you are looking for doesn't exist or has been moved.</p>
+        <h1 style={{ fontSize: "24px", color: "var(--fg-primary)", marginBottom: "8px" }}>Document Not Found</h1>
+        <p style={{ color: "var(--fg-secondary)", marginBottom: "24px" }}>The document you are looking for doesn't exist or has been moved.</p>
         <button
           onClick={() => router.push("/documents")}
           style={{
             padding: "10px 20px",
-            backgroundColor: "#2170e4",
+            backgroundColor: "var(--accent)",
             color: "white",
             border: "none",
             borderRadius: "8px",
@@ -223,7 +223,7 @@ export default function DocumentWorkspacePage() {
 
   return (
     <div style={{
-      backgroundColor: "#f0f2f5",
+      backgroundColor: "var(--bg-canvas)",
       minHeight: "100vh",
       width: "100vw",
       fontFamily: "sans-serif",
@@ -239,13 +239,13 @@ export default function DocumentWorkspacePage() {
           onClick={() => setIsModalOpen(true)}
           style={{
             padding: "8px 16px",
-            backgroundColor: "white",
-            border: "1px solid #ddd",
+            backgroundColor: "var(--bg-surface)",
+            border: "1px solid var(--border)",
             borderRadius: "8px",
             cursor: "pointer",
             fontSize: "14px",
             fontWeight: "500",
-            color: "#444"
+            color: "var(--fg-primary)"
           }}
         >
           Properties
@@ -272,7 +272,7 @@ export default function DocumentWorkspacePage() {
           onClick={() => setIsDrawerOpen(true)}
           style={{
             padding: "8px 16px",
-            backgroundColor: "#2170e4",
+            backgroundColor: "var(--accent)",
             color: "white",
             border: "none",
             borderRadius: "8px",
@@ -298,12 +298,12 @@ export default function DocumentWorkspacePage() {
         <div style={{
           width: "100%",
           maxWidth: "1200px",
-          backgroundColor: "white",
+          backgroundColor: "var(--bg-surface)",
           borderRadius: "16px",
-          boxShadow: "0 10px 25px rgba(0,0,0,0.05)",
+          boxShadow: "0 10px 25px var(--shadow)",
           minHeight: "85vh",
           position: "relative",
-          border: "1px solid #e2e8f0",
+          border: "1px solid var(--border)",
           overflow: "hidden"
         }}>
           <div style={{
@@ -314,7 +314,7 @@ export default function DocumentWorkspacePage() {
             height: "100%",
             minHeight: "85vh",
             padding: "0",
-            color: "#94a3b8",
+            color: "var(--fg-muted)",
             textAlign: "center",
             position: "relative"
           }}>
@@ -332,11 +332,11 @@ export default function DocumentWorkspacePage() {
             ) : (
               <div style={{ padding: "60px" }}>
                 <div style={{ fontSize: "64px", marginBottom: "24px" }}>📄</div>
-                <h2 style={{ fontSize: "20px", fontWeight: "600", color: "#444", marginBottom: "8px" }}>
+                <h2 style={{ fontSize: "20px", fontWeight: "600", color: "var(--fg-primary)", marginBottom: "8px" }}>
                   Loading Document...
                 </h2>
                 <p style={{ fontSize: "14px", maxWidth: "400px", lineHeight: "1.5" }}>
-                  Fetching the content of <strong style={{ color: "#444" }}>{document.original_filename || document.filename}</strong>.
+                  Fetching the content of <strong style={{ color: "var(--fg-primary)" }}>{document.original_filename || document.filename}</strong>.
                 </p>
               </div>
             )}
@@ -347,30 +347,30 @@ export default function DocumentWorkspacePage() {
         <div style={{
           width: "100%",
           maxWidth: "1200px",
-          backgroundColor: "white",
+          backgroundColor: "var(--bg-surface)",
           borderRadius: "16px",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.03)",
-          border: "1px solid #e2e8f0",
+          boxShadow: "0 4px 12px var(--shadow)",
+          border: "1px solid var(--border)",
           overflow: "hidden"
         }}>
           <div style={{
             display: "flex",
-            borderBottom: "1px solid #e2e8f0",
-            backgroundColor: "#fafafa"
+            borderBottom: "1px solid var(--border)",
+            backgroundColor: "var(--bg-surface-alt)"
           }}>
             <button
               onClick={() => setActiveTab('summary')}
               style={{
                 padding: "12px 24px",
                 border: "none",
-                backgroundColor: activeTab === 'summary' ? "white" : "transparent",
-                color: activeTab === 'summary' ? "#2170e4" : "#666",
+                backgroundColor: activeTab === 'summary' ? "var(--bg-surface)" : "transparent",
+                color: activeTab === 'summary' ? "var(--accent)" : "var(--fg-secondary)",
                 fontWeight: activeTab === 'summary' ? "600" : "400",
                 cursor: "pointer",
-                borderRight: "1px solid #e2e8f0",
+                borderRight: "1px solid var(--border)",
                 fontSize: "14px",
                 transition: "all 0.2s",
-                borderBottom: activeTab === 'summary' ? "2px solid #2170e4" : "none"
+                borderBottom: activeTab === 'summary' ? "2px solid var(--accent)" : "none"
               }}
             >
               Quick Summary
@@ -380,13 +380,13 @@ export default function DocumentWorkspacePage() {
               style={{
                 padding: "12px 24px",
                 border: "none",
-                backgroundColor: activeTab === 'metadata' ? "white" : "transparent",
-                color: activeTab === 'metadata' ? "#2170e4" : "#666",
+                backgroundColor: activeTab === 'metadata' ? "var(--bg-surface)" : "transparent",
+                color: activeTab === 'metadata' ? "var(--accent)" : "var(--fg-secondary)",
                 fontWeight: activeTab === 'metadata' ? "600" : "400",
                 cursor: "pointer",
                 fontSize: "14px",
                 transition: "all 0.2s",
-                borderBottom: activeTab === 'metadata' ? "2px solid #2170e4" : "none"
+                borderBottom: activeTab === 'metadata' ? "2px solid var(--accent)" : "none"
               }}
             >
               Academic Metadata
@@ -398,9 +398,9 @@ export default function DocumentWorkspacePage() {
               <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
                   <span style={{ fontSize: "16px" }}>✨</span>
-                  <span style={{ fontSize: "14px", fontWeight: "600", color: "#1a1a1a" }}>AI Summary</span>
+                  <span style={{ fontSize: "14px", fontWeight: "600", color: "var(--fg-primary)" }}>AI Summary</span>
                 </div>
-                <p style={{ fontSize: "14px", color: "#666", lineHeight: "1.6", margin: 0 }}>
+                <p style={{ fontSize: "14px", color: "var(--fg-secondary)", lineHeight: "1.6", margin: 0 }}>
                   This document provides a comprehensive overview of the core concepts mentioned in the file.
                   It outlines the primary theoretical framework, key methodology used in the research,
                   and summarizes the final conclusions for quick academic reference.
@@ -413,20 +413,20 @@ export default function DocumentWorkspacePage() {
                 gap: "20px"
               }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <span style={{ fontSize: "12px", color: "#94a3b8", fontWeight: "500" }}>Subject</span>
-                  <span style={{ fontSize: "14px", color: "#1a1a1a", fontWeight: "600" }}>{document.document_metadata?.subject || "Not specified"}</span>
+                  <span style={{ fontSize: "12px", color: "var(--fg-muted)", fontWeight: "500" }}>Subject</span>
+                  <span style={{ fontSize: "14px", color: "var(--fg-primary)", fontWeight: "600" }}>{document.document_metadata?.subject || "Not specified"}</span>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <span style={{ fontSize: "12px", color: "#94a3b8", fontWeight: "500" }}>Semester</span>
-                  <span style={{ fontSize: "14px", color: "#1a1a1a", fontWeight: "600" }}>{document.document_metadata?.semester || "Not specified"}</span>
+                  <span style={{ fontSize: "12px", color: "var(--fg-muted)", fontWeight: "500" }}>Semester</span>
+                  <span style={{ fontSize: "14px", color: "var(--fg-primary)", fontWeight: "600" }}>{document.document_metadata?.semester || "Not specified"}</span>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <span style={{ fontSize: "12px", color: "#94a3b8", fontWeight: "500" }}>Document Type</span>
-                  <span style={{ fontSize: "14px", color: "#1a1a1a", fontWeight: "600" }}>{document.document_type || "Other"}</span>
+                  <span style={{ fontSize: "12px", color: "var(--fg-muted)", fontWeight: "500" }}>Document Type</span>
+                  <span style={{ fontSize: "14px", color: "var(--fg-primary)", fontWeight: "600" }}>{document.document_type || "Other"}</span>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                  <span style={{ fontSize: "12px", color: "#94a3b8", fontWeight: "500" }}>Upload Date</span>
-                  <span style={{ fontSize: "14px", color: "#1a1a1a", fontWeight: "600" }}>{document.created_at ? new Date(document.created_at).toLocaleDateString() : "Unknown"}</span>
+                  <span style={{ fontSize: "12px", color: "var(--fg-muted)", fontWeight: "500" }}>Upload Date</span>
+                  <span style={{ fontSize: "14px", color: "var(--fg-primary)", fontWeight: "600" }}>{document.created_at ? new Date(document.created_at).toLocaleDateString() : "Unknown"}</span>
                 </div>
               </div>
             )}
@@ -442,8 +442,8 @@ export default function DocumentWorkspacePage() {
           right: 0,
           bottom: 0,
           width: "35%",
-          backgroundColor: "white",
-          boxShadow: "-5px 0 25px rgba(0,0,0,0.1)",
+          backgroundColor: "var(--bg-surface)",
+          boxShadow: "-5px 0 25px var(--shadow)",
           zIndex: 200,
           display: "flex",
           flexDirection: "column",
@@ -458,19 +458,19 @@ export default function DocumentWorkspacePage() {
           `}</style>
           <div style={{
             padding: "20px",
-            borderBottom: "1px solid #e2e8f0",
+            borderBottom: "1px solid var(--border)",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            backgroundColor: "white"
+            backgroundColor: "var(--bg-surface)"
           }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <span style={{ fontWeight: "bold", fontSize: "16px", color: "#1a1a1a" }}>AI Assistant</span>
-              <span style={{ fontSize: "12px", color: "#2170e4", fontWeight: "500" }}>
+              <span style={{ fontWeight: "bold", fontSize: "16px", color: "var(--fg-primary)" }}>AI Assistant</span>
+              <span style={{ fontSize: "12px", color: "var(--accent)", fontWeight: "500" }}>
                 Context: {document.original_filename || document.filename}
               </span>
             </div>
-            <button onClick={() => setIsDrawerOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "#666" }}>✕</button>
+            <button onClick={() => setIsDrawerOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "var(--fg-secondary)" }}>✕</button>
           </div>
 
           <div style={{
@@ -480,7 +480,7 @@ export default function DocumentWorkspacePage() {
             display: "flex",
             flexDirection: "column",
             gap: "16px",
-            backgroundColor: "#fcfcfc"
+            backgroundColor: "var(--bg-canvas)"
           }}>
             {messages.map((msg, idx) => (
               <div key={idx} style={{
@@ -493,16 +493,16 @@ export default function DocumentWorkspacePage() {
                   maxWidth: "80%",
                   padding: "10px 14px",
                   borderRadius: msg.role === 'user' ? "12px 12px 2px 12px" : "12px 12px 12px 2px",
-                  backgroundColor: msg.role === 'user' ? "#2170e4" : "white",
-                  color: msg.role === 'user' ? "white" : "#444",
+                  backgroundColor: msg.role === 'user' ? "var(--accent)" : "var(--bg-surface)",
+                  color: msg.role === 'user' ? "white" : "var(--fg-primary)",
                   fontSize: "14px",
                   lineHeight: "1.5",
-                  boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
-                  border: msg.role === 'assistant' ? "1px solid #e2e8f0" : "none"
+                  boxShadow: "0 2px 4px var(--shadow)",
+                  border: msg.role === 'assistant' ? "1px solid var(--border)" : "none"
                 }}>
                   {msg.content}
                 </div>
-                <span style={{ fontSize: "10px", color: "#94a3b8", margin: "0 4px" }}>
+                <span style={{ fontSize: "10px", color: "var(--fg-muted)", margin: "0 4px" }}>
                   {msg.role === 'user' ? 'You' : 'Academic AI'}
                 </span>
               </div>
@@ -512,7 +512,7 @@ export default function DocumentWorkspacePage() {
                 display: "flex",
                 alignItems: "center",
                 gap: "4px",
-                color: "#94a3b8",
+                color: "var(--fg-muted)",
                 fontSize: "12px",
                 marginLeft: "8px"
               }}>
@@ -524,8 +524,8 @@ export default function DocumentWorkspacePage() {
 
           <div style={{
             padding: "20px",
-            borderTop: "1px solid #e2e8f0",
-            backgroundColor: "white"
+            borderTop: "1px solid var(--border)",
+            backgroundColor: "var(--bg-surface)"
           }}>
             <form onSubmit={handleSendMessage} style={{ display: "flex", gap: "8px" }}>
               <input
@@ -537,7 +537,9 @@ export default function DocumentWorkspacePage() {
                   flex: 1,
                   padding: "12px",
                   borderRadius: "8px",
-                  border: "1px solid #ddd",
+                  border: "1px solid var(--border)",
+                  backgroundColor: "var(--bg-surface)",
+                  color: "var(--fg-primary)",
                   fontSize: "14px",
                   outline: "none"
                 }}
@@ -547,7 +549,7 @@ export default function DocumentWorkspacePage() {
                 disabled={!chatInput.trim() || isTyping}
                 style={{
                   padding: "0 16px",
-                  backgroundColor: "#2170e4",
+                  backgroundColor: "var(--accent)",
                   color: "white",
                   border: "none",
                   borderRadius: "8px",
@@ -580,21 +582,22 @@ export default function DocumentWorkspacePage() {
           fontFamily: "sans-serif"
         }}>
           <div style={{
-            backgroundColor: "white",
+            backgroundColor: "var(--bg-surface)",
             borderRadius: "20px",
             width: "450px",
             padding: "32px",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.2)",
-            position: "relative"
+            boxShadow: "0 20px 50px var(--shadow)",
+            position: "relative",
+            color: "var(--fg-primary)"
           }}>
             <div style={{ textAlign: "center", marginBottom: "24px" }}>
-              <h2 style={{ fontSize: "22px", fontWeight: "bold", color: "#1a1a1a", margin: 0 }}>Edit Document Properties</h2>
-              <p style={{ fontSize: "14px", color: "#666", marginTop: "8px" }}>Update the academic metadata for this file</p>
+              <h2 style={{ fontSize: "22px", fontWeight: "bold", color: "var(--fg-primary)", margin: 0 }}>Edit Document Properties</h2>
+              <p style={{ fontSize: "14px", color: "var(--fg-secondary)", marginTop: "8px" }}>Update the academic metadata for this file</p>
             </div>
 
             <form onSubmit={handleUpdateMetadata} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <label style={{ fontSize: "14px", fontWeight: "600", color: "#444" }}>Subject</label>
+                <label style={{ fontSize: "14px", fontWeight: "600", color: "var(--fg-secondary)" }}>Subject</label>
                 <input
                   type="text"
                   name="subject"
@@ -602,7 +605,9 @@ export default function DocumentWorkspacePage() {
                   style={{
                     padding: "12px",
                     borderRadius: "8px",
-                    border: "1px solid #ddd",
+                    border: "1px solid var(--border)",
+                      backgroundColor: "var(--bg-surface)",
+                      color: "var(--fg-primary)",
                     fontSize: "14px",
                     outline: "none"
                   }}
@@ -610,7 +615,7 @@ export default function DocumentWorkspacePage() {
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <label style={{ fontSize: "14px", fontWeight: "600", color: "#444" }}>Semester</label>
+                <label style={{ fontSize: "14px", fontWeight: "600", color: "var(--fg-secondary)" }}>Semester</label>
                 <input
                   type="text"
                   name="semester"
@@ -618,7 +623,9 @@ export default function DocumentWorkspacePage() {
                   style={{
                     padding: "12px",
                     borderRadius: "8px",
-                    border: "1px solid #ddd",
+                    border: "1px solid var(--border)",
+                      backgroundColor: "var(--bg-surface)",
+                      color: "var(--fg-primary)",
                     fontSize: "14px",
                     outline: "none"
                   }}
@@ -626,17 +633,18 @@ export default function DocumentWorkspacePage() {
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <label style={{ fontSize: "14px", fontWeight: "600", color: "#444" }}>Document Type</label>
+                <label style={{ fontSize: "14px", fontWeight: "600", color: "var(--fg-secondary)" }}>Document Type</label>
                 <select
                   name="document_type"
                   defaultValue={document.type || "other"}
                   style={{
                     padding: "12px",
                     borderRadius: "8px",
-                    border: "1px solid #ddd",
+                    border: "1px solid var(--border)",
                     fontSize: "14px",
                     outline: "none",
-                    backgroundColor: "white"
+                    backgroundColor: "var(--bg-surface)",
+                    color: "var(--fg-primary)"
                   }}
                 >
                   <option value="lecture_notes">Lecture Notes</option>
@@ -656,13 +664,13 @@ export default function DocumentWorkspacePage() {
                   style={{
                     flex: 1,
                     padding: "12px",
-                    backgroundColor: "white",
-                    border: "1px solid #ddd",
+                    backgroundColor: "var(--bg-surface)",
+                    border: "1px solid var(--border)",
                     borderRadius: "8px",
                     cursor: "pointer",
                     fontSize: "14px",
                     fontWeight: "500",
-                    color: "#666"
+                    color: "var(--fg-secondary)"
                   }}
                 >
                   Cancel
@@ -672,7 +680,7 @@ export default function DocumentWorkspacePage() {
                   style={{
                     flex: 1,
                     padding: "12px",
-                    backgroundColor: "#2170e4",
+                    backgroundColor: "var(--accent)",
                     color: "white",
                     border: "none",
                     borderRadius: "8px",
@@ -706,17 +714,17 @@ export default function DocumentWorkspacePage() {
           fontFamily: "sans-serif"
         }}>
           <div style={{
-            backgroundColor: "white",
+            backgroundColor: "var(--bg-surface)",
             borderRadius: "20px",
             width: "400px",
             padding: "32px",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.2)",
+            boxShadow: "0 20px 50px var(--shadow)",
             textAlign: "center"
           }}>
             <div style={{ fontSize: "48px", marginBottom: "16px" }}>⚠️</div>
-            <h2 style={{ fontSize: "22px", fontWeight: "bold", color: "#1a1a1a", marginBottom: "8px" }}>Delete Document?</h2>
-            <p style={{ fontSize: "14px", color: "#666", marginBottom: "24px" }}>
-              Are you sure you want to delete <strong style={{ color: "#1a1a1a" }}>{document.original_filename || document.filename}</strong>? This action cannot be undone.
+            <h2 style={{ fontSize: "22px", fontWeight: "bold", color: "var(--fg-primary)", marginBottom: "8px" }}>Delete Document?</h2>
+            <p style={{ fontSize: "14px", color: "var(--fg-secondary)", marginBottom: "24px" }}>
+              Are you sure you want to delete <strong style={{ color: "var(--fg-primary)" }}>{document.original_filename || document.filename}</strong>? This action cannot be undone.
             </p>
             <div style={{ display: "flex", gap: "12px" }}>
               <button
@@ -724,13 +732,13 @@ export default function DocumentWorkspacePage() {
                 style={{
                   flex: 1,
                   padding: "12px",
-                  backgroundColor: "white",
-                  border: "1px solid #ddd",
+                  backgroundColor: "var(--bg-surface)",
+                  border: "1px solid var(--border)",
                   borderRadius: "8px",
                   cursor: "pointer",
                   fontSize: "14px",
                   fontWeight: "500",
-                  color: "#666"
+                  color: "var(--fg-secondary)"
                 }}
               >
                 Cancel

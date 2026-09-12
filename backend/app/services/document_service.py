@@ -86,6 +86,7 @@ class DocumentService:
         content_type: str | None,
         document_type: DocumentType | None = None,
         document_metadata: dict | None = None,
+        course_id: Optional[UUID] = None,
     ) -> Document:
         """Validate an upload, persist the bytes, return a new ORM instance.
 
@@ -139,6 +140,7 @@ class DocumentService:
             upload_status=DocumentUploadStatus.UPLOADING,
             document_type=document_type or DocumentType.OTHER,
             document_metadata=document_metadata,
+            course_id=course_id,
         )
         doc = await self.repo.create(doc)
 

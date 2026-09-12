@@ -82,8 +82,8 @@ export default function CoursesPage() {
 
   if (isLoading) {
     return (
-      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh", backgroundColor: "#f0f2f5", fontFamily: "sans-serif" }}>
-        <p style={{ color: "#666", fontSize: "16px" }}>Loading your courses...</p>
+      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh", backgroundColor: "var(--bg-canvas)", fontFamily: "sans-serif" }}>
+        <p style={{ color: "var(--fg-secondary)", fontSize: "16px" }}>Loading your courses...</p>
       </div>
     );
   }
@@ -93,7 +93,7 @@ export default function CoursesPage() {
       display: "flex",
       height: "100vh",
       width: "100vw",
-      backgroundColor: "#f0f2f5",
+      backgroundColor: "var(--bg-canvas)",
       fontFamily: "sans-serif",
       margin: 0,
       padding: 0,
@@ -101,8 +101,8 @@ export default function CoursesPage() {
     }}>
       <div style={{
         width: "260px",
-        backgroundColor: "#1a1f2e",
-        color: "white",
+        backgroundColor: "var(--bg-surface-alt)",
+        color: "var(--fg-primary)",
         display: "flex",
         flexDirection: "column",
         padding: "24px 0",
@@ -113,7 +113,7 @@ export default function CoursesPage() {
           fontSize: "20px",
           fontWeight: "bold",
           letterSpacing: "-0.5px",
-          color: "#fff"
+          color: "var(--fg-primary)"
         }}>
           AcademicOS
         </div>
@@ -128,7 +128,7 @@ export default function CoursesPage() {
                 fontSize: "14px",
                 fontWeight: "500",
                 cursor: "pointer",
-                color: item.label === "Courses" ? "#fff" : "#94a3b8",
+                color: item.label === "Courses" ? "var(--fg-primary)" : "var(--fg-secondary)",
                 backgroundColor: item.label === "Courses" ? "rgba(255,255,255,0.1)" : "transparent",
                 transition: "all 0.2s"
               }}>
@@ -155,13 +155,13 @@ export default function CoursesPage() {
           gap: "32px"
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <h1 style={{ fontSize: "28px", fontWeight: "bold", color: "#1a1a1a", margin: 0 }}>
+            <h1 style={{ fontSize: "28px", fontWeight: "bold", color: "var(--fg-primary)", margin: 0 }}>
               Your Learning Journey
             </h1>
             <button
               onClick={() => setIsModalOpen(true)}
               style={{
-                backgroundColor: "#2170e4",
+                backgroundColor: "var(--accent)",
                 color: "white",
                 padding: "10px 20px",
                 borderRadius: "8px",
@@ -181,10 +181,10 @@ export default function CoursesPage() {
           }}>
             {displayCourses.map((course: any) => (
               <div key={course.id || course.title} style={{
-                backgroundColor: "white",
+                backgroundColor: "var(--bg-surface)",
                 borderRadius: "16px",
-                border: "1px solid #e2e8f0",
-                boxShadow: "0 4px 6px rgba(0,0,0,0.02)",
+                border: "1px solid var(--border)",
+                boxShadow: "0 4px 6px var(--shadow)",
                 overflow: "hidden",
                 display: "flex",
                 flexDirection: "column",
@@ -209,7 +209,7 @@ export default function CoursesPage() {
                     </h3>
                   </div>
 
-                  <div style={{ fontSize: "13px", color: "#666", fontWeight: "500" }}>
+                  <div style={{ fontSize: "13px", color: "var(--fg-secondary)", fontWeight: "500" }}>
                     {course.lessons || "Details available in workspace"}
                   </div>
 
@@ -234,9 +234,9 @@ export default function CoursesPage() {
                   </div>
 
                   <button style={{
-                    backgroundColor: "white",
-                    color: "#2170e4",
-                    border: "1px solid #2170e4",
+                    backgroundColor: "var(--bg-surface)",
+                    color: "var(--accent)",
+                    border: "1px solid var(--accent)",
                     padding: "10px",
                     borderRadius: "8px",
                     fontWeight: "600",
@@ -270,27 +270,28 @@ export default function CoursesPage() {
           backdropFilter: "blur(4px)"
         }}>
           <div style={{
-            backgroundColor: "white",
+            backgroundColor: "var(--bg-surface)",
             padding: "32px",
             borderRadius: "24px",
             width: "450px",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.15)",
+            boxShadow: "0 20px 50px var(--shadow)",
             display: "flex",
             flexDirection: "column",
-            gap: "24px"
+            gap: "24px",
+            color: "var(--fg-primary)"
           }}>
             <div>
-              <h2 style={{ fontSize: "24px", fontWeight: "bold", margin: "0 0 8px 0", color: "#1a1a1a" }}>
+              <h2 style={{ fontSize: "24px", fontWeight: "bold", margin: "0 0 8px 0", color: "var(--fg-primary)" }}>
                 Enroll New Course
               </h2>
-              <p style={{ fontSize: "14px", color: "#666", margin: 0 }}>
+              <p style={{ fontSize: "14px", color: "var(--fg-secondary)", margin: 0 }}>
                 Create a new course workspace to start organizing your materials.
               </p>
             </div>
 
             <form onSubmit={handleCreateCourse} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <label style={{ fontSize: "14px", fontWeight: "600", color: "#444" }}>Course Name</label>
+                <label style={{ fontSize: "14px", fontWeight: "600", color: "var(--fg-secondary)" }}>Course Name</label>
                 <input
                   type="text"
                   placeholder="e.g. Advanced Machine Learning"
@@ -299,7 +300,9 @@ export default function CoursesPage() {
                   style={{
                     padding: "12px",
                     borderRadius: "8px",
-                    border: "1px solid #ddd",
+                    border: "1px solid var(--border)",
+                    backgroundColor: "var(--bg-surface)",
+                    color: "var(--fg-primary)",
                     fontSize: "14px",
                     outline: "none"
                   }}
@@ -307,7 +310,7 @@ export default function CoursesPage() {
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <label style={{ fontSize: "14px", fontWeight: "600", color: "#444" }}>Course Code (Optional)</label>
+                <label style={{ fontSize: "14px", fontWeight: "600", color: "var(--fg-secondary)" }}>Course Code (Optional)</label>
                 <input
                   type="text"
                   placeholder="e.g. CS101"
@@ -316,7 +319,9 @@ export default function CoursesPage() {
                   style={{
                     padding: "12px",
                     borderRadius: "8px",
-                    border: "1px solid #ddd",
+                    border: "1px solid var(--border)",
+                    backgroundColor: "var(--bg-surface)",
+                    color: "var(--fg-primary)",
                     fontSize: "14px",
                     outline: "none"
                   }}
@@ -324,7 +329,7 @@ export default function CoursesPage() {
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <label style={{ fontSize: "14px", fontWeight: "600", color: "#444" }}>Description (Optional)</label>
+                <label style={{ fontSize: "14px", fontWeight: "600", color: "var(--fg-secondary)" }}>Description (Optional)</label>
                 <textarea
                   placeholder="Add a brief description..."
                   value={newCourse.description}
@@ -332,7 +337,9 @@ export default function CoursesPage() {
                   style={{
                     padding: "12px",
                     borderRadius: "8px",
-                    border: "1px solid #ddd",
+                    border: "1px solid var(--border)",
+                    backgroundColor: "var(--bg-surface)",
+                    color: "var(--fg-primary)",
                     fontSize: "14px",
                     outline: "none",
                     minHeight: "80px",
@@ -348,9 +355,9 @@ export default function CoursesPage() {
                   style={{
                     flex: 1,
                     padding: "12px",
-                    backgroundColor: "white",
-                    color: "#666",
-                    border: "1px solid #ddd",
+                    backgroundColor: "var(--bg-surface)",
+                    color: "var(--fg-secondary)",
+                    border: "1px solid var(--border)",
                     borderRadius: "8px",
                     fontWeight: "600",
                     cursor: "pointer"
@@ -364,7 +371,7 @@ export default function CoursesPage() {
                   style={{
                     flex: 1,
                     padding: "12px",
-                    backgroundColor: isCreating ? "#ccc" : "#2170e4",
+                    backgroundColor: isCreating ? "var(--fg-muted)" : "var(--accent)",
                     color: "white",
                     border: "none",
                     borderRadius: "8px",

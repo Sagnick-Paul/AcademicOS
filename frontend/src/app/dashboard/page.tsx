@@ -19,7 +19,7 @@ export default function DashboardPage() {
       display: "flex",
       height: "100vh",
       width: "100vw",
-      backgroundColor: "#f0f2f5",
+      backgroundColor: "var(--bg-canvas)",
       fontFamily: "sans-serif",
       margin: 0,
       padding: 0,
@@ -28,8 +28,8 @@ export default function DashboardPage() {
       {/* Sidebar */}
       <div style={{
         width: "260px",
-        backgroundColor: "#1a1f2e", // Deep Corporate Navy
-        color: "white",
+        backgroundColor: "var(--bg-surface-alt)",
+        color: "var(--fg-primary)",
         display: "flex",
         flexDirection: "column",
         padding: "24px 0",
@@ -41,7 +41,7 @@ export default function DashboardPage() {
           fontSize: "20px",
           fontWeight: "bold",
           letterSpacing: "-0.5px",
-          color: "#fff"
+          color: "var(--fg-primary)"
         }}>
           AcademicOS
         </div>
@@ -57,7 +57,7 @@ export default function DashboardPage() {
                 fontSize: "14px",
                 fontWeight: "500",
                 cursor: "pointer",
-                color: item.label === "Dashboard" ? "#fff" : "#94a3b8",
+                color: item.label === "Dashboard" ? "var(--fg-primary)" : "var(--fg-secondary)",
                 backgroundColor: item.label === "Dashboard" ? "rgba(255,255,255,0.1)" : "transparent",
                 transition: "all 0.2s"
               }}>
@@ -88,10 +88,10 @@ export default function DashboardPage() {
         }}>
           {/* Welcome Header */}
           <div>
-            <h1 style={{ fontSize: "28px", fontWeight: "bold", color: "#1a1a1a", margin: 0 }}>
+            <h1 style={{ fontSize: "28px", fontWeight: "bold", color: "var(--fg-primary)", margin: 0 }}>
               Welcome back, User! 👋
             </h1>
-            <p style={{ fontSize: "16px", color: "#666", margin: "4px 0 0 0" }}>
+            <p style={{ fontSize: "16px", color: "var(--fg-secondary)", margin: "4px 0 0 0" }}>
               Here is what's happening with your studies today.
             </p>
           </div>
@@ -108,16 +108,16 @@ export default function DashboardPage() {
               { label: "Pending Tasks", value: "7", color: "#f59e0b" },
             ].map((stat) => (
               <div key={stat.label} style={{
-                backgroundColor: "white",
+                backgroundColor: "var(--bg-surface)",
                 padding: "24px",
                 borderRadius: "16px",
-                boxShadow: "0 4px 6px rgba(0,0,0,0.02)",
-                border: "1px solid #e2e8f0",
+                boxShadow: "0 4px 6px var(--shadow)",
+                border: "1px solid var(--border)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "8px"
               }}>
-                <span style={{ fontSize: "14px", fontWeight: "500", color: "#666" }}>{stat.label}</span>
+                <span style={{ fontSize: "14px", fontWeight: "500", color: "var(--fg-secondary)" }}>{stat.label}</span>
                 <span style={{ fontSize: "32px", fontWeight: "bold", color: stat.color }}>{stat.value}</span>
               </div>
             ))}
@@ -131,13 +131,13 @@ export default function DashboardPage() {
           }}>
             {/* Progress Bars Card */}
             <div style={{
-              backgroundColor: "white",
+              backgroundColor: "var(--bg-surface)",
               padding: "24px",
               borderRadius: "16px",
-              border: "1px solid #e2e8f0",
-              boxShadow: "0 4px 6px rgba(0,0,0,0.02)"
+              border: "1px solid var(--border)",
+              boxShadow: "0 4px 6px var(--shadow)"
             }}>
-              <h2 style={{ fontSize: "18px", fontWeight: "bold", color: "#1a1a1a", marginBottom: "20px" }}>
+              <h2 style={{ fontSize: "18px", fontWeight: "bold", color: "var(--fg-primary)", marginBottom: "20px" }}>
                 Course Progress
               </h2>
               <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -148,12 +148,12 @@ export default function DashboardPage() {
                 ].map((course) => (
                   <div key={course.name} style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "14px", fontWeight: "500" }}>
-                      <span style={{ color: "#444" }}>{course.name}</span>
-                      <span style={{ color: "#666" }}>{course.progress}%</span>
+                      <span style={{ color: "var(--fg-primary)" }}>{course.name}</span>
+                      <span style={{ color: "var(--fg-secondary)" }}>{course.progress}%</span>
                     </div>
                     <div style={{
                       height: "8px",
-                      backgroundColor: "#e2e8f0",
+                      backgroundColor: "var(--border-muted)",
                       borderRadius: "4px",
                       overflow: "hidden"
                     }}>
@@ -172,16 +172,16 @@ export default function DashboardPage() {
 
             {/* Pie Chart Card */}
             <div style={{
-              backgroundColor: "white",
+              backgroundColor: "var(--bg-surface)",
               padding: "24px",
               borderRadius: "16px",
-              border: "1px solid #e2e8f0",
-              boxShadow: "0 4px 6px rgba(0,0,0,0.02)",
+              border: "1px solid var(--border)",
+              boxShadow: "0 4px 6px var(--shadow)",
               display: "flex",
               flexDirection: "column",
               alignItems: "center"
             }}>
-              <h2 style={{ fontSize: "18px", fontWeight: "bold", color: "#1a1a1a", marginBottom: "20px", alignSelf: "flex-start" }}>
+              <h2 style={{ fontSize: "18px", fontWeight: "bold", color: "var(--fg-primary)", marginBottom: "20px", alignSelf: "flex-start" }}>
                 Time Allocation
               </h2>
 
@@ -211,13 +211,13 @@ export default function DashboardPage() {
                     alignItems: "center",
                     justifyContent: "space-between",
                     fontSize: "14px",
-                    color: "#444"
+                    color: "var(--fg-primary)"
                   }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                       <div style={{ width: "12px", height: "12px", borderRadius: "2px", backgroundColor: item.color }} />
                       <span>{item.label}</span>
                     </div>
-                    <span style={{ fontWeight: "600", color: "#666" }}>{item.percentage}</span>
+                    <span style={{ fontWeight: "600", color: "var(--fg-secondary)" }}>{item.percentage}</span>
                   </div>
                 ))}
               </div>
