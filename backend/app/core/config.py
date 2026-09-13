@@ -40,7 +40,7 @@ class Settings(BaseSettings):
 
     # Embeddings configuration
     EMBEDDING_PROVIDER: str = "local"  # "local", "openai", "gemini", etc.
-    EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
+    EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
     EMBEDDING_DIMENSION: int = 384
 
     # Qdrant vector store
@@ -55,13 +55,16 @@ class Settings(BaseSettings):
     # "mock" is forced automatically when ENVIRONMENT == "test".
     LLM_PROVIDER: str = "gemini"
     # Model identifier passed to the provider (e.g. "gemini-1.5-flash").
-    LLM_MODEL: str = "gemini-1.5-flash-latest"
+    LLM_MODEL: str = "gemini-3.5-flash-lite"
     # Provider keys (placeholders — set real values in your local .env).
     OPENAI_API_KEY: str = ""
     ANTHROPIC_API_KEY: str = ""
     GEMINI_API_KEY: str = ""
     # Override only for testing / proxying Gemini; defaults to the public host.
     GEMINI_API_BASE: str = "https://generativelanguage.googleapis.com/v1beta"
+
+    # OCR configuration
+    OCR_ENGINE: str = "tesseract"  # "tesseract", "stub"
 
     # Storage
     UPLOAD_DIR: str = "app/uploads"

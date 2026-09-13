@@ -37,7 +37,7 @@ logger = get_logger(__name__)
 class GeminiLLMProvider(BaseLLMProvider):
     """LLM provider backed by Google's Gemini REST API."""
 
-    BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
+    BASE_URL = "https://generativelanguage.googleapis.com/v1"
 
     def __init__(
         self,
@@ -88,8 +88,10 @@ class GeminiLLMProvider(BaseLLMProvider):
                 f"Gemini server error: {resp.status_code} {resp.text[:200]}"
             )
         if resp.status_code >= 400:
+            error_text = resp.text[:500]
+            logger.error("Gemini API error (%s): %s", resp.status_code, error_text)
             raise LLMRequestRejected(
-                f"Gemini request rejected ({resp.status_code}): {resp.text[:200]}"
+                f"Gemini request rejected ({resp.status_code}): {error_text}"
             )
 
         try:

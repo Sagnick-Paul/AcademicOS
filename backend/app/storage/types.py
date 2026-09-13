@@ -143,7 +143,13 @@ def detect_file_type(
         return None
 
     magic_candidates = _candidate_from_magic(content)
-    if magic_candidates is None or by_ext not in magic_candidates:
+    if magic_candidates is None:
+        # Plain text files have no consistent magic bytes.
+        # Allow them if extension and MIME agree it's "txt".
+        if by_ext == "txt":
+            return by_ext
+        return None
+    if by_ext not in magic_candidates:
         return None
 
     return by_ext

@@ -3,11 +3,25 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { TopBar } from "@/components/layout/TopBar";
+import { Sidebar } from "@/components/layout/Sidebar";
 import { coursesApi } from "@/lib/api/courses";
 import { Course } from "@/types";
+import {
+  Button,
+  Card,
+  Badge,
+  SectionHeader,
+  EmptyState,
+  Skeleton,
+  Modal,
+  Input,
+  MasteryIndicator,
+  AIInsightCard
+} from "@/components/ui";
 
 export default function CoursesPage() {
   const router = useRouter();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [courses, setCourses] = useState<Course[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -23,6 +37,7 @@ export default function CoursesPage() {
     { label: "Dashboard", path: "/dashboard" },
     { label: "Courses", path: "/courses" },
     { label: "Documents", path: "/documents" },
+    { label: "Knowledge", path: "/knowledge" },
     { label: "Chat", path: "/chat" },
   ];
 
@@ -69,323 +84,170 @@ export default function CoursesPage() {
     }
   }
 
-  const mockCourses = [
-    { id: "mock-1", name: "Advanced Machine Learning", progress: 75, color: "#2170e4", lessons: "24/32 Lessons", thumbnail: "#dbeafe" },
-    { id: "mock-2", name: "Quantum Physics I", progress: 40, color: "#10b981", lessons: "8/20 Lessons", thumbnail: "#dcfce7" },
-    { id: "mock-3", name: "Discrete Mathematics", progress: 90, color: "#f59e0b", lessons: "18/20 Lessons", thumbnail: "#fef3c7" },
-    { id: "mock-4", name: "Linear Algebra", progress: 15, color: "#ef4444", lessons: "3/20 Lessons", thumbnail: "#fee2e2" },
-    { id: "mock-5", name: "Data Structures", progress: 60, color: "#8b5cf6", lessons: "12/20 Lessons", thumbnail: "#ede9fe" },
-    { id: "mock-6", name: "Algorithm Design", progress: 30, color: "#06b6d4", lessons: "6/20 Lessons", thumbnail: "#cffafe" },
-  ];
+  async function handleDeleteCourse(id: string, e: React.MouseEvent) {
+    e.stopPropagation();
+    if (!confirm("Are you sure you want to delete this course? This action cannot be undone.")) return;
 
-  const displayCourses = courses.length > 0 ? courses : mockCourses;
+    try {
+      await coursesApi.remove(id);
+      setCourses(prev => prev.filter(c => c.id !== id));
+    } catch (e: any) {
+      console.error("Failed to delete course", e);
+      alert(e.message || "Failed to delete course. Please try again.");
+    }
+  }
 
   if (isLoading) {
     return (
-      <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh", backgroundColor: "var(--bg-canvas)", fontFamily: "sans-serif" }}>
-        <p style={{ color: "var(--fg-secondary)", fontSize: "16px" }}>Loading your courses...</p>
+      <div className="flex h-screen w-screen bg-[var(--bg-canvas)] overflow-hidden">
+        <div className="hidden lg:flex w-64 bg-[var(--bg-surface-alt)] text-[var(--fg-primary)] flex-col p-6 gap-8 shrink-0 border-r border-[var(--border)]">
+          <div className="text-xl font-bold tracking-tight text-[var(--fg-primary)]">AcademicOS</div>
+          <nav className="flex flex-col gap-1">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="px-3 py-2 rounded-md text-sm font-medium text-[var(--fg-secondary)]"><div className="h-4 w-24 bg-[var(--border-muted)] rounded" /></div>
+            ))}
+          </nav>
+        </div>
+        <div className="flex-1 p-8 flex flex-col gap-8">
+          <Skeleton height={60} width="300px" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Skeleton height={180} />
+            <Skeleton height={180} />
+            <Skeleton height={180} />
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
-    <div style={{
-      display: "flex",
-      height: "100vh",
-      width: "100vw",
-      backgroundColor: "var(--bg-canvas)",
-      fontFamily: "sans-serif",
-      margin: 0,
-      padding: 0,
-      overflow: "hidden"
-    }}>
-      <div style={{
-        width: "260px",
-        backgroundColor: "var(--bg-surface-alt)",
-        color: "var(--fg-primary)",
-        display: "flex",
-        flexDirection: "column",
-        padding: "24px 0",
-        flexShrink: 0
-      }}>
-        <div style={{
-          padding: "0 24px 32px 24px",
-          fontSize: "20px",
-          fontWeight: "bold",
-          letterSpacing: "-0.5px",
-          color: "var(--fg-primary)"
-        }}>
-          AcademicOS
-        </div>
+    <div className="flex h-screen w-screen bg-[var(--bg-canvas)] overflow-hidden">
+      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
-        <nav style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-          {navItems.map((item) => (
-            <div
-              key={item.label}
-              onClick={() => router.push(item.path)}
-              style={{
-                padding: "12px 24px",
-                fontSize: "14px",
-                fontWeight: "500",
-                cursor: "pointer",
-                color: item.label === "Courses" ? "var(--fg-primary)" : "var(--fg-secondary)",
-                backgroundColor: item.label === "Courses" ? "rgba(255,255,255,0.1)" : "transparent",
-                transition: "all 0.2s"
-              }}>
-              {item.label}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <TopBar
+          title="My Courses"
+          onMenuToggle={() => setIsSidebarOpen(true)}
+        />
+
+        <div className="flex-1 overflow-y-auto p-4 md:p-8">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-8">
+            <div>
+              <h1 className="text-2xl md:text-3xl font-bold text-[var(--fg-primary)] mb-1">
+                My Courses
+              </h1>
+              <p className="text-[var(--fg-secondary)] text-sm md:text-base">
+                Your academic workspace.
+              </p>
             </div>
-          ))}
-        </nav>
-      </div>
-
-      <div style={{
-        flex: 1,
-        display: "flex",
-        flexDirection: "column",
-        overflow: "hidden"
-      }}>
-        <TopBar title="My Courses" />
-
-        <div style={{
-          flex: 1,
-          overflowY: "auto",
-          padding: "32px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "32px"
-        }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <h1 style={{ fontSize: "28px", fontWeight: "bold", color: "var(--fg-primary)", margin: 0 }}>
-              Your Learning Journey
-            </h1>
-            <button
-              onClick={() => setIsModalOpen(true)}
-              style={{
-                backgroundColor: "var(--accent)",
-                color: "white",
-                padding: "10px 20px",
-                borderRadius: "8px",
-                border: "none",
-                fontWeight: "600",
-                cursor: "pointer",
-                fontSize: "14px"
-              }}>
+            <Button onClick={() => setIsModalOpen(true)}>
               + Enroll New Course
-            </button>
+            </Button>
           </div>
 
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-            gap: "24px"
-          }}>
-            {displayCourses.map((course: any) => (
-              <div key={course.id || course.title} style={{
-                backgroundColor: "var(--bg-surface)",
-                borderRadius: "16px",
-                border: "1px solid var(--border)",
-                boxShadow: "0 4px 6px var(--shadow)",
-                overflow: "hidden",
-                display: "flex",
-                flexDirection: "column",
-                transition: "transform 0.2s",
-                cursor: "pointer"
-              }} onClick={() => router.push(`/courses/${course.id || "mock-1"}`)}>
-                <div style={{
-                  height: "160px",
-                  backgroundColor: course.thumbnail || "#dbeafe",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "40px"
-                }}>
-                  📚
-                </div>
-
-                <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "8px" }}>
-                    <h3 style={{ fontSize: "18px", fontWeight: "bold", color: "#1a1a1a", margin: 0, lineHeight: "1.4" }}>
-                      {course.name || course.title}
-                    </h3>
-                  </div>
-
-                  <div style={{ fontSize: "13px", color: "var(--fg-secondary)", fontWeight: "500" }}>
-                    {course.lessons || "Details available in workspace"}
-                  </div>
-
-                  <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", fontWeight: "600", color: "#666" }}>
-                      <span>Progress</span>
-                      <span>{course.progress}%</span>
+          {courses.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {courses.map((course) => (
+                <Card
+                  key={course.id}
+                  className="p-5 hover:border-[var(--accent)] transition-all duration-200 cursor-pointer group"
+                  onClick={() => router.push(`/courses/${course.id}`)}
+                >
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-lg font-bold text-[var(--fg-primary)] group-hover:text-[var(--accent)] transition-colors">
+                        {course.name}
+                      </h3>
+                      {course.code && (
+                        <span className="text-xs font-medium text-[var(--fg-secondary)] uppercase tracking-wider">
+                          {course.code}
+                        </span>
+                      )}
                     </div>
-                    <div style={{
-                      height: "6px",
-                      backgroundColor: "#e2e8f0",
-                      borderRadius: "3px",
-                      overflow: "hidden"
-                    }}>
-                      <div style={{
-                        width: `${course.progress}%`,
-                        height: "100%",
-                        backgroundColor: course.color || "#2170e4",
-                        borderRadius: "3px"
-                      }} />
-                    </div>
+                    <button
+                      onClick={(e) => handleDeleteCourse(course.id, e)}
+                      className="p-2 text-[var(--fg-muted)] hover:text-red-500 transition-colors rounded-md hover:bg-red-500/10"
+                      title="Delete Course"
+                    >
+                      ✕
+                    </button>
                   </div>
 
-                  <button style={{
-                    backgroundColor: "var(--bg-surface)",
-                    color: "var(--accent)",
-                    border: "1px solid var(--accent)",
-                    padding: "10px",
-                    borderRadius: "8px",
-                    fontWeight: "600",
-                    fontSize: "14px",
-                    cursor: "pointer",
-                    marginTop: "4px",
-                    transition: "all 0.2s"
-                  }}>
-                    Continue Learning
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-3 p-3 rounded-xl bg-[var(--bg-surface-alt)] border border-[var(--border)]">
+                      <MasteryIndicator
+                        label="Course Mastery"
+                        percentage={0}
+                        status="learning"
+                      />
+                      <div className="flex items-center gap-2 text-[10px] text-[var(--fg-muted)] italic">
+                        <span>✨ AI analyzing your materials...</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-[var(--fg-secondary)]">
+                      <span>Last activity: {new Date(course.updated_at).toLocaleDateString()}</span>
+                    </div>
+
+                    <Button variant="secondary" size="sm" className="w-full">
+                      Continue Learning
+                    </Button>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              title="No Courses Enrolled"
+              description="Your workspace is empty. Start by enrolling in your first academic course."
+              action={<Button onClick={() => setIsModalOpen(true)}>Enroll Now</Button>}
+              className="py-20"
+            />
+          )}
         </div>
       </div>
 
       {/* Create Course Modal */}
-      {isModalOpen && (
-        <div style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: "rgba(0,0,0,0.5)",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          zIndex: 1000,
-          backdropFilter: "blur(4px)"
-        }}>
-          <div style={{
-            backgroundColor: "var(--bg-surface)",
-            padding: "32px",
-            borderRadius: "24px",
-            width: "450px",
-            boxShadow: "0 20px 50px var(--shadow)",
-            display: "flex",
-            flexDirection: "column",
-            gap: "24px",
-            color: "var(--fg-primary)"
-          }}>
-            <div>
-              <h2 style={{ fontSize: "24px", fontWeight: "bold", margin: "0 0 8px 0", color: "var(--fg-primary)" }}>
-                Enroll New Course
-              </h2>
-              <p style={{ fontSize: "14px", color: "var(--fg-secondary)", margin: 0 }}>
-                Create a new course workspace to start organizing your materials.
-              </p>
-            </div>
-
-            <form onSubmit={handleCreateCourse} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <label style={{ fontSize: "14px", fontWeight: "600", color: "var(--fg-secondary)" }}>Course Name</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Advanced Machine Learning"
-                  value={newCourse.name}
-                  onChange={(e) => setNewCourse({ ...newCourse, name: e.target.value })}
-                  style={{
-                    padding: "12px",
-                    borderRadius: "8px",
-                    border: "1px solid var(--border)",
-                    backgroundColor: "var(--bg-surface)",
-                    color: "var(--fg-primary)",
-                    fontSize: "14px",
-                    outline: "none"
-                  }}
-                />
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <label style={{ fontSize: "14px", fontWeight: "600", color: "var(--fg-secondary)" }}>Course Code (Optional)</label>
-                <input
-                  type="text"
-                  placeholder="e.g. CS101"
-                  value={newCourse.code}
-                  onChange={(e) => setNewCourse({ ...newCourse, code: e.target.value })}
-                  style={{
-                    padding: "12px",
-                    borderRadius: "8px",
-                    border: "1px solid var(--border)",
-                    backgroundColor: "var(--bg-surface)",
-                    color: "var(--fg-primary)",
-                    fontSize: "14px",
-                    outline: "none"
-                  }}
-                />
-              </div>
-
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <label style={{ fontSize: "14px", fontWeight: "600", color: "var(--fg-secondary)" }}>Description (Optional)</label>
-                <textarea
-                  placeholder="Add a brief description..."
-                  value={newCourse.description}
-                  onChange={(e) => setNewCourse({ ...newCourse, description: e.target.value })}
-                  style={{
-                    padding: "12px",
-                    borderRadius: "8px",
-                    border: "1px solid var(--border)",
-                    backgroundColor: "var(--bg-surface)",
-                    color: "var(--fg-primary)",
-                    fontSize: "14px",
-                    outline: "none",
-                    minHeight: "80px",
-                    resize: "none"
-                  }}
-                />
-              </div>
-
-              <div style={{ display: "flex", gap: "12px", marginTop: "8px" }}>
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  style={{
-                    flex: 1,
-                    padding: "12px",
-                    backgroundColor: "var(--bg-surface)",
-                    color: "var(--fg-secondary)",
-                    border: "1px solid var(--border)",
-                    borderRadius: "8px",
-                    fontWeight: "600",
-                    cursor: "pointer"
-                  }}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isCreating}
-                  style={{
-                    flex: 1,
-                    padding: "12px",
-                    backgroundColor: isCreating ? "var(--fg-muted)" : "var(--accent)",
-                    color: "white",
-                    border: "none",
-                    borderRadius: "8px",
-                    fontWeight: "600",
-                    cursor: isCreating ? "not-allowed" : "pointer"
-                  }}
-                >
-                  {isCreating ? "Creating..." : "Create Course"}
-                </button>
-              </div>
-            </form>
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title="Enroll New Course"
+      >
+        <p className="text-sm text-[var(--fg-secondary)] mb-6">
+          Create a new course workspace to start organizing your materials.
+        </p>
+        <form onSubmit={handleCreateCourse} className="flex flex-col gap-4">
+          <Input
+            label="Course Name"
+            placeholder="e.g. Advanced Machine Learning"
+            value={newCourse.name}
+            onChange={(e) => setNewCourse({ ...newCourse, name: e.target.value })}
+            required
+          />
+          <Input
+            label="Course Code (Optional)"
+            placeholder="e.g. CS101"
+            value={newCourse.code}
+            onChange={(e) => setNewCourse({ ...newCourse, code: e.target.value })}
+          />
+          <div className="flex flex-col gap-1.5">
+            <label className="text-[13px] font-semibold text-[var(--fg-secondary)]">Description (Optional)</label>
+            <textarea
+              placeholder="Add a brief description..."
+              value={newCourse.description}
+              onChange={(e) => setNewCourse({ ...newCourse, description: e.target.value })}
+              className="p-3 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--fg-primary)] text-sm outline-none focus:border-[var(--accent)] transition-all min-h-[80px] resize-none"
+            />
           </div>
-        </div>
-      )}
+          <div className="flex gap-3 mt-4">
+            <Button variant="ghost" className="flex-1" onClick={() => setIsModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="primary" className="flex-1" type="submit" disabled={isCreating}>
+              {isCreating ? "Creating..." : "Create Course"}
+            </Button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

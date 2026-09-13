@@ -104,7 +104,8 @@
       "Bash(/c/msys64/mingw64/bin/python3 *)",
       "Bash(xargs grep -l \"class Course\")",
       "Bash(\" \"frontend/src/components/layout/TopBar.tsx\")",
-      "Bash(mv \"frontend/src/components/layout/TopBar.tsx`\" \"frontend/src/components/layout/TopBar.tsx\")"
+      "Bash(mv \"frontend/src/components/layout/TopBar.tsx`\" \"frontend/src/components/layout/TopBar.tsx\")",
+      "Skill(claude-mem:standup)"
     ]
   }
 }

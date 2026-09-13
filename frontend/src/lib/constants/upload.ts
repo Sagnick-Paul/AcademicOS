@@ -23,6 +23,7 @@ export const ACCEPTED_FILE_EXTENSIONS: readonly string[] = [
   ".png",
   ".jpg",
   ".jpeg",
+  ".txt",
 ];
 
 /** Comma-separated string suitable for `<input type="file" accept="…">`. */
@@ -30,7 +31,7 @@ export const ACCEPT_ATTRIBUTE: string = ACCEPTED_FILE_EXTENSIONS.join(",");
 
 /** Human-readable list of supported formats for the upload card copy. */
 export const SUPPORTED_FORMATS_LABEL: string =
-  "PDF, PowerPoint (PPTX/PPT), or image (PNG, JPG)";
+  "PDF, PowerPoint (PPTX/PPT), image (PNG, JPG), or text (TXT)";
 
 /**
  * Friendly name for the canonical file type stored by the backend.
@@ -44,6 +45,7 @@ const FRIENDLY_TYPE_LABEL: Record<string, string> = {
   png: "PNG image",
   jpg: "JPEG image",
   jpeg: "JPEG image",
+  txt: "Text file",
 };
 
 export function fileTypeLabel(fileType: string): string {

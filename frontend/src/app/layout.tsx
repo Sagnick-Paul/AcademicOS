@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Source_Serif_4, Geist_Mono } from "next/font/google";
+import { Inter, Source_Serif_4, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/lib/context/AuthContext";
 
-const hankenGrotesk = Hanken_Grotesk({
+const inter = Inter({
   variable: "--font-ui",
   subsets: ["latin"],
 });
@@ -27,7 +27,7 @@ import { ThemeProvider } from "@/lib/context/ThemeContext";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${hankenGrotesk.variable} ${sourceSerif4.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${sourceSerif4.variable} ${geistMono.variable}`}>
       <head>
         <link
           rel="stylesheet"

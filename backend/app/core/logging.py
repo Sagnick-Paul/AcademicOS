@@ -18,7 +18,8 @@ _LOG_FORMAT = "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
 
 def configure_logging() -> None:
     """Initialize root logging once at application startup."""
-    level = logging.DEBUG if settings.DEBUG else logging.INFO
+    # Default to INFO to reduce noise; use DEBUG only for deep troubleshooting.
+    level = logging.INFO if settings.DEBUG else logging.WARNING
 
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(logging.Formatter(_LOG_FORMAT))
@@ -29,7 +30,14 @@ def configure_logging() -> None:
     root.setLevel(level)
 
     # Quiet noisy third-party loggers.
-    for noisy in ("uvicorn.access", "sqlalchemy.engine"):
+    noisy_loggers = (
+        "uvicorn",
+        "uvicorn.access",
+        "sqlalchemy.engine",
+        "sqlalchemy.pool",
+        "asyncpg",
+    )
+    for noisy in noisy_loggers:
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
 

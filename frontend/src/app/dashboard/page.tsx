@@ -11,6 +11,7 @@ export default function DashboardPage() {
     { label: "Dashboard", path: "/dashboard" },
     { label: "Courses", path: "/courses" },
     { label: "Documents", path: "/documents" },
+    { label: "Knowledge", path: "/knowledge" },
     { label: "Chat", path: "/chat" },
   ];
 
