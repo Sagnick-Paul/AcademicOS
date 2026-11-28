@@ -309,6 +309,22 @@ class DocumentService:
             owner_id=owner_id,
         )
 
+        # 1. Vector Cleanup
+        try:
+            from app.processing.embeddings.qdrant import QdrantVectorStore
+            vector_store = QdrantVectorStore()
+            from app.core.config import settings
+            await vector_store.delete_vectors(
+                collection_name=settings.QDRANT_COLLECTION,
+                filter_dict={
+                    "document_id": str(document_id),
+                    "owner_id": str(owner_id),
+                },
+            )
+            self.logger.info("vectors.deleted id=%s owner=%s", document_id, owner_id)
+        except Exception as exc:
+            self.logger.error("vectors.delete_failed id=%s error=%s", document_id, exc)
+
         await self.storage.delete(doc.storage_path)
         # Attempt to delete processing sidecar if it exists
         try:

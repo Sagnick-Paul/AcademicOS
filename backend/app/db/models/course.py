@@ -60,10 +60,6 @@ class Course(UUIDPKMixin, TimestampMixin, Base):
         "Document",
         back_populates="course",
     )
-    chat_sessions: Mapped[list["ChatSession"]] = relationship(
-        "ChatSession",
-        back_populates="course",
-    )
 
     def __repr__(self) -> str:  # pragma: no cover - debugging aid
         return f"<Course id={self.id} owner={self.owner_id} name={self.name!r}>"

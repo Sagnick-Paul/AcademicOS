@@ -10,7 +10,7 @@
  * so every call resolves to `{API_BASE}/{API_VERSION}/auth`, `.../documents`, etc.
  */
 
-const DEFAULT_API_URL = "http://127.0.0.1:8000";
+const DEFAULT_API_URL = "http://localhost:8000";
 const DEFAULT_API_VERSION = "/api/v1";
 
 export const API_BASE_URL: string =
@@ -26,6 +26,8 @@ export const API_PATHS = {
     register: "/auth/register",
     login: "/auth/login",
     me: "/auth/me",
+    forgotPassword: "/auth/forgot-password",
+    resetPassword: "/auth/reset-password",
   },
   documents: {
     list: "/documents",
@@ -42,5 +44,10 @@ export const API_PATHS = {
     sessions: "/chat/sessions",
     sessionById: (id: string) => `/chat/sessions/${id}`,
     sendMessage: (id: string) => `/chat/sessions/${id}/messages`,
+  },
+  studyOutputs: {
+    list: "/study-outputs/",
+    generateRevisionSheet: "/study-outputs/revision-sheet",
+    deleteById: (id: string) => `/study-outputs/${id}`,
   },
 } as const;

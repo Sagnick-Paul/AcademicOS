@@ -23,11 +23,8 @@ export const chatApi = {
       body: stripUndefined(payload as Record<string, unknown>),
     }),
 
-  listSessions: (params?: { course_id?: UUID }) => {
-    const search = new URLSearchParams();
-    if (params?.course_id !== undefined) search.set("course_id", params.course_id);
-    const qs = search.toString();
-    return apiFetch<ChatSession[]>(`${API_PATHS.chat.sessions}${qs ? `?${qs}` : ""}`);
+  listSessions: () => {
+    return apiFetch<ChatSession[]>(API_PATHS.chat.sessions);
   },
 
   getSession: (id: string) => apiFetch<ChatSessionWithMessages>(API_PATHS.chat.sessionById(id)),

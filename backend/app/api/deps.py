@@ -94,7 +94,12 @@ def get_auth_service(
     settings: Settings = Depends(get_settings_dep),
 ) -> AuthService:
     """FastAPI dependency yielding a fresh :class:`AuthService`."""
-    return AuthService(session, settings)
+    from app.services.email_provider import MockEmailProvider
+    return AuthService(
+        session=session,
+        email_service=MockEmailProvider(),
+        settings=settings,
+    )
 
 
 def get_document_service(

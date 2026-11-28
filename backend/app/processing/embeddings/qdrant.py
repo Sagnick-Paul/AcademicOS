@@ -110,14 +110,14 @@ class QdrantVectorStore(BaseVectorStore):
                     )
             q_filter = models.Filter(must=conditions) if conditions else None
 
-            results = self.client.query_points(
+            results = self.client.search(
                 collection_name=collection_name,
-                query=query_vector,
+                query_vector=query_vector,
                 limit=limit,
                 query_filter=q_filter,
                 with_vectors=True,
                 score_threshold=score_threshold,
-            ).points
+            )
             return [
                 EmbeddingVector(
                     chunk_id=str(point.id),

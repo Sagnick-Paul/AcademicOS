@@ -53,13 +53,14 @@ class Settings(BaseSettings):
     # LLM configuration (Phase 2 — Step 5: RAG)
     # LLM_PROVIDER selects the active provider; supported: "gemini", "mock".
     # "mock" is forced automatically when ENVIRONMENT == "test".
-    LLM_PROVIDER: str = "gemini"
+    LLM_PROVIDER: str = "mistral"
     # Model identifier passed to the provider (e.g. "gemini-1.5-flash").
-    LLM_MODEL: str = "gemini-3.5-flash-lite"
+    LLM_MODEL: str = "ministral-3b-2512"
     # Provider keys (placeholders — set real values in your local .env).
     OPENAI_API_KEY: str = ""
     ANTHROPIC_API_KEY: str = ""
     GEMINI_API_KEY: str = ""
+    MISTRAL_API_KEY: str = ""
     # Override only for testing / proxying Gemini; defaults to the public host.
     GEMINI_API_BASE: str = "https://generativelanguage.googleapis.com/v1beta"
 

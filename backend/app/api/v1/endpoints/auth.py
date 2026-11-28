@@ -11,15 +11,21 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_auth_service, get_current_active_user
 from app.db.models.user import User
-from app.schemas.auth import LoginRequest, TokenResponse
+from app.schemas.auth import (
+    ForgotPasswordRequest,
+    LoginRequest,
+    ResetPasswordRequest,
+    TokenResponse,
+)
 from app.schemas.user import UserCreate, UserResponse
 from app.services.auth_service import AuthService
 from app.services.exceptions import (
     EmailAlreadyExistsError,
     InactiveUserError,
     InvalidCredentialsError,
+    InvalidResetTokenError,
+    RateLimitExceededError,
 )
-
 
 router = APIRouter()
 
@@ -89,6 +95,62 @@ async def read_me(
 ) -> UserResponse:
     """Return the user identified by the bearer token."""
     return UserResponse.model_validate(current_user)
+
+
+@router.post(
+    "/forgot-password",
+    status_code=status.HTTP_202_ACCEPTED,
+    summary="Request a password reset link",
+)
+async def forgot_password(
+    payload: ForgotPasswordRequest,
+    service: AuthService = Depends(get_auth_service),
+) -> dict[str, str]:
+    """Initiate the password reset flow.
+
+    Always returns a 202 Accepted response to prevent email enumeration.
+    """
+    try:
+        await service.request_password_reset(payload.email)
+    except RateLimitExceededError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=str(exc),
+        ) from None
+
+    await _commit(service.session)
+    return {"message": "If the email is registered, a reset link has been sent."}
+
+
+@router.post(
+    "/reset-password",
+    status_code=status.HTTP_200_OK,
+    summary="Reset password using a secure token",
+)
+async def reset_password(
+    payload: ResetPasswordRequest,
+    service: AuthService = Depends(get_auth_service),
+) -> dict[str, str]:
+    """Update password using the provided opaque token.
+
+    Requires new_password and confirm_password to match.
+    """
+    if payload.new_password != payload.confirm_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Passwords do not match",
+        )
+
+    try:
+        await service.reset_password(payload.token, payload.new_password)
+    except InvalidResetTokenError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(exc),
+        ) from None
+
+    await _commit(service.session)
+    return {"message": "Password has been successfully reset. Please log in."}
 
 
 # ---------- helpers ----------

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import ForceGraph2D from "react-force-graph-2d";
+import dynamic from "next/dynamic";
 import { TopBar } from "@/components/layout/TopBar";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Button } from "@/components/ui/Button";
@@ -10,6 +10,8 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { EmptyState } from "@/components/ui/EmptyState";
+
+const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), { ssr: false });
 
 interface GraphNode {
   id: string;
@@ -30,36 +32,6 @@ interface KnowledgeGraphData {
   links: GraphLink[];
 }
 
-// Mock data based on typical academic structures to demonstrate the "Real" visualization.
-// In a production scenario, this will be fetched from /api/v1/knowledge/graph
-const MOCK_GRAPH_DATA: KnowledgeGraphData = {
-  nodes: [
-    { id: "c1", name: "Neural Networks", type: "concept", definition: "A series of algorithms that endeavors to recognize underlying relationships in a set of data through a process that mimics the way the human brain operates." },
-    { id: "c2", name: "Backpropagation", type: "concept", definition: "The central mechanism by which neural networks learn, updating weights based on the error gradient." },
-    { id: "c3", name: "Gradient Descent", type: "concept", definition: "An optimization algorithm used to minimize some function by iteratively moving in the direction of steepest descent." },
-    { id: "c4", name: "Transformers", type: "concept", definition: "A deep learning model that adopts the mechanism of attention, weighing the significance of each part of the input data." },
-    { id: "c5", name: "Attention Mechanism", type: "concept", definition: "A component that allows the model to focus on specific parts of the input sequence when producing an output." },
-    { id: "d1", name: "DL_Lecture_01.pdf", type: "document", metadata: { course: "CS101", subject: "Intro to DL" } },
-    { id: "d2", name: "Attention_Paper.pdf", type: "document", metadata: { course: "CS101", subject: "Transformers" } },
-    { id: "d3", name: "Optimization_Notes.txt", type: "document", metadata: { course: "CS101", subject: "Calculus" } },
-    { id: "cr1", name: "CS101: Deep Learning", type: "course" },
-  ],
-  links: [
-    { source: "c1", target: "c2", relation: "implemented via" },
-    { source: "c2", target: "c3", relation: "uses" },
-    { source: "c4", target: "c5", relation: "based on" },
-    { source: "c1", target: "c4", relation: "evolved into" },
-    { source: "d1", target: "c1", relation: "discusses" },
-    { source: "d2", target: "c4", relation: "discusses" },
-    { source: "d2", target: "c5", relation: "discusses" },
-    { source: "d3", target: "c3", relation: "discusses" },
-    { source: "cr1", target: "c1", relation: "covers" },
-    { source: "cr1", target: "c4", relation: "covers" },
-    { source: "cr1", target: "d1", relation: "contains" },
-    { source: "cr1", target: "d2", relation: "contains" },
-  ],
-};
-
 export default function KnowledgePage() {
   const router = useRouter();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -67,24 +39,22 @@ export default function KnowledgePage() {
   const [graphData, setGraphData] = useState<KnowledgeGraphData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null);
-  const fgRef = useRef<any>();
+  const fgRef = useRef<any>(null);
 
   const navItems = [
     { label: "Dashboard", path: "/dashboard" },
     { label: "Courses", path: "/courses" },
     { label: "Documents", path: "/documents" },
     { label: "Knowledge", path: "/knowledge" },
-    { label: "Chat", path: "/chat" },
   ];
 
   useEffect(() => {
     async function loadGraph() {
       setIsLoading(true);
       try {
-        // In real implementation: const data = await knowledgeApi.getGraph();
-        // For now, we use the mock data to build the visualization first.
+        // No real API available yet.
         await new Promise(resolve => setTimeout(resolve, 800)); // Simulate network delay
-        setGraphData(MOCK_GRAPH_DATA);
+        setGraphData(null);
       } catch (e) {
         console.error("Failed to load knowledge graph", e);
       } finally {
@@ -119,7 +89,6 @@ export default function KnowledgePage() {
       <div className="flex-1 flex flex-col overflow-hidden relative">
         <TopBar
           title="Knowledge Graph"
-          onMenuToggle={() => setIsSidebarOpen(true)}
         />
 
         <div className="flex items-center gap-2 px-8 py-2 bg-[var(--bg-surface)] border-b border-[var(--border)]">
@@ -169,7 +138,7 @@ export default function KnowledgePage() {
                 ctx.fillText(label, node.x, node.y + 8);
               }}
               linkDirectionalArrowLength={3.5}
-              linkDirectionalArrowRelationType="source-target"
+              linkDirectionalArrowRelPos="fixed"
               onNodeClick={handleNodeClick}
               backgroundColor="transparent"
               linkColor={() => "var(--border)"}

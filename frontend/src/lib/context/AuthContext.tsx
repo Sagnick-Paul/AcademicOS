@@ -3,6 +3,7 @@
 import {
   createContext,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useState,
@@ -106,4 +107,21 @@ export function AuthProvider({ children }: ProviderProps) {
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuthContext() {
+  const context = useContext(AuthContext);
+  if (context === null) {
+    // Return a default value for when not authenticated
+    return {
+      status: "unauthenticated" as AuthStatus,
+      user: null,
+      accessToken: null,
+      login: async () => {},
+      register: async () => {},
+      logout: () => {},
+      refreshUser: async () => {},
+    };
+  }
+  return context;
 }

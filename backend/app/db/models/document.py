@@ -28,7 +28,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Optional
 from uuid import UUID
 
-from sqlalchemy import BigInteger, ForeignKey, Index, String
+from sqlalchemy import BigInteger, ForeignKey, Index, String, Text, Integer
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import JSON
@@ -47,6 +47,29 @@ if TYPE_CHECKING:
 # from the binary representation; this dialect-aware alias keeps
 # ``create_all`` working in the SQLite test harness.
 _JsonType: Any = JSONB().with_variant(JSON(), "sqlite")
+
+
+class DocumentChunk(UUIDPKMixin, Base):
+    """A single processed text segment of a document.
+
+    Used for RAG retrieval and citations.
+    """
+    __tablename__ = "document_chunks"
+
+    document_id: Mapped[UUID] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    chunk_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+    page_number: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+
+    # Relationships
+    document: Mapped["Document"] = relationship("Document", back_populates="chunks")
+
+    def __repr__(self) -> str:
+        return f"<DocumentChunk id={self.id} doc={self.document_id} idx={self.chunk_index}>"
 
 
 class Document(UUIDPKMixin, TimestampMixin, Base):
@@ -122,6 +145,9 @@ class Document(UUIDPKMixin, TimestampMixin, Base):
     owner: Mapped["User"] = relationship("User", back_populates="documents")
     course: Mapped[Optional["Course"]] = relationship(
         "Course", back_populates="documents"
+    )
+    chunks: Mapped[list["DocumentChunk"]] = relationship(
+        "DocumentChunk", back_populates="document", cascade="all, delete-orphan"
     )
 
     def __repr__(self) -> str:  # pragma: no cover - debugging aid

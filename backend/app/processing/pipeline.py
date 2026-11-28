@@ -1,6 +1,7 @@
 
 from pathlib import Path
 from uuid import UUID
+from typing import Any
 from app.core.config import settings
 from app.processing.dispatcher import DocumentDispatcher
 from app.processing.schemas import ProcessingResult
@@ -16,18 +17,20 @@ class DocumentProcessingPipeline:
         dispatcher: DocumentDispatcher | None = None,
         embedding_provider: BaseEmbeddingProvider | None = None,
         vector_store: BaseVectorStore | None = None,
+        document_repo: Any | None = None,
     ) -> None:
         self.dispatcher = dispatcher or DocumentDispatcher()
-        
+
         if embedding_provider is None:
             from app.processing.embeddings.provider import SentenceTransformerEmbeddingProvider
             embedding_provider = SentenceTransformerEmbeddingProvider()
         if vector_store is None:
             from app.processing.embeddings.qdrant import QdrantVectorStore
             vector_store = QdrantVectorStore()
-            
+
         self.embedding_provider = embedding_provider
         self.vector_store = vector_store
+        self.document_repo = document_repo
 
     async def run(
         self,

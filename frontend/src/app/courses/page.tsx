@@ -5,19 +5,125 @@ import { useRouter } from "next/navigation";
 import { TopBar } from "@/components/layout/TopBar";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { coursesApi } from "@/lib/api/courses";
+import { documentsApi } from "@/lib/api/documents";
 import { Course } from "@/types";
 import {
   Button,
   Card,
-  Badge,
-  SectionHeader,
   EmptyState,
   Skeleton,
   Modal,
   Input,
-  MasteryIndicator,
-  AIInsightCard
 } from "@/components/ui";
+
+function CourseCard({
+  course,
+  onDelete,
+}: {
+  course: Course;
+  onDelete: (id: string, name: string) => void;
+}) {
+  const router = useRouter();
+  const [stats, setStats] = useState<{
+    docCount: number;
+    lectureCount: number;
+    pyqCount: number;
+    isLoading: boolean;
+  }>({
+    docCount: 0,
+    lectureCount: 0,
+    pyqCount: 0,
+    isLoading: true,
+  });
+
+  useEffect(() => {
+    async function loadStats() {
+      try {
+        const docs = await documentsApi.list({ course_id: course.id });
+        setStats({
+          docCount: docs.length,
+          lectureCount: docs.filter((d: any) => d.document_type === "lecture_notes").length,
+          pyqCount: docs.filter((d: any) => d.document_type === "previous_year_question").length,
+          isLoading: false,
+        });
+      } catch (e) {
+        console.error("Failed to load course stats", e);
+        setStats(prev => ({ ...prev, isLoading: false }));
+      }
+    }
+    loadStats();
+  }, [course.id]);
+
+  return (
+    <Card
+      className="p-6 hover:border-[var(--accent)] transition-all duration-200 cursor-pointer group bg-[var(--bg-surface)] border-[var(--border)] relative"
+      onClick={() => router.push(`/courses/${course.id}`)}
+    >
+      <div className="flex justify-between items-start mb-6">
+        <div className="flex flex-col gap-1 pr-2">
+          <h3 className="text-xl font-bold text-[var(--fg-primary)] group-hover:text-[var(--accent)] transition-colors uppercase tracking-tight">
+            {course.name}
+          </h3>
+          {course.code && (
+            <span className="text-xs font-bold text-[var(--fg-secondary)] uppercase tracking-widest">
+              {course.code}
+            </span>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete(course.id, course.name);
+          }}
+          title="Delete Course"
+          className="p-1.5 rounded-md text-[var(--fg-muted)] hover:text-red-500 hover:bg-red-500/10 transition-colors shrink-0"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+        </button>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        {stats.isLoading ? (
+          <div className="flex flex-col gap-2">
+            <Skeleton height={12} width="60%" />
+            <Skeleton height={12} width="40%" />
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-[var(--fg-secondary)]">
+              {stats.docCount > 0 && (
+                <span className="flex items-center gap-1.5">
+                  <span className="text-xs">📄</span> {stats.docCount} documents
+                </span>
+              )}
+              {stats.lectureCount > 0 && (
+                <span className="flex items-center gap-1.5">
+                  <span className="text-xs">📝</span> {stats.lectureCount} lectures
+                </span>
+              )}
+              {stats.pyqCount > 0 && (
+                <span className="flex items-center gap-1.5">
+                  <span className="text-xs">⏳</span> {stats.pyqCount} PYQs
+                </span>
+              )}
+            </div>
+
+            <div className="text-xs text-[var(--fg-muted)] italic">
+              Last activity: {new Date(course.updated_at).toLocaleDateString()}
+            </div>
+          </div>
+        )}
+
+        <Button variant="secondary" size="sm" className="w-full mt-2 group-hover:bg-[var(--accent)] group-hover:text-white transition-colors">
+          Continue Learning →
+        </Button>
+      </div>
+    </Card>
+  );
+}
 
 export default function CoursesPage() {
   const router = useRouter();
@@ -32,14 +138,8 @@ export default function CoursesPage() {
     description: "",
   });
   const [isCreating, setIsCreating] = useState(false);
-
-  const navItems = [
-    { label: "Dashboard", path: "/dashboard" },
-    { label: "Courses", path: "/courses" },
-    { label: "Documents", path: "/documents" },
-    { label: "Knowledge", path: "/knowledge" },
-    { label: "Chat", path: "/chat" },
-  ];
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     loadCourses();
@@ -55,6 +155,21 @@ export default function CoursesPage() {
       setError("Failed to load courses");
     } finally {
       setIsLoading(false);
+    }
+  }
+
+  async function handleConfirmDelete() {
+    if (!deleteTarget) return;
+    setIsDeleting(true);
+    try {
+      await coursesApi.remove(deleteTarget.id);
+      setDeleteTarget(null);
+      await loadCourses();
+    } catch (e: any) {
+      console.error("Failed to delete course", e);
+      alert(e.message || "Failed to delete course. Please try again.");
+    } finally {
+      setIsDeleting(false);
     }
   }
 
@@ -84,36 +199,16 @@ export default function CoursesPage() {
     }
   }
 
-  async function handleDeleteCourse(id: string, e: React.MouseEvent) {
-    e.stopPropagation();
-    if (!confirm("Are you sure you want to delete this course? This action cannot be undone.")) return;
-
-    try {
-      await coursesApi.remove(id);
-      setCourses(prev => prev.filter(c => c.id !== id));
-    } catch (e: any) {
-      console.error("Failed to delete course", e);
-      alert(e.message || "Failed to delete course. Please try again.");
-    }
-  }
-
   if (isLoading) {
     return (
       <div className="flex h-screen w-screen bg-[var(--bg-canvas)] overflow-hidden">
-        <div className="hidden lg:flex w-64 bg-[var(--bg-surface-alt)] text-[var(--fg-primary)] flex-col p-6 gap-8 shrink-0 border-r border-[var(--border)]">
-          <div className="text-xl font-bold tracking-tight text-[var(--fg-primary)]">AcademicOS</div>
-          <nav className="flex flex-col gap-1">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="px-3 py-2 rounded-md text-sm font-medium text-[var(--fg-secondary)]"><div className="h-4 w-24 bg-[var(--border-muted)] rounded" /></div>
-            ))}
-          </nav>
-        </div>
+        <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
         <div className="flex-1 p-8 flex flex-col gap-8">
           <Skeleton height={60} width="300px" />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Skeleton height={180} />
-            <Skeleton height={180} />
-            <Skeleton height={180} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Skeleton height={200} />
+            <Skeleton height={200} />
+            <Skeleton height={200} />
           </div>
         </div>
       </div>
@@ -127,13 +222,12 @@ export default function CoursesPage() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <TopBar
           title="My Courses"
-          onMenuToggle={() => setIsSidebarOpen(true)}
         />
 
         <div className="flex-1 overflow-y-auto p-4 md:p-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-8">
-            <div>
-              <h1 className="text-2xl md:text-3xl font-bold text-[var(--fg-primary)] mb-1">
+            <div className="flex flex-col gap-1">
+              <h1 className="text-3xl font-bold text-[var(--fg-primary)] tracking-tight">
                 My Courses
               </h1>
               <p className="text-[var(--fg-secondary)] text-sm md:text-base">
@@ -148,51 +242,11 @@ export default function CoursesPage() {
           {courses.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {courses.map((course) => (
-                <Card
+                <CourseCard
                   key={course.id}
-                  className="p-5 hover:border-[var(--accent)] transition-all duration-200 cursor-pointer group"
-                  onClick={() => router.push(`/courses/${course.id}`)}
-                >
-                  <div className="flex justify-between items-start mb-4">
-                    <div className="flex flex-col gap-1">
-                      <h3 className="text-lg font-bold text-[var(--fg-primary)] group-hover:text-[var(--accent)] transition-colors">
-                        {course.name}
-                      </h3>
-                      {course.code && (
-                        <span className="text-xs font-medium text-[var(--fg-secondary)] uppercase tracking-wider">
-                          {course.code}
-                        </span>
-                      )}
-                    </div>
-                    <button
-                      onClick={(e) => handleDeleteCourse(course.id, e)}
-                      className="p-2 text-[var(--fg-muted)] hover:text-red-500 transition-colors rounded-md hover:bg-red-500/10"
-                      title="Delete Course"
-                    >
-                      ✕
-                    </button>
-                  </div>
-
-                  <div className="flex flex-col gap-4">
-                    <div className="flex flex-col gap-3 p-3 rounded-xl bg-[var(--bg-surface-alt)] border border-[var(--border)]">
-                      <MasteryIndicator
-                        label="Course Mastery"
-                        percentage={0}
-                        status="learning"
-                      />
-                      <div className="flex items-center gap-2 text-[10px] text-[var(--fg-muted)] italic">
-                        <span>✨ AI analyzing your materials...</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between text-xs text-[var(--fg-secondary)]">
-                      <span>Last activity: {new Date(course.updated_at).toLocaleDateString()}</span>
-                    </div>
-
-                    <Button variant="secondary" size="sm" className="w-full">
-                      Continue Learning
-                    </Button>
-                  </div>
-                </Card>
+                  course={course}
+                  onDelete={(id, name) => setDeleteTarget({ id, name })}
+                />
               ))}
             </div>
           ) : (
@@ -206,7 +260,25 @@ export default function CoursesPage() {
         </div>
       </div>
 
-      {/* Create Course Modal */}
+      {/* Delete Confirmation Modal */}
+      <Modal
+        isOpen={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        title="Delete Course"
+      >
+        <p className="text-sm text-[var(--fg-secondary)] mb-6">
+          Are you sure you want to delete <strong className="text-[var(--fg-primary)]">{deleteTarget?.name}</strong>? All associated files and data will remain in your library, but this course workspace will be permanently removed.
+        </p>
+        <div className="flex gap-3">
+          <Button variant="ghost" className="flex-1" onClick={() => setDeleteTarget(null)} disabled={isDeleting}>
+            Cancel
+          </Button>
+          <Button variant="danger" className="flex-1" onClick={handleConfirmDelete} isLoading={isDeleting}>
+            Delete Course
+          </Button>
+        </div>
+      </Modal>
+
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

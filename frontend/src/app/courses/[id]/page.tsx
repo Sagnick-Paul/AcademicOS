@@ -4,49 +4,39 @@ import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { coursesApi } from "@/lib/api/courses";
 import { documentsApi } from "@/lib/api/documents";
-import { chatApi } from "@/lib/api/chat";
-import { useTheme } from "@/lib/context/ThemeContext";
+import { studyOutputsApi } from "@/lib/api/studyOutputs";
+import { useAuthContext } from "@/lib/context/AuthContext";
+import type { StudyOutput } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input";
 
 export default function CourseWorkspace() {
   const { id } = useParams();
   const router = useRouter();
-  const { theme, toggleTheme } = useTheme();
   const [course, setCourse] = useState<any>(null);
   const [documents, setDocuments] = useState<any[]>([]);
-  const [activeTab, setActiveTab] = useState('resources');
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [messages, setMessages] = useState<any[]>([]);
-  const [input, setInput] = useState("");
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState('overview');
   const [isUploading, setIsUploading] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editForm, setEditForm] = useState({ name: "", code: "", description: "" });
   const [contextNotification, setContextNotification] = useState<string | null>(null);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [focusedDocument, setFocusedDocument] = useState<{ id: string, name: string } | null>(null);
-
-  const categories = [
-    { id: 'all', label: 'All Resources', icon: '📚' },
-    { id: 'lecture_notes', label: 'Lecture Notes', icon: '📝' },
-    { id: 'textbook', label: 'Textbooks', icon: '🎓' },
-    { id: 'assignment', label: 'Assignments', icon: '✍️' },
-    { id: 'previous_year_question', label: 'PYQs', icon: '⏳' },
-    { id: 'reference', label: 'Research Papers', icon: '🔍' },
-  ];
+  const [revisionSheets, setRevisionSheets] = useState<StudyOutput[]>([]);
+  const [isGeneratingSheet, setIsGeneratingSheet] = useState(false);
+  const [sheetError, setSheetError] = useState<string | null>(null);
+  const authContext = useAuthContext();
 
   const tabs = [
     { id: 'overview', label: 'Overview', icon: '📊' },
-    { id: 'knowledge', label: 'Knowledge', icon: '🕸️' },
-    { id: 'resources', label: 'Resources', icon: '📂' },
-    { id: 'exam', label: 'Exam Prep', icon: '🎯' },
+    { id: 'documents', label: 'Documents', icon: '📂' },
+    { id: 'lectures', label: 'Lectures', icon: '📝' },
+    { id: 'pyqs', label: 'PYQs', icon: '⏳' },
+    { id: 'assignments', label: 'Assignments', icon: '✍️' },
+    { id: 'revision_sheet', label: 'Revision Sheet', icon: '📄' },
   ];
 
   useEffect(() => {
@@ -58,18 +48,44 @@ export default function CourseWorkspace() {
   }, [id]);
 
   useEffect(() => {
-    if (activeCategory === 'all') return;
-    const categoryLabel = categories.find(c => c.id === activeCategory)?.label || activeCategory;
-    setContextNotification(`AI context shifted to ${categoryLabel}`);
-    setIsTransitioning(true);
-    const timer = setTimeout(() => {
-      setContextNotification(null);
-      setIsTransitioning(false);
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, [activeCategory]);
+    studyOutputsApi
+      .list({ course_id: id as string })
+      .then((res) => setRevisionSheets(res.items))
+      .catch(console.error);
+  }, [id]);
+
+  const handleGenerateRevisionSheet = async () => {
+    setIsGeneratingSheet(true);
+    setSheetError(null);
+    try {
+      const created = await studyOutputsApi.generateRevisionSheet({
+        course_id: id as string,
+        title: `${course?.name || "Course"} Revision Sheet`,
+      });
+      setRevisionSheets((prev) => [created, ...prev]);
+    } catch (err: any) {
+      setSheetError(err?.detail || err?.message || "Failed to generate revision sheet.");
+    } finally {
+      setIsGeneratingSheet(false);
+    }
+  };
+
+  const handleDeleteRevisionSheet = async (sheetId: string) => {
+    try {
+      await studyOutputsApi.remove(sheetId);
+      setRevisionSheets((prev) => prev.filter((s) => s.id !== sheetId));
+    } catch (err) {
+      console.error("Failed to delete revision sheet", err);
+    }
+  };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    // Don't allow uploading if not authenticated
+    if (authContext.status !== "authenticated" || !authContext.user) {
+      alert("Please log in to upload resources.");
+      return;
+    }
+
     const file = e.target.files?.[0];
     if (!file) return;
     setIsUploading(true);
@@ -86,39 +102,23 @@ export default function CourseWorkspace() {
     }
   };
 
-  const filteredDocuments = activeCategory === 'all'
-    ? documents
-    : documents.filter(doc => doc.document_type === activeCategory);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
-  const handleSend = async () => {
-    if (!input.trim()) return;
-    const userMsg = { role: "user", content: input };
-    setMessages(prev => [...prev, userMsg]);
-    const currentInput = input;
-    setInput("");
+  const handleDeleteCourse = async () => {
+    setIsDeleting(true);
     try {
-      let currentSessionId = sessionId;
-      if (!currentSessionId) {
-        const session = await chatApi.createSession({
-          title: `Course AI: ${course.name}`,
-          course_id: id as string
-        });
-        currentSessionId = session.id;
-        setSessionId(session.id);
-      }
-      const response = await chatApi.sendMessage(currentSessionId, {
-        query: currentInput,
-        document_id: focusedDocument?.id,
-        document_type: activeCategory !== 'all' ? activeCategory : undefined
-      });
-      setMessages(prev => [...prev, { role: "assistant", content: response.assistant_message.content }]);
-    } catch (e) {
-      console.error(e);
-      setMessages(prev => [...prev, { role: "assistant", content: "Error connecting to course AI." }]);
+      await coursesApi.remove(id as string);
+      router.push("/courses");
+    } catch (e: any) {
+      console.error("Failed to delete course", e);
+      alert(e.message || "Failed to delete course.");
+      setIsDeleting(false);
     }
   };
 
-  const handleSave = async () => {
+  const handleSave = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
     try {
       await coursesApi.update(id as string, editForm);
       const updated = await coursesApi.get(id as string);
@@ -133,9 +133,16 @@ export default function CourseWorkspace() {
 
   if (!course) return <div className="bg-[var(--bg-canvas)] h-screen flex items-center justify-center text-[var(--fg-secondary)]">Loading Course...</div>;
 
+  const filteredDocs = (tabId: string) => {
+    if (tabId === 'documents') return documents;
+    if (tabId === 'lectures') return documents.filter(d => d.document_type === 'lecture_notes');
+    if (tabId === 'pyqs') return documents.filter(d => d.document_type === 'previous_year_question');
+    if (tabId === 'assignments') return documents.filter(d => d.document_type === 'assignment');
+    return [];
+  };
+
   return (
     <div className="flex h-screen w-screen bg-[var(--bg-canvas)] font-sans overflow-hidden">
-      {/* MAIN CONTENT AREA */}
       <div className="flex-1 flex flex-col overflow-hidden">
 
         {/* COURSE HEADER */}
@@ -144,7 +151,7 @@ export default function CourseWorkspace() {
             <div className="w-12 h-12 bg-[var(--accent)] rounded-xl flex items-center justify-center text-2xl text-white shadow-lg">
               📚
             </div>
-            <div>
+            <div className="flex flex-col">
               <div className="flex items-center gap-3">
                 <h1 className="text-2xl font-bold text-[var(--fg-primary)]">{course.name}</h1>
                 {course.code && <Badge variant="default">{course.code}</Badge>}
@@ -157,7 +164,7 @@ export default function CourseWorkspace() {
 
           <div className="flex gap-3">
             <Button variant="secondary" size="sm" onClick={() => {
-              setEditForm({ name: course.name, code: course.code, description: course.description || "" });
+              setEditForm({ name: course.name, code: course.code || "", description: course.description || "" });
               setIsModalOpen(true);
             }}>
               Settings
@@ -195,49 +202,73 @@ export default function CourseWorkspace() {
         <div className="flex-1 overflow-y-auto p-8">
           {activeTab === 'overview' && (
             <div className="flex flex-col gap-8 max-w-5xl mx-auto">
-              {/* Intelligence Section */}
               <section>
-                <SectionHeader title="AcademicOS Intelligence" />
-                <Card className="mt-4 p-6 border-l-4 border-l-[var(--accent)] bg-[var(--bg-surface-elevated)]">
-                  <div className="flex items-start gap-4">
-                    <div className="text-2xl">✨</div>
-                    <div>
-                      <h4 className="font-semibold text-[var(--fg-primary)] mb-2">Course Insights</h4>
-                      <p className="text-sm text-[var(--fg-secondary)] leading-relaxed">
-                        Your academic insights will appear here as AcademicOS learns from your course materials,
-                        chat sessions, and study patterns. Once analyzed, you'll see weak areas, frequently
-                        appearing PYQ topics, and recommended focus points here.
-                      </p>
+                <SectionHeader title="Course Overview" />
+                <Card className="mt-4 p-6">
+                  <div className="flex flex-col gap-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-[var(--fg-secondary)]">Course Description</span>
                     </div>
+                    <p className="text-sm text-[var(--fg-primary)] leading-relaxed">
+                      {course.description || "No description provided for this course."}
+                    </p>
                   </div>
                 </Card>
               </section>
 
-              <div className="grid grid-cols-2 gap-8">
-                <section>
-                  <SectionHeader title="Course Overview" />
-                  <Card className="mt-4 p-6">
-                    <div className="flex flex-col gap-4">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm text-[var(--fg-secondary)]">Course Description</span>
-                        <span className="text-xs font-medium text-[var(--fg-muted)]">Read More</span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <section className="md:col-span-2">
+                  <SectionHeader title="Academic Resources" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                    <Card className="p-4 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="text-xl">📄</span>
+                        <div className="flex flex-col">
+                          <span className="text-xs text-[var(--fg-secondary)]">Total Documents</span>
+                          <span className="font-bold text-[var(--fg-primary)]">{documents.length}</span>
+                        </div>
                       </div>
-                      <p className="text-sm text-[var(--fg-primary)] leading-relaxed">
-                        {course.description || "No description provided for this course."}
-                      </p>
-                    </div>
-                  </Card>
+                    </Card>
+                    <Card className="p-4 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="text-xl">📝</span>
+                        <div className="flex flex-col">
+                          <span className="text-xs text-[var(--fg-secondary)]">Lectures</span>
+                          <span className="font-bold text-[var(--fg-primary)]">{documents.filter(d => d.document_type === 'lecture_notes').length}</span>
+                        </div>
+                      </div>
+                    </Card>
+                    <Card className="p-4 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="text-xl">⏳</span>
+                        <div className="flex flex-col">
+                          <span className="text-xs text-[var(--fg-secondary)]">PYQs</span>
+                          <span className="font-bold text-[var(--fg-primary)]">{documents.filter(d => d.document_type === 'previous_year_question').length}</span>
+                        </div>
+                      </div>
+                    </Card>
+                    <Card className="p-4 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="text-xl">✍️</span>
+                        <div className="flex flex-col">
+                          <span className="text-xs text-[var(--fg-secondary)]">Assignments</span>
+                          <span className="font-bold text-[var(--fg-primary)]">{documents.filter(d => d.document_type === 'assignment').length}</span>
+                        </div>
+                      </div>
+                    </Card>
+                  </div>
                 </section>
                 <section>
-                  <SectionHeader title="Quick Stats" />
-                  <Card className="mt-4 p-6 grid grid-cols-2 gap-4">
-                    <div className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border)] text-center">
-                      <div className="text-xl font-bold text-[var(--fg-primary)]">{documents.length}</div>
-                      <div className="text-[11px] text-[var(--fg-secondary)] uppercase font-semibold">Resources</div>
-                    </div>
-                    <div className="p-3 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border)] text-center">
-                      <div className="text-xl font-bold text-[var(--fg-primary)]">0%</div>
-                      <div className="text-[11px] text-[var(--fg-secondary)] uppercase font-semibold">Mastery</div>
+                  <SectionHeader title="Recent Activity" />
+                  <Card className="mt-4 p-4">
+                    <div className="flex flex-col gap-3">
+                      <div className="flex items-start gap-3 text-xs">
+                        <div className="w-2 h-2 rounded-full bg-[var(--accent)] mt-1 shrink-0" />
+                        <div className="flex flex-col">
+                          <span className="text-[var(--fg-primary)] font-medium">Course Updated</span>
+                          <span className="text-[var(--fg-secondary)]">{new Date(course.updated_at).toLocaleDateString()}</span>
+                        </div>
+                      </div>
                     </div>
                   </Card>
                 </section>
@@ -245,166 +276,181 @@ export default function CourseWorkspace() {
             </div>
           )}
 
-          {activeTab === 'knowledge' && (
-            <div className="flex items-center justify-center h-full">
-              <EmptyState
-                icon="🕸️"
-                title="Knowledge Graph"
-                description="The visual knowledge map for this course will appear here once sufficient documents are analyzed."
-                className="py-20"
-              />
-            </div>
-          )}
-
-          {activeTab === 'resources' && (
-            <div className="flex gap-8">
-              {/* Category Sidebar */}
-              <div className="w-48 shrink-0 flex flex-col gap-1">
-                {categories.map(cat => (
-                  <div
-                    key={cat.id}
-                    onClick={() => setActiveCategory(cat.id)}
-                    className={`
-                      px-3 py-2 rounded-md text-sm cursor-pointer transition-all
-                      ${activeCategory === cat.id
-                        ? "bg-[var(--accent)]/10 text-[var(--accent)] font-semibold"
-                        : "text-[var(--fg-secondary)] hover:bg-[var(--bg-surface-alt)]"}
-                    `}
-                  >
-                    <span className="mr-2">{cat.icon}</span> {cat.label}
+          {(activeTab === 'documents' || activeTab === 'lectures' || activeTab === 'pyqs' || activeTab === 'assignments') && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredDocs(activeTab).length > 0 ? filteredDocs(activeTab).map(doc => (
+                <Card key={doc.id} className="p-4 group hover:border-[var(--accent)] transition-all cursor-pointer" onClick={() => router.push(`/documents/${doc.id}`)}>
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="text-xl">📄</span>
+                    <span className="text-sm font-semibold text-[var(--fg-primary)] truncate">
+                      {doc.original_filename || doc.filename}
+                    </span>
                   </div>
-                ))}
-              </div>
-              {/* Resource Grid */}
-              <div className={`flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 transition-opacity duration-200 ${isTransitioning ? 'opacity-50' : 'opacity-100'}`}>
-                {filteredDocuments.length > 0 ? filteredDocuments.map(doc => (
-                  <Card key={doc.id} className="p-4 group hover:border-[var(--accent)] transition-all cursor-pointer" onClick={() => router.push(`/documents/${doc.id}`)}>
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="text-xl">📄</span>
-                      <span className="text-sm font-semibold text-[var(--fg-primary)] truncate">
-                        {doc.original_filename || doc.filename}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <Badge variant="default">{doc.document_type}</Badge>
-                      <Button variant="ghost" size="sm" className="text-xs">Open</Button>
-                    </div>
-                  </Card>
-                )) : (
-                  <EmptyState
-                    title="No resources found"
-                    description={`No ${activeCategory === 'all' ? 'resources' : categories.find(c => c.id === activeCategory)?.label.toLowerCase()} found in this course.`}
-                    className="col-span-full py-12"
-                  />
-                )}
-              </div>
+                  <div className="flex items-center justify-between">
+                    <Badge variant="default">{doc.document_type}</Badge>
+                    <Button variant="ghost" size="sm" className="text-xs">Open</Button>
+                  </div>
+                </Card>
+              )) : (
+                <EmptyState
+                  title="No resources found"
+                  description={`No resources found for this category in this course.`}
+                  className="col-span-full py-12"
+                />
+              )}
             </div>
           )}
 
-          {activeTab === 'exam' && (
-            <div className="flex items-center justify-center h-full">
-              <EmptyState
-                icon="🎯"
-                title="Exam Preparation"
-                description="PYQs and mock tests will be surfaced here as you upload exam materials."
-                className="py-20"
+          {activeTab === 'revision_sheet' && (
+            <div className="flex flex-col gap-6 max-w-4xl mx-auto">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-lg font-bold text-[var(--fg-primary)]">Revision Sheets</h2>
+                  <p className="text-xs text-[var(--fg-secondary)]">
+                    Generate high-yield revision sheets from your uploaded course notes.
+                  </p>
+                </div>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={handleGenerateRevisionSheet}
+                  disabled={isGeneratingSheet || documents.length === 0}
+                >
+                  {isGeneratingSheet ? "Generating..." : "+ Generate Revision Sheet"}
+                </Button>
+              </div>
+
+              {sheetError && (
+                <Card className="p-4 border-red-500/40 bg-red-500/10 text-red-400 text-xs">
+                  {sheetError}
+                </Card>
+              )}
+
+              {revisionSheets.length === 0 ? (
+                <EmptyState
+                  title="No revision sheets yet"
+                  description={
+                    documents.length === 0
+                      ? "Upload course notes first, then generate a revision sheet."
+                      : "Click '+ Generate Revision Sheet' to create one from your course notes."
+                  }
+                  className="py-12"
+                />
+              ) : (
+                <div className="flex flex-col gap-4">
+                  {revisionSheets.map((sheet) => (
+                    <Card key={sheet.id} className="p-6 flex flex-col gap-3">
+                      <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+                        <div>
+                          <h3 className="font-bold text-sm text-[var(--fg-primary)]">{sheet.title}</h3>
+                          <span className="text-[11px] text-[var(--fg-secondary)]">
+                            {new Date(sheet.created_at).toLocaleString()}
+                          </span>
+                        </div>
+                        <div className="flex gap-2">
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            onClick={() => navigator.clipboard.writeText(sheet.content)}
+                          >
+                            Copy
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleDeleteRevisionSheet(sheet.id)}
+                          >
+                            Delete
+                          </Button>
+                        </div>
+                      </div>
+                      <pre className="whitespace-pre-wrap font-sans text-xs text-[var(--fg-primary)] leading-relaxed">
+                        {sheet.content}
+                      </pre>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Settings Modal */}
+        <Modal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          title="Course Settings"
+        >
+          <form onSubmit={(e) => handleSave(e)} className="flex flex-col gap-4">
+            <Input
+              label="Course Name"
+              value={editForm.name}
+              onChange={e => setEditForm({...editForm, name: e.target.value})}
+            />
+            <Input
+              label="Course Code"
+              value={editForm.code}
+              onChange={e => setEditForm({...editForm, code: e.target.value})}
+            />
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[13px] font-semibold text-[var(--fg-secondary)]">Description</label>
+              <textarea
+                value={editForm.description}
+                onChange={e => setEditForm({...editForm, description: e.target.value})}
+                className="p-3 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--fg-primary)] text-sm outline-none focus:border-[var(--accent)] transition-all min-h-[80px] resize-none"
               />
             </div>
-          )}
-        </div>
-      </div>
 
-      {/* AI TUTOR SIDE PANEL */}
-      <div className="w-80 bg-[var(--bg-surface)] border-l border-[var(--border)] flex flex-col shrink-0">
-        <div className="p-4 border-b border-[var(--border)] bg-[var(--bg-surface-elevated)] flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-lg">🤖</span>
-            <span className="font-bold text-sm text-[var(--fg-primary)]">Course AI</span>
-          </div>
-          <div className="text-[10px] text-green-500 font-bold uppercase">Online</div>
-        </div>
-
-        <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3">
-          {messages.length === 0 && (
-            <div className="text-center py-8">
-              <div className="text-3xl mb-2">🎓</div>
-              <p className="text-xs text-[var(--fg-secondary)]">
-                Ask me anything about <span className="text-[var(--fg-primary)] font-medium">{course.name}</span>.
-              </p>
-            </div>
-          )}
-          {messages.map((m, i) => (
-            <div key={i} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
-              <div className={`
-                p-3 rounded-2xl text-xs max-w-[90%] leading-relaxed shadow-sm
-                ${m.role === "user"
-                  ? "bg-[var(--accent)] text-white rounded-tr-none"
-                  : "bg-[var(--bg-surface-alt)] text-[var(--fg-primary)] rounded-tl-none border border-[var(--border)]"}
-              `}>
-                {m.content}
+            <div className="pt-4 border-t border-[var(--border)] mt-2 flex justify-between items-center">
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-red-500 uppercase tracking-wider">Danger Zone</span>
+                <span className="text-xs text-[var(--fg-secondary)]">Permanently remove this course workspace.</span>
               </div>
+              <Button
+                variant="danger"
+                size="sm"
+                type="button"
+                onClick={() => {
+                  setIsModalOpen(false);
+                  setShowDeleteConfirm(true);
+                }}
+              >
+                Delete Course
+              </Button>
             </div>
-          ))}
-          {contextNotification && (
-            <div className="text-center py-1 px-2 bg-[var(--accent)]/10 text-[var(--accent)] text-[10px] font-bold rounded-full border border-[var(--accent)]/20">
-              {contextNotification}
+
+            <div className="flex gap-3 mt-4">
+              <Button variant="ghost" className="flex-1" type="button" onClick={() => setIsModalOpen(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary" className="flex-1" type="submit">
+                Save Changes
+              </Button>
             </div>
-          )}
-        </div>
+          </form>
+        </Modal>
 
-        <div className="p-4 border-t border-[var(--border)] bg-[var(--bg-surface-elevated)]">
-          <div className="flex gap-2">
-            <input
-              value={input}
-              onChange={e => setInput(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && handleSend()}
-              placeholder="Ask about this course..."
-              className="flex-1 px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--fg-primary)] text-xs outline-none focus:border-[var(--accent)] transition-all"
-            />
-            <Button variant="primary" size="sm" onClick={handleSend} className="px-3">
-              Send
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      {/* Settings Modal */}
-      <Modal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        title="Course Settings"
-      >
-        <form onSubmit={handleSave} className="flex flex-col gap-4">
-          <Input
-            label="Course Name"
-            value={editForm.name}
-            onChange={e => setEditForm({...editForm, name: e.target.value})}
-          />
-          <Input
-            label="Course Code"
-            value={editForm.code}
-            onChange={e => setEditForm({...editForm, code: e.target.value})}
-          />
-          <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-semibold text-[var(--fg-secondary)]">Description</label>
-            <textarea
-              value={editForm.description}
-              onChange={e => setEditForm({...editForm, description: e.target.value})}
-              className="p-3 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--fg-primary)] text-sm outline-none focus:border-[var(--accent)] transition-all min-h-[80px] resize-none"
-            />
-          </div>
-          <div className="flex gap-3 mt-2">
-            <Button variant="ghost" className="flex-1" onClick={() => setIsModalOpen(false)}>
+        {/* Delete Confirmation Modal */}
+        <Modal
+          isOpen={showDeleteConfirm}
+          onClose={() => setShowDeleteConfirm(false)}
+          title="Delete Course Workspace"
+        >
+          <p className="text-sm text-[var(--fg-secondary)] mb-6">
+            Are you sure you want to delete <strong className="text-[var(--fg-primary)]">{course.name}</strong>? All associated files and data will remain in your library, but this course workspace will be permanently removed.
+          </p>
+          <div className="flex gap-3">
+            <Button variant="ghost" className="flex-1" onClick={() => setShowDeleteConfirm(false)} disabled={isDeleting}>
               Cancel
             </Button>
-            <Button variant="primary" className="flex-1" onClick={handleSave}>
-              Save Changes
+            <Button variant="danger" className="flex-1" onClick={handleDeleteCourse} isLoading={isDeleting}>
+              Confirm Delete
             </Button>
           </div>
-        </form>
-      </Modal>
+        </Modal>
 
-      <input id="course-upload" type="file" className="hidden" onChange={handleFileUpload} />
+        <input id="course-upload" type="file" className="hidden" onChange={handleFileUpload} />
+      </div>
     </div>
   );
 }

@@ -18,19 +18,26 @@ TitleStr = Annotated[str, Field(min_length=1, max_length=255)]
 
 # ---------- ChatSession ----------
 
+class ChatContext(BaseModel):
+    """Grounding context for the AI Tutor.
+
+    Determines which documents the AI uses to answer the question.
+    """
+    type: Literal["global", "course", "document"] = "global"
+    id: Optional[UUID] = Field(
+        None,
+        description="The UUID of the course or document if type is not 'global'."
+    )
 
 class ChatSessionBase(BaseModel):
+
     """Shared fields for a chat session."""
 
     title: TitleStr = "New chat"
 
 
 class ChatSessionCreate(ChatSessionBase):
-    """Payload for creating a chat session. `user_id` is set from auth.
-
-    Phase 6B: ``course_id`` is an optional course to attach this
-    session to. The service layer validates ownership before writing.
-    """
+    """Payload for creating a chat session. `user_id` is set from auth."""
 
     initial_query: Optional[Annotated[str, Field(min_length=1)]] = Field(
         None,
@@ -39,33 +46,14 @@ class ChatSessionCreate(ChatSessionBase):
             "with a derived title and the message is persisted."
         ),
     )
-    course_id: Optional[UUID] = Field(
-        None,
-        description=(
-            "Optional course to attach the session to. Must be owned "
-            "by the authenticated user."
-        ),
-    )
-    document_id: Optional[UUID] = Field(
-        None,
-        description=(
-            "Optional document to attach the session to. Must be owned "
-            "by the authenticated user."
-        ),
-    )
 
 
 class ChatSessionUpdate(BaseModel):
-    """Partial update — typically renaming a session.
-
-    Phase 6B: ``course_id`` accepts a UUID (assign), or ``null``
-    (unlink). The service layer validates ownership before writing.
-    """
+    """Partial update — typically renaming a session."""
 
     model_config = ConfigDict(extra="forbid")
 
     title: TitleStr | None = None
-    course_id: Optional[UUID] = None
 
 
 class ChatSessionResponse(ChatSessionBase):
@@ -75,12 +63,9 @@ class ChatSessionResponse(ChatSessionBase):
 
     id: UUID
     user_id: UUID
-    # Phase 6B: nullable course link. ``null`` means "uncoursed".
-    course_id: Optional[UUID] = None
-    # Phase 6E: nullable document link. ``null`` means "undocumented".
-    document_id: Optional[UUID] = None
     created_at: datetime
     updated_at: datetime
+
 
 
 # ---------- ChatMessage ----------
@@ -221,19 +206,25 @@ class ChatResponse(BaseModel):
     completion_tokens: Optional[int] = None
 
 
+class RAGAnswer(BaseModel):
+    """The raw output of the RAG pipeline."""
+    answer: str
+    sources: List[ChatSource]
+    model: str
+    prompt_tokens: Optional[int] = None
+    completion_tokens: Optional[int] = None
+    retrieval_mode: Literal["semantic", "hybrid"] = "semantic"
+
 # ---------- Session-based Q&A ----------
 
 
 class SendMessageRequest(BaseModel):
-    """Payload for sending a message into an existing chat session."""
+    """Payload for sending a message into a global chat session."""
 
     query: Annotated[str, Field(min_length=1, description="The user's question.")]
-    document_id: Optional[UUID] = Field(
-        None,
-        description=(
-            "Optional document ID to restrict the answer to a single document. "
-            "Must be owned by the authenticated user."
-        ),
+    context: ChatContext = Field(
+        default_factory=ChatContext,
+        description="The grounding context for this specific message."
     )
     mode: Literal["semantic", "hybrid"] = Field(
         "semantic",
@@ -267,6 +258,10 @@ class SendMessageRequest(BaseModel):
         None,
         description="Optional category filter to restrict retrieval to specific document types.",
     )
+    document_id: Optional[UUID] = Field(
+        None,
+        description="Optional document ID for backwards compatibility.",
+    )
 
     @field_validator("query")
     @classmethod
@@ -274,6 +269,12 @@ class SendMessageRequest(BaseModel):
         if not v or not v.strip():
             raise ValueError("Query string cannot be empty or only whitespace.")
         return v.strip()
+
+    def model_post_init(self, __context: Any) -> None:
+        if self.document_id is not None and self.context.type == "global":
+            self.context = ChatContext(type="document", id=self.document_id)
+        elif self.context.type == "document" and self.context.id is not None:
+            self.document_id = self.context.id
 
 
 class SendMessageResponse(BaseModel):

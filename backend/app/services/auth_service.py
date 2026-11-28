@@ -14,6 +14,9 @@ not raise ``HTTPException`` (domain exceptions only).
 """
 from __future__ import annotations
 
+import hashlib
+import secrets
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from sqlalchemy.exc import IntegrityError
@@ -29,14 +32,18 @@ from app.core.security import (
 from app.core.security import InvalidTokenError
 from app.db.models.user import User
 from app.db.repositories.user_repository import UserRepository
+from app.db.repositories.password_reset_repository import PasswordResetRepository
+from app.db.repositories.rate_limit_repository import RateLimitRepository
 from app.schemas.auth import LoginRequest, TokenResponse
 from app.schemas.user import UserCreate
+from app.services.email_base import BaseEmailService
 from app.services.exceptions import (
     EmailAlreadyExistsError,
     InactiveUserError,
     InvalidCredentialsError,
+    InvalidResetTokenError,
+    RateLimitExceededError,
 )
-
 
 # Pre-computed bcrypt hash of an arbitrary value used to keep response
 # times constant on the unknown-email path of ``authenticate``. Without
@@ -52,13 +59,15 @@ class AuthService:
     def __init__(
         self,
         session: AsyncSession,
-        # Settings is accepted for symmetry with other services even though
-        # no method currently needs it. It documents the dependency and
-        # keeps tests from having to swap the dep later.
-        settings: Settings | None = None,  # noqa: ARG002 - reserved
+        email_service: BaseEmailService,
+        settings: Settings,
     ) -> None:
         self.session = session
-        self.repo = UserRepository(session)
+        self.settings = settings
+        self.email_service = email_service
+        self.user_repo = UserRepository(session)
+        self.reset_repo = PasswordResetRepository(session)
+        self.rate_limit_repo = RateLimitRepository(session)
 
     # ---------- Registration ----------
 
@@ -76,7 +85,7 @@ class AuthService:
             hashed_password=hash_password(payload.password),
         )
         try:
-            return await self.repo.create(user)
+            return await self.user_repo.create(user)
         except IntegrityError as exc:
             await self.session.rollback()
             raise EmailAlreadyExistsError(
@@ -95,7 +104,7 @@ class AuthService:
             InactiveUserError: credentials are valid but the account is
                 disabled.
         """
-        user = await self.repo.get_by_email(email)
+        user = await self.user_repo.get_by_email(email)
 
         if user is None:
             # Equalize timing with the known-email path. The result is
@@ -114,7 +123,8 @@ class AuthService:
     async def login(self, payload: LoginRequest) -> TokenResponse:
         """Authenticate and issue a bearer token."""
         user = await self.authenticate(payload.email, payload.password)
-        token = create_access_token(subject=user.id)
+        # Use current token_version to ensure the token is valid relative to the user's current state
+        token = create_access_token(subject=user.id, token_version=user.token_version)
         return TokenResponse(access_token=token)
 
     # ---------- Current user ----------
@@ -139,8 +149,106 @@ class AuthService:
         except (ValueError, TypeError) as exc:
             raise InvalidTokenError("Token subject is not a valid UUID") from exc
 
-        user = await self.repo.get_by_id(user_id)
+        user = await self.user_repo.get_by_id(user_id)
         if user is None:
             raise InvalidTokenError("User no longer exists")
 
+        # Verify token version for global session invalidation
+        tv = claims.get("tv")
+        if tv is None or tv != user.token_version:
+            raise InvalidTokenError("Session has been invalidated")
+
         return user
+
+    # ---------- Password Reset ----------
+
+    async def request_password_reset(self, email: str) -> None:
+        """Initiate a password reset flow for the given email.
+
+        Returns:
+            None. Always returns success to prevent email enumeration.
+
+        Raises:
+            RateLimitExceededError: too many reset requests for this email.
+        """
+        # 1. Rate limiting
+        # Window: 1 hour, Max: 3 requests
+        count = await self.rate_limit_repo.count_requests(
+            identifier=email,
+            request_type="forgot_password_email",
+            window_seconds=3600,
+        )
+        if count >= 3:
+            raise RateLimitExceededError("Too many reset requests. Please try again later.")
+
+        # Record the attempt (regardless of whether user exists)
+        await self.rate_limit_repo.record_request(email, "forgot_password_email")
+
+        # 2. User lookup
+        user = await self.user_repo.get_by_email(email)
+        if user is None:
+            return  # Silent return to prevent enumeration
+
+        # 3. Token generation
+        # Generate a cryptographically secure opaque token
+        token = secrets.token_urlsafe(32)
+        # Hash it for storage
+        token_hash = hashlib.sha256(token.encode()).hexdigest()
+
+        # 4. Storage
+        # Invalidate any previous tokens for this user
+        await self.reset_repo.invalidate_all_for_user(user.id)
+
+        # Create new reset record
+        # Duration: 30 minutes
+        expires_at = datetime.now(timezone.utc) + timedelta(minutes=30)
+        from app.db.models.password_reset import PasswordReset
+        reset_record = PasswordReset(
+            user_id=user.id,
+            token_hash=token_hash,
+            expires_at=expires_at,
+        )
+        self.session.add(reset_record)
+        await self.session.flush()
+
+        # 5. Email dispatch
+        reset_link = f"{self.settings.FRONTEND_BASE_URL}/reset-password?token={token}"
+        await self.email_service.send_password_reset(user.email, reset_link)
+
+    async def reset_password(self, token: str, new_password: str) -> None:
+        """Complete the password reset process.
+
+        Raises:
+            InvalidResetTokenError: token is invalid, expired, or used.
+        """
+        # 1. Token validation
+        token_hash = hashlib.sha256(token.encode()).hexdigest()
+        reset_record = await self.reset_repo.get_by_token_hash(token_hash)
+
+        if not reset_record:
+            raise InvalidResetTokenError("Invalid or missing reset token")
+
+        if reset_record.used_at is not None:
+            raise InvalidResetTokenError("This reset link has already been used")
+
+        if datetime.now(timezone.utc) > reset_record.expires_at:
+            raise InvalidResetTokenError("This reset link has expired")
+
+        user = await self.user_repo.get_by_id(reset_record.user_id)
+        if not user:
+            raise InvalidResetTokenError("Associated user not found")
+
+        # 2. Password update
+        user.hashed_password = hash_password(new_password)
+
+        # 3. Session invalidation
+        # Increment token_version to invalidate all existing JWTs
+        user.token_version += 1
+
+        # 4. Token invalidation
+        # Mark the reset token as used
+        from datetime import timezone
+        reset_record.used_at = datetime.now(timezone.utc)
+
+        # Commit as atomic unit
+        await self.session.flush()

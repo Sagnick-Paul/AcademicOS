@@ -32,34 +32,9 @@ from app.rag.exceptions import NoRelevantContextError
 from app.rag.grounding_prompt import GROUNDING_SYSTEM_PROMPT
 from app.schemas.search import RetrievedChunk
 from app.services.retrieval_service import RetrievalService
+from app.schemas.chat import ChatContext, ChatSource, RAGAnswer
 
 logger = get_logger(__name__)
-
-
-@dataclass
-class ChatSource:
-    """A single citation surfaced in a chat response."""
-
-    index: int            # 1-based index, matches "[SOURCE n]" in prompt
-    chunk_id: str
-    document_id: Optional[UUID]
-    document_title: Optional[str]  # set by endpoint; service leaves None
-    page_number: Optional[int]
-    chunk_index: int
-    score: float
-    snippet: str          # short preview of the chunk text
-
-
-@dataclass
-class RAGAnswer:
-    """The full output of a single Q&A turn."""
-
-    answer: str
-    sources: List[ChatSource]
-    model: str
-    prompt_tokens: Optional[int] = None
-    completion_tokens: Optional[int] = None
-    retrieval_mode: str = "semantic"
 
 
 class RAGService:
@@ -81,8 +56,8 @@ class RAGService:
         *,
         query: str,
         owner_id: UUID,
+        context: Optional[ChatContext] = None,
         document_id: Optional[UUID] = None,
-        document_type: Optional[str] = None,
         course_id: Optional[UUID] = None,
         mode: str = "semantic",
         top_k: int = 5,
@@ -107,14 +82,25 @@ class RAGService:
                 response.
             LLMError: any LLM-side failure (auth, quota, network, etc.).
         """
+        # Resolve retrieval parameters based on provided context or legacy parameters
+        if context is not None:
+            doc_id = context.id if context.type == "document" else document_id
+            crs_id = context.id if context.type == "course" else course_id
+            ctx_type = context.type
+            ctx_id = context.id
+        else:
+            doc_id = document_id
+            crs_id = course_id
+            ctx_type = "document" if doc_id else ("course" if crs_id else "global")
+            ctx_id = doc_id or crs_id
+
         chunks = await self.retrieval_service.retrieve(
             query=query,
             owner_id=owner_id,
             limit=top_k,
             score_threshold=score_threshold,
-            document_id=document_id,
-            document_type=document_type,
-            course_id=course_id,
+            document_id=doc_id,
+            course_id=crs_id,
             mode=mode,
         )
 
@@ -137,9 +123,10 @@ class RAGService:
         )
 
         logger.info(
-            "rag.answer owner=%s doc=%s mode=%s chunks=%s history=%s",
+            "rag.answer owner=%s ctx_type=%s ctx_id=%s mode=%s chunks=%s history=%s",
             owner_id,
-            document_id,
+            ctx_type,
+            ctx_id,
             mode,
             len(chunks),
             len(history),

@@ -1,26 +1,15 @@
-"""RAG-backed chat endpoint.
+"""Unified Global Chat endpoint.
 
-Exposes the chat surface:
-
-* ``POST /api/v1/chat`` — one-shot RAG (kept for backward compatibility).
-* ``POST /api/v1/chat/sessions`` — create a session.
-* ``GET  /api/v1/chat/sessions`` — list the caller's sessions.
-* ``GET  /api/v1/chat/sessions/{session_id}`` — retrieve a session.
-* ``DELETE /api/v1/chat/sessions/{session_id}`` — delete a session.
-* ``POST /api/v1/chat/sessions/{session_id}/messages`` — send a
-  message in a session.
-
-All session/message endpoints enforce ownership at the service layer
-and surface 404 (not 403) for cross-user access.
+This is the canonical entry point for the Global AI Tutor.
+It replaces the fragmented Course/Document chat endpoints.
 """
 from __future__ import annotations
 
 import uuid
 from uuid import UUID
+from typing import List, Optional
 
-# pyrefly: ignore [missing-import]
 from fastapi import APIRouter, Depends, HTTPException, Path, Response, status
-
 from app.api.deps import (
     get_chat_service,
     get_current_active_user,
@@ -40,7 +29,6 @@ from app.rag.exceptions import (
     DocumentAccessDeniedError,
     NoRelevantContextError,
 )
-from app.rag.service import RAGService
 from app.schemas.chat import (
     ChatMessageResponse,
     ChatMessageSourceResponse,
@@ -54,6 +42,7 @@ from app.schemas.chat import (
     ChatSource,
     SendMessageRequest,
     SendMessageResponse,
+    ChatContext,
 )
 from app.services.chat_exceptions import (
     ChatMessageEmptyError,
@@ -121,11 +110,6 @@ def _session_with_messages(
         updated_at=sess.updated_at,
         messages=msg_dtos,
     )
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# One-shot RAG (Phase 2 Step 5) — preserved for backward compatibility
-# ─────────────────────────────────────────────────────────────────────────────
 
 
 @router.post(
@@ -212,37 +196,23 @@ async def chat(
     )
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Session-based endpoints (Phase 3)
-# ─────────────────────────────────────────────────────────────────────────────
-
-
 @router.post(
     "/sessions",
     response_model=ChatSessionResponse,
     status_code=status.HTTP_201_CREATED,
-    summary="Create a new chat session",
+    summary="Create a new global chat session",
 )
 async def create_session(
     payload: ChatSessionCreate,
     current_user: User = Depends(get_current_active_user),
     chat_service: ChatService = Depends(get_chat_service),
 ) -> ChatSessionResponse:
-    """Create a session for the authenticated user.
-
-    Optionally accepts an ``initial_query`` that is persisted as the
-    first user message; the assistant reply is *not* generated here.
-    ``course_id`` (Phase 6B) optionally attaches the new session to
-    a course owned by the caller — a missing or foreign course id
-    returns 404.
-    """
+    """Create a global session for the authenticated user."""
     try:
         sess = await chat_service.create_session(
             owner=current_user,
             title=payload.title,
             initial_query=payload.initial_query,
-            course_id=payload.course_id,
-            document_id=payload.document_id,
         )
     except ChatMessageEmptyError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
@@ -252,25 +222,16 @@ async def create_session(
 @router.get(
     "/sessions",
     response_model=list[ChatSessionResponse],
-    summary="List the caller's chat sessions",
+    summary="List the caller's global chat sessions",
 )
 async def list_sessions(
     current_user: User = Depends(get_current_active_user),
     chat_service: ChatService = Depends(get_chat_service),
-    course_id: UUID | None = None,
 ) -> list[ChatSessionResponse]:
-    """List sessions owned by the authenticated user, newest first.
-
-    Phase 6B: ``?course_id=<uuid>`` filters to sessions belonging to
-    the named course. The course must be owned by the caller — a
-    foreign or missing course id returns 404.
-    """
-    try:
-        sessions = await chat_service.list_user_sessions(
-            owner_id=current_user.id, course_id=course_id,
-        )
-    except CourseNotFoundError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    """List sessions owned by the authenticated user, newest first."""
+    sessions = await chat_service.list_user_sessions(
+        owner_id=current_user.id,
+    )
     return [_session_to_response(s) for s in sessions]
 
 
@@ -306,23 +267,15 @@ async def update_session(
     current_user: User = Depends(get_current_active_user),
     chat_service: ChatService = Depends(get_chat_service),
 ) -> ChatSessionResponse:
-    """Update a session's title and/or course link. Owner-only.
-
-    Phase 6B: ``course_id`` may be ``null`` (unlink) or a UUID the
-    caller owns. A foreign or missing course id returns 404.
-    """
+    """Update a session's title. Owner-only."""
     try:
         sess = await chat_service.update_session(
             session_id=session_id,
             owner_id=current_user.id,
             title=payload.title,
-            course_id=payload.course_id,
-            set_course="course_id" in payload.model_fields_set,
         )
     except ChatSessionNotFoundError as exc:
         raise HTTPException(status_code=404, detail="Chat session not found") from exc
-    except CourseNotFoundError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
     return _session_to_response(sess)
 
 
@@ -350,7 +303,7 @@ async def delete_session(
 @router.post(
     "/sessions/{session_id}/messages",
     response_model=SendMessageResponse,
-    summary="Send a message into a chat session",
+    summary="Send a message into a global chat session",
 )
 async def send_message(
     payload: SendMessageRequest,
@@ -361,21 +314,14 @@ async def send_message(
 ) -> SendMessageResponse:
     """Persist the user question, call RAG, persist the assistant reply.
 
-    Errors:
-
-    * 401 — missing/invalid token.
-    * 404 — session not found or owned by another user, OR document
-      not owned by the caller.
-    * 422 — empty ``query``.
-    * 503 — LLM-side failure (never leaks provider details).
+    Context is provided in the payload.L
     """
     try:
         result = await chat_service.send_message(
             session_id=session_id,
             owner_id=current_user.id,
             query=payload.query,
-            document_id=payload.document_id,
-            document_type=payload.document_type,
+            context=payload.context,
             mode=payload.mode,
             top_k=payload.top_k,
             score_threshold=payload.score_threshold,
@@ -384,18 +330,13 @@ async def send_message(
         )
     except ChatMessageEmptyError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    except ChatSessionNotFoundError as exc:
-        raise HTTPException(status_code=404, detail="Chat session not found") from exc
-    except DocumentNotFoundError as exc:
-        raise HTTPException(status_code=404, detail="Document not found") from exc
-    except NoRelevantContextError:
-        # Should be caught inside the service, but defend anyway.
-        raise HTTPException(
-            status_code=200,
-            detail="No relevant context",
-        ) from None
+    except (ChatSessionNotFoundError, DocumentNotFoundError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
     except LLMError as exc:
         raise _http_for_llm_error(exc) from exc
+    except Exception as exc:
+        # Generic fallback for context validation or unexpected errors
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     # Build the response with resolved document titles.
     titles: dict = {}
@@ -410,13 +351,8 @@ async def send_message(
             titles[src.document_id] = doc.original_filename
         except Exception:
             titles[src.document_id] = None
-
     sources: list[ChatMessageSourceResponse] = []
     for src in result.sources:
-        # Build a stable UUID for the wire shape. Real persisted rows
-        # have a database id; in the response we surface the persisted
-        # row's id (same shape, different value) so the client doesn't
-        # need two types of source DTO.
         sources.append(
             ChatMessageSourceResponse(
                 id=_ephemeral_id(src),
@@ -451,12 +387,6 @@ async def send_message(
     )
 
 
-def _ephemeral_id(src) -> UUID:  # pragma: no cover - tiny helper
-    """Return a deterministic UUID derived from a ChatSource.
-
-    Used only for the ephemeral source rows returned in the message
-    response. The actual persisted rows have a real database id; we
-    surface those when available.
-    """
+def _ephemeral_id(src) -> UUID:
     seed = f"{src.chunk_id}:{src.index}"
     return uuid.uuid5(uuid.NAMESPACE_URL, seed)

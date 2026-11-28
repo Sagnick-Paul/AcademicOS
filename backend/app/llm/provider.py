@@ -19,12 +19,12 @@ from functools import lru_cache
 from typing import Optional
 
 from app.llm.base import BaseLLMProvider
-from app.llm.exceptions import LLMConfigurationError
+from app.core.config import settings
 
 
 def _read_env(name: str, default: str = "") -> str:
-    """Read an environment variable, honouring monkeypatch mutations."""
-    return os.environ.get(name, default)
+    """Read a setting from the global settings object."""
+    return getattr(settings, name, default)
 
 
 @lru_cache(maxsize=1)
@@ -53,9 +53,14 @@ def get_llm_provider(provider_name: Optional[str] = None) -> BaseLLMProvider:
 
         return GeminiLLMProvider()
 
+    if chosen == "mistral":
+        from app.llm.mistral_provider import MistralLLMProvider
+
+        return MistralLLMProvider()
+
     raise LLMConfigurationError(
         f"Unsupported LLM_PROVIDER: {chosen!r}. "
-        "Supported providers: 'gemini', 'mock'."
+        "Supported providers: 'gemini', 'mistral', 'mock'."
     )
 
 

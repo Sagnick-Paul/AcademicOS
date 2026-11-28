@@ -9,3 +9,4 @@ export * from "./EmptyState";
 export * from "./Skeleton";
 export * from "./IconButton";
 export * from "./Intelligence";
+export * from "./Notification";

@@ -88,7 +88,7 @@ export function TopBar({ title, showBackButton = false, backPath = "/dashboard",
           }}
         >
           <span style={{ fontSize: "14px", fontWeight: "500", color: "#666" }}>
-            {user?.name || "User Name"}
+            {user?.full_name || "User Name"}
           </span>
           <div style={{
             width: "32px",
@@ -102,7 +102,7 @@ export function TopBar({ title, showBackButton = false, backPath = "/dashboard",
             color: "#666",
             fontWeight: "bold"
           }}>
-            {user?.name ? user.name.substring(0, 2).toUpperCase() : "UN"}
+            {user?.full_name ? user.full_name.substring(0, 2).toUpperCase() : "UN"}
           </div>
         </div>
 

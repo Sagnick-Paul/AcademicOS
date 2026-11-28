@@ -1,0 +1,848 @@
+{
+  "cleaned_text": "Chapter 1 \nIntroduction to Transformer Oil \n \n1.1. What is Transformer Oil? \nTransformer oil, also known as insulating oil, is a specially processed liquid dielectric used in oil-filled \nelectrical equipment. It is obtained from the fractional distillation of crude petroleum and consists of \na carefully refined mixture of various hydrocarbons. Unlike ordinary lubricating oils, transformer oil is \nspecifically manufactured to possess excellent electrical insulating properties, good heat transfer \ncapability, chemical stability, and long service life. \nFresh transformer oil is a clear and transparent liquid that is free from suspended particles, moisture, \nand other contaminants. Its clear appearance indicates that the oil is clean and suitable for use in \nelectrical equipment. Throughout its service life, transformer oil remains in direct contact with \ntransformer windings, magnetic cores, insulation paper, and metallic components. Therefore, its \ncondition directly affects the reliability, efficiency, and service life of the equipment. \n \nFigure 1.1. Fresh transformer oil showing its clear and transparent appearance. \n \n1.2. Production of Transformer Oil by Fractional Distillation \nTransformer oil is obtained from crude petroleum, which is a naturally occurring mixture of hundreds \nof different hydrocarbon compounds. Since these hydrocarbons have different boiling points, they can \nbe separated by a process known as fractional distillation. \nIn fractional distillation, crude oil is first heated in a furnace to a high temperature until most of it \nvaporizes. The hot vapours are then introduced into a tall fractionating column, where the \ntemperature gradually decreases from the bottom to the top of the column. \nAs the vapours rise through the column, each hydrocarbon condenses at a particular temperature \naccording to its boiling point. Hydrocarbons having lower boiling points condense near the top of the \ncolumn, while heavier hydrocarbons having higher boiling points condense closer to the bottom. In \nthis way, crude petroleum is separated into several useful fractions, each having different physical \nproperties and industrial applications. \nSome of the important products obtained by fractional distillation are petroleum gas, gasoline, \nnaphtha, kerosene, diesel, fuel oil, lubricating oil, and bitumen. \nTransformer oil is produced from carefully refined lubricating oil fractions obtained during this \nprocess. These fractions undergo further refining and purification to remove waxes, sulphur \ncompounds, aromatic hydrocarbons, moisture, acids, and other undesirable impurities. The refining \nprocess improves the dielectric strength, oxidation stability, and thermal characteristics of the oil, \nmaking it suitable for use as an insulating and cooling medium in electrical equipment. \nThe quality of transformer oil therefore depends not only on the source of crude petroleum but also \non the refining and purification processes employed during its manufacture. \n \n \n\n \nFigure 1.2. Fractional distillation of crude petroleum showing the various products obtained from the \nfractionating column. \n \n1.3. Functions and Uses of Transformer Oil \nTransformer oil performs several important functions simultaneously inside oil-filled electrical \nequipment. \n \n \nFigure 1.3. Photograph of a large power transformer. \n \nThe primary function of transformer oil is to provide electrical insulation. It fills the space between \nconductors operating at different voltages and prevents the flow of current through the insulating \nmedium. By maintaining a high dielectric strength, transformer oil prevents electrical breakdown and \nensures safe operation of the transformer under normal as well as abnormal operating conditions. \nThe second important function is cooling. During operation, heat is continuously generated in \ntransformer windings due to copper losses and in the magnetic core due to hysteresis and eddy \ncurrent losses. Transformer oil absorbs this heat and carries it to the tank walls and radiators, from \nwhere it is dissipated to the surrounding atmosphere. Effective cooling prevents excessive \ntemperature rise and significantly increases the life of the insulation system. \n \n\nTransformer oil also serves as a diagnostic medium. During the service life of a transformer, the \nphysical, chemical, and electrical properties of the oil gradually change due to ageing and internal \nfaults. By periodically examining these changes, engineers can assess the condition of the transformer \nand identify developing problems before they result in equipment failure. \nThus, transformer oil simultaneously performs three essential functions: \ni. \nElectrical insulation  \nii. Heat dissipation (cooling)  \niii. Condition monitoring of the transformer  \n \n1.4. Oxidation of Transformer Oil \nTransformer oil does not remain unchanged throughout its service life. During continuous operation, \nit is exposed to elevated temperatures, atmospheric oxygen, electrical stresses, and metallic \ncomponents present inside the transformer. These conditions gradually initiate a chemical process \nknown as oxidation. \nOxidation occurs when oxygen reacts with the hydrocarbon molecules present in transformer oil. \nInitially, the reaction proceeds slowly, but over an extended period it produces acidic compounds, \ngums, resins, and other oxidation products. These substances gradually deteriorate both the insulating \nand cooling properties of the oil. \nThe rate of oxidation increases significantly with temperature. Consequently, transformers operating \nunder overload conditions or inadequate cooling experience faster deterioration of transformer oil. If \noxidation continues unchecked, the quality of the oil progressively declines, reducing the reliability \nand service life of the transformer. \n \n \nFigure 1.4. Progressive ageing of transformer oil due to oxidation during service. \n \n1.5. Formation of Sludge in Transformer Oil \nOne of the most undesirable consequences of oxidation is the formation of sludge. During prolonged \nservice, oxidation products polymerize and form a thick brown semi-solid material known as sludge. \nSludge gradually settles at the bottom of the transformer tank and deposits on transformer windings, \ncore laminations, cooling ducts, and radiator passages. Since sludge is a poor conductor of heat, it acts \nas an insulating barrier between the hot windings and the surrounding oil. Consequently, the transfer \nof heat from the windings to the oil becomes less efficient. \nPoor heat transfer causes the winding temperature to rise, accelerating the ageing of both the \ntransformer oil and the solid insulation. Sludge deposits may also block oil circulation passages and \ncooling tubes, thereby reducing the cooling efficiency of the transformer. \n \n \n \n \n\n \nFigure 1.5. Coating of sludge on transformer windings causing overheating and damage. \n \n1.6. Why Transformer Oil Needs Periodic Checking \nThe quality of transformer oil gradually deteriorates during normal service. Therefore, periodic \nexamination of transformer oil is essential to ensure that it continues to perform its insulating and \ncooling functions effectively. \nNo single laboratory test can completely evaluate the condition of transformer oil. Different tests \nexamine different physical, chemical, and electrical properties, each providing useful information \nregarding a specific aspect of oil quality. Regular monitoring allows maintenance engineers to identify \ndeterioration at an early stage and take corrective action before serious damage occurs. \nPeriodic examination helps detect: \ni. \nMoisture contamination  \nii. Oxidation  \niii. Sludge formation  \niv. Loss of insulating capability  \nv. Presence of suspended impurities  \nvi. General ageing of the oil  \nEarly detection of these problems improves transformer reliability, minimizes maintenance costs, and \nextends equipment life. \n \n \nFigure 1.6. Collection of oil sample for checking. \n \n \n\n1.7. Hygroscopic Nature of Transformer Oil \nTransformer oil is hygroscopic, meaning that it has the tendency to absorb moisture from the \nsurrounding atmosphere. \nMoisture may enter transformer oil during transportation, storage, maintenance, filtration, or refilling \noperations if proper precautions are not taken. Even a very small amount of moisture significantly \nreduces the insulating capability of the oil. \nWater may exist in transformer oil in three different forms, namely dissolved water, free water, and \nemulsified water. Dissolved water consists of individual water molecules uniformly dispersed within \nthe oil and is generally invisible to the naked eye. Free water appears when the moisture content \nexceeds the solubility limit of the oil; owing to its higher density, it separates from the oil and settles \nat the bottom of the transformer tank or storage container. Emulsified water exists as extremely fine \nwater droplets suspended throughout the oil, forming a stable emulsion. Among these forms, \ndissolved water is usually present in small quantities under normal operating conditions, whereas free \nand emulsified water are more harmful because they significantly reduce the dielectric strength of the \noil and promote electrical breakdown. \n \nFigure 1.7. Different forms of moisture present in transformer oil: (a) dissolved water, (b) free water, \nand (c) emulsified water. \n \nWater possesses a relative permittivity of approximately 80, whereas transformer oil has a relative \npermittivity of only about 2.2. Since water molecules are highly polar, they become aligned when \nsubjected to an electric field. Tiny water droplets suspended in the oil move towards regions of high \nelectric field intensity and may eventually form conductive bridges between electrodes. \nThese bridges greatly reduce the dielectric strength of transformer oil and increase the possibility of \nelectrical breakdown. \n \nFigure 1.7. Alignment of moisture droplets in transformer oil under an electric field. \n \n \n \n\n1.8. Effect of Impurities in Transformer Oil \nTransformer oil may also become contaminated by suspended impurities such as dust, paper fibres, \ncotton fibres, carbon particles, and other foreign materials. \nFibrous impurities are particularly harmful because they readily absorb moisture present in the oil. \nAfter absorbing moisture, their relative permittivity increases considerably. Under the influence of an \nelectric field, these fibres are attracted towards regions of high electric stress and gradually align \nthemselves along the electric field lines. \nAs several fibres align successively, they form conductive bridges between the electrodes. These \nbridges locally intensify the electric field and initiate electrical discharges at voltages much lower than \nthose expected for clean transformer oil. \nConsequently, even a small amount of suspended impurity can substantially reduce the dielectric \nstrength of transformer oil and increase the likelihood of premature electrical breakdown. \n \n \nFigure 1.8. Fibrous impurities bridging the electrode gap inside transformer oil. \n \n \n1.9. Ageing and Its Adverse Effects on Transformer Oil \nDuring prolonged service, transformer oil undergoes a gradual process known as ageing. Ageing is the \ncumulative deterioration of the oil caused by oxidation, thermal stress, electrical stress, and catalytic \naction of metals such as copper, iron, and lead. \nAs ageing progresses, the oil gradually changes from a clear transparent liquid to a darker coloured \nliquid because of the accumulation of oxidation products. Acids and resins produced during ageing \nattack the solid insulation and metallic components inside the transformer, resulting in corrosion and \ndeterioration of insulation. \nSimultaneously, sludge formation increases and further reduces heat transfer from the windings to \nthe oil. The resulting increase in operating temperature accelerates the ageing process, producing a \nself-sustaining cycle of deterioration. \nThe rate of ageing increases due to: \ni. \nContinuous exposure to atmospheric oxygen.  \nii. Higher operating temperature.  \niii. Presence of catalytic metals such as copper, iron, and lead.  \niv. Continuous electrical stress inside the transformer.  \nIf ageing is allowed to continue unchecked, both the insulating and cooling properties of transformer \noil deteriorate significantly, making the transformer increasingly susceptible to overheating and \nelectrical failure. \n \n\n \nFigure 1.9. Comparison between fresh transformer oil and aged transformer oil. \n \n1.10. Reprocessing of Transformer Oil \nTransformer oil does not always require complete replacement after deterioration. In many cases, its \nquality can be restored through a carefully controlled reprocessing procedure. Reprocessing removes \nmoisture, dissolved gases, suspended impurities, and certain ageing products, thereby improving the \ninsulating performance of the oil and extending its useful service life. \nThe reprocessing of transformer oil is generally carried out through the following steps. \n \nStep 1: Heating of the Oil \nThe used transformer oil is first heated to approximately 90°C. Heating reduces the viscosity of the oil \nand facilitates the removal of moisture, dissolved gases, and other volatile contaminants. \n \nStep 2: Vacuum Dehydration and Degassing \nThe heated oil is then subjected to a vacuum. Under reduced pressure, dissolved moisture, dissolved \ngases, and volatile impurities evaporate and are separated from the oil. This process restores the \ninsulating quality of the oil by removing contaminants that significantly reduce its dielectric strength. \n \nStep 3: Filtration \nAfter vacuum treatment, the oil is passed through a series of filter papers or cartridge filters having \ngraded porosity. These filters remove suspended particles such as dust, cellulose fibres, carbon \nparticles, sludge fragments, and other solid contaminants. \n \nStep 4: Adsorption Treatment \nIn advanced oil treatment plants, the filtered oil is passed through suitable adsorbent materials. These \nadsorbents remove acidic compounds, polar oxidation products, resins, and other ageing products \nthat cannot be eliminated by ordinary filtration. \n \nStep 5: Quality Verification \nAfter treatment, the reprocessed oil is examined to ensure that its important insulating properties \nhave been restored satisfactorily. Only after successful verification is the oil returned to service in the \ntransformer. \nProper reprocessing reduces maintenance costs, extends transformer life, minimizes environmental \nwaste, and delays the need for complete replacement of transformer oil. \n \n \n \n \n \n\n \nFigure 1.10. Typical transformer oil reprocessing plant showing heating, vacuum dehydration, \nfiltration, and storage units. \n \n \n \n1.11 Chapter Summary \nTransformer oil is one of the most important insulating materials used in high-voltage electrical \nequipment. Besides providing electrical insulation, it removes heat generated inside transformers and \nserves as an indicator of the condition of the insulation system. During service, however, the oil \ngradually deteriorates because of oxidation, moisture absorption, contamination, sludge formation, \nand ageing. These processes reduce both its insulating capability and cooling efficiency. Proper \nmaintenance and timely reprocessing of transformer oil help restore its quality, improve transformer \nreliability, and significantly extend the operational life of oil-filled electrical equipment. \n \n\nChapter 2 \nStandards and Important Properties of Transformer Oil \n \n2.1. Why Standards are Necessary \nIn the previous chapter, it was seen that transformer oil gradually deteriorates during service because \nof oxidation, moisture ingress, suspended impurities, and ageing. Since transformer oil performs the \nimportant functions of electrical insulation and cooling, it is essential that its quality be maintained \nthroughout its service life. \nA natural question therefore arises: How can one determine whether transformer oil is suitable for \nuse? Merely observing the colour of the oil is not sufficient because many undesirable changes cannot \nbe detected by visual inspection alone. Instead, several physical, chemical and electrical properties of \nthe oil must be measured and compared with acceptable values. \nTo ensure that transformer oil possesses the required quality, national and international standards \nhave been developed. Internationally, standards for electrical insulating materials are developed by \nthe International Electrotechnical Commission (IEC), an independent global organization that prepares \ninternationally accepted standards for electrical, electronic, and related technologies. IEC standards \nestablish uniform specifications, terminology, testing procedures, and performance requirements so \nthat electrical equipment manufactured in different countries can operate safely and reliably. In India, \nthese international practices are adopted and supplemented by the Bureau of Indian Standards (BIS) \nthrough the publication of Indian Standards (IS). BIS develops and maintains national standards that \nconsider Indian operating conditions, climatic requirements, manufacturing practices, and regulatory \nneeds. By prescribing standardized test methods and acceptable limits for various properties, both IEC \nand IS standards ensure consistency in quality assessment, facilitate comparison of test results among \ndifferent laboratories, and promote the safe, reliable, and economical operation of electrical \nequipment.  \nThese standards specify the important properties that insulating oil should possess, prescribe the \nacceptable limits for each property, and recommend standardized test methods for their \ndetermination. Standardization ensures uniformity in testing, enables comparison of results obtained \nat different laboratories, and guarantees safe and reliable operation of electrical equipment. \nAmong the various standards available, IS 335:2018 is the principal Indian Standard governing unused \nmineral insulating oil used in transformers and switchgear. \n \n2.2. IS 335:2018 – Standard for Transformer Oil \nIS 335:2018 specifies the physical, chemical and electrical properties that unused mineral insulating \noil must satisfy before it can be used in electrical equipment. Besides defining the required limits of \nvarious properties, the standard also refers to appropriate methods for determining these properties. \nThe standard includes a large number of quality parameters. However, for practical laboratory work \nand field applications, only a few of the most important properties are generally examined. These \nproperties provide valuable information regarding the suitability and condition of transformer oil. \nThe important properties discussed in this chapter are: \ni. \nAppearance  \nii. Pour Point  \niii. Flash Point  \niv. Acidity  \nv. Dielectric Dissipation Factor  \nvi. Breakdown Voltage  \n \n2.3. Appearance \nAppearance is one of the simplest physical properties of transformer oil and is evaluated by visual \ninspection under transmitted light. \n\nFresh transformer oil should appear clear, bright and transparent, without any visible suspended \nparticles, free water or foreign contaminants. A cloudy appearance generally indicates the presence \nof moisture, suspended matter or contamination. \nAlthough appearance alone cannot determine the complete condition of transformer oil, visual \ninspection often provides an immediate indication of contamination. Therefore, it serves as a quick \npreliminary examination before conducting more elaborate laboratory tests. \n \n \nFigure 2.3. Visual appearance of transformer oil showing a clear and transparent sample. \n \n2.4. Pour Point \nThe pour point of transformer oil is the lowest temperature at which the oil just remains capable of \nflowing under specified test conditions. \nThe pour point should always be sufficiently lower than the lowest ambient temperature at which the \ntransformer may be energized. According to IS 335, the pour point should be at least 10°C below the \nLowest Cold Start Energizing Temperature (LCSET). \nIf the ambient temperature falls below the pour point, the oil loses its ability to circulate properly. \nSince oil circulation is responsible for carrying heat away from the transformer windings, poor flow \ncan lead to inadequate cooling and possible overheating. Therefore, transformers installed in cold \nregions often require suitable heating arrangements before energization. \n \n2.5. Flash Point \nThe flash point is the lowest temperature at which the vapours produced by transformer oil ignite \nmomentarily when exposed to an external ignition source under specified conditions. \nIS 335 refers to IS 1448 (Part 21):2019 for the determination of flash point. For transformer oil, the \nflash point should not be less than 135°C. \nSince transformers operate continuously under varying loading conditions, the flash point is an \nimportant safety parameter. A higher flash point reduces the possibility of fire and allows the \ntransformer to operate safely at elevated temperatures. \n \n2.6. Acidity \nFresh transformer oil should be chemically neutral and free from acidic compounds. \nDuring service, oxidation gradually produces organic acids which attack metallic parts and cellulose \ninsulation inside the transformer. These acids also accelerate sludge formation, further reducing heat \ntransfer. \nAccording to IS 335, the maximum permissible acidity of unused transformer oil is 0.01 mg KOH per \ngram of oil. \nMaintaining low acidity therefore helps preserve the insulation system, minimizes corrosion, and \nincreases transformer life. \n \n\n2.7. Dielectric Dissipation Factor \nThe dielectric dissipation factor, commonly expressed as tan δ (tan delta), is an electrical property \nthat indicates the dielectric losses occurring within transformer oil when it is subjected to an \nalternating electric field. \nTo measure this property, the transformer oil is placed between two metallic electrodes, thereby \nforming the dielectric of a capacitor. An alternating voltage of specified frequency is then applied \nacross the electrodes. In an ideal dielectric, the resulting current would lead the applied voltage by \nexactly 90°. However, because transformer oil possesses a small amount of electrical loss due to \nmolecular polarization, moisture, ageing products, and other contaminants, the phase angle becomes \nslightly less than 90°. The angle by which the phase difference deviates from 90° is called the loss \nangle (δ). \nThe dielectric dissipation factor, denoted by tan δ, is defined as the tangent of this loss angle. A small \nvalue of tan δ indicates that very little electrical energy is dissipated as heat within the oil, whereas a \nlarger value indicates increased dielectric losses caused by contamination or deterioration of the \ninsulating oil. \nAccording to IS 335:2018, the dielectric dissipation factor of unused transformer oil should not exceed \n0.005 at 90°C. Since dielectric losses increase as the oil deteriorates, tan δ serves as an important \nindicator of the overall condition and ageing of transformer oil. \nFrom Figure 2.7, it can be seen that the dielectric dissipation factor, tan δ, is equal to the ratio of the \nresistive current (IIRR) to the capacitive current (IICC). Thus, tan δ provides a direct measure of the \nresistive losses occurring within the transformer oil when it is subjected to an alternating electric field. \nAs the value of tan δ increases, a larger portion of the electrical energy is dissipated as heat inside the \noil instead of being stored and released by the dielectric. Consequently, a high dielectric dissipation \nfactor leads to additional heating of the transformer oil, increases dielectric power losses, and \nindicates deterioration of the insulating properties due to moisture, oxidation products, or other \ncontaminants. \n  \n \nFigure 2.7. Showing the loss angle in the case of lossy transformer oil. \n \n2.8. Breakdown Voltage of Transformer Oil \nAmong all the properties discussed so far, the breakdown voltage (BDV) is one of the most important \nelectrical properties of transformer oil. \nBreakdown voltage represents the maximum voltage that transformer oil can withstand before \nelectrical insulation fails and a conducting path is formed between two electrodes immersed in the \noil. \nThe breakdown voltage is therefore a direct measure of the dielectric strength of transformer oil. \nClean, dry oil generally exhibits high breakdown voltage, whereas moisture, suspended impurities, \ndissolved gases and ageing products reduce its dielectric strength considerably. \n\nFor fresh transformer oil, the breakdown voltage generally lies between 30 kV and more than 70 kV, \ndepending on the quality and condition of the oil. \nSince the breakdown voltage test is simple, quick and highly sensitive to contamination, it is widely \nused as a routine field test for deciding whether transformer oil requires filtration, treatment or \nreplacement. \n \n2.9. Standard for Breakdown Voltage Test \nIn the previous section, it was seen that breakdown voltage is one of the important electrical \nproperties specified by IS 335:2018. However, this raises another important question: How is this \nproperty actually measured? \nIS 335 specifies what properties transformer oil should possess, the acceptable limits of those \nproperties, and their significance. Since a large number of physical, chemical, and electrical properties \nare covered in a single standard, it is not practical for IS 335 to describe the detailed testing procedure \nfor every individual property. \nInstead, for each property, IS 335 refers to another Indian Standard that contains the complete test \nmethod. Thus, IS 335 acts as a master specification, while the detailed experimental procedures are \ndescribed separately in dedicated testing standards. This approach avoids unnecessary repetition and \nallows each test method to be updated independently whenever required. \nFor example, IS 335 specifies that transformer oil must possess an adequate breakdown voltage and \nindicates the acceptable values. However, the detailed procedure for measuring breakdown voltage—\nincluding the test apparatus, electrode dimensions, electrode spacing, rate of voltage rise, number of \ntest repetitions, and precautions—is given in IS 6792:2017, titled \"Insulating Liquids—Determination \nof Breakdown Voltage at Power Frequency—Test Method.\" \nIn this laboratory experiment, the breakdown voltage of transformer oil will therefore be determined \nby following the procedure specified in IS 6792:2017, while the measured results will be interpreted \nwith reference to the requirements specified in IS 335:2018. \n \n2.10. Test Cell Used for Breakdown Voltage Measurement \nThe breakdown voltage test is performed using a specially designed test cell containing a pair of \nmetallic electrodes immersed in transformer oil. \n \nFigure 2.10. Standard oil test cell showing spherical electrodes used for breakdown voltage \nmeasurement. \n \nAccording to IS 6792, the test cell shall be made of a transparent electrically insulating and chemically \ninert material. The cell capacity should lie between 350 mL and 600 mL, and no part of either electrode \n\nshould be closer than 12 mm to the cell wall. The spacing between the electrodes shall be maintained \nat 2.50 ± 0.05 mm. \nThe standard permits the use of either hemispherical electrodes or spherical electrodes made of \nbrass, bronze or austenitic stainless steel. Both types produce a nearly uniform electric field suitable \nfor dielectric strength testing. \nIn the present laboratory experiment, spherical electrodes will be used for determining the \nbreakdown voltage of transformer oil. \n \n \n\nChapter 3 \nBreakdown Voltage Test Set \n \n3.1. Need for a Breakdown Voltage Test Set \nIn the previous chapter, it was seen that the breakdown voltage of transformer oil is determined \naccording to IS 6792:2017. One of the important requirements specified by this standard is that the \napplied voltage should increase uniformly at a rate of approximately 2 ± 0.2 kV/s, starting from zero \nuntil electrical breakdown occurs. \nMaintaining such a constant rate of voltage rise is essential because the measured breakdown voltage \ndepends upon the rate at which the voltage is applied. If the voltage is increased too rapidly or too \nslowly, the breakdown voltage obtained may not represent the true dielectric strength of the \ninsulating oil. Therefore, the standard prescribes a fixed rate of voltage rise so that test results \nobtained at different laboratories remain consistent and comparable. \nIn practice, however, it is practically impossible for an operator to increase the voltage manually at \nsuch a precise and uniform rate. Moreover, the test involves voltages as high as 100 kV, making \nmanual operation unsafe. \nTo overcome these difficulties, a specially designed oil breakdown voltage test set is employed. The \ntest set automatically raises the voltage at the specified rate, measures the applied voltage, detects \nthe occurrence of breakdown, disconnects the supply immediately after breakdown, and allows the \nbreakdown voltage to be recorded safely. \nThe operation of this equipment can be understood by studying its major functional blocks. \n \n3.2. Functional Blocks of the Oil Breakdown Voltage Test Set \n \n \nFigure 3.2. Functional schematic of the oil breakdown voltage test set. \n \n\nThe oil breakdown voltage test set consists of several electrical and mechanical components working \ntogether to perform the breakdown voltage test accurately and safely. Although the machine appears \nto be a single unit externally, it actually consists of several interconnected circuits, each performing a \nspecific function. \n \nIf the schematic of the oil test set is examined carefully, it can be seen that the secondary winding of \nthe high-voltage transformer is not connected in the conventional manner. Instead of using a single \nsecondary winding with one end earthed, the transformer has a centre-tapped secondary winding, \nwith the centre tap connected to earth and the two ends connected to the test cell. \nSuppose the transformer is designed to produce an output voltage of 100 kV. Since the secondary \nwinding is centre-tapped, each half of the winding develops only 50 kV with respect to earth. Thus, \nalthough the voltage between the two terminals is 100 kV, the maximum voltage that any winding \ninsulation has to withstand with respect to earth is only 50 kV. \nAs discussed in high-voltage engineering, the cost of insulation increases approximately as the cube \nof the operating voltage. If the insulation cost for a 50 kV winding is assumed to be x, then the \ninsulation cost for a conventional single 100 kV winding would be \n൬100\n50 ൰\n3\nxx= 23xx= 8xx. \n \nIn the centre-tapped arrangement, however, there are two 50 kV windings, each requiring insulation \ncosting x. Therefore, the total insulation cost becomes \nxx+ xx= 2xx. \n \nThus, by using a centre-tapped secondary winding and earthing its centre, the insulation cost is \nreduced from 8x to 2x, resulting in a saving of 6x, or approximately 75% of the insulation cost. This \nsubstantial reduction is the principal reason why high-voltage testing transformers are almost always \ndesigned with a centre-earthed secondary winding. \n  \nFor ease of understanding, the test set may be divided into three major functional systems: \nHigh-voltage generation system  \nMeasurement system  \nProtection and control system  \nEach of these systems is discussed in the following sections. \n \n3.3. High Voltage Generation System \nThe purpose of the high-voltage generation system is to produce a continuously increasing high \nvoltage that is applied across the electrodes immersed in transformer oil. The generated voltage must \nincrease uniformly until electrical breakdown occurs. \nThe high-voltage generation system mainly consists of a motorized variac and a high-voltage step-up \ntransformer. \n \n3.3.1. Motorized Variac \nThe motorized variac is a variable autotransformer whose output voltage can be increased smoothly \nfrom zero to approximately 230 V. Unlike manually operated variacs, the motorized variac is driven by \nan electric motor that rotates at a constant speed. Consequently, the output voltage increases \nuniformly with time. \nThe voltage rise is adjusted such that the corresponding output of the high-voltage transformer \nincreases at approximately 2 kV/s, as specified in IS 6792. This ensures that the dielectric strength \nmeasured during the experiment is accurate and reproducible. \nThe motorized variac is operated using the increase and decrease controls provided on the test set. \n\n \nFigure 3.3.1. Motorized variac used for producing a uniform rate of voltage rise. \n3.3.2. High Voltage Step-up Transformer \nThe high-voltage transformer is the heart of the breakdown voltage test set. Its function is to step up \nthe low voltage supplied by the motorized variac to the high voltage required for testing transformer \noil. \nThe transformer used in the test set has a rating of approximately 230 V / 100 kV, 100 mA. Since the \ntransformer operates on the principle of electromagnetic induction, the output voltage is directly \nproportional to the input voltage supplied by the variac. For example, if the variac supplies \napproximately 115 V, the transformer produces an output voltage of about 50 kV. \nThe secondary winding of the transformer is centre-earthed, so that only half of the total output \nvoltage appears with respect to earth at each terminal. Centre grounding considerably reduces the \ninsulation requirement of the transformer and improves the overall safety of the equipment. \n \nFigure 3.3.2. High-voltage step-up transformer used in the oil breakdown voltage test set. \n \n3.4. Protection System \nDuring normal operation, transformer oil behaves as an excellent electrical insulator. However, at the \ninstant of breakdown, the insulating oil suddenly becomes highly conducting and a very large current \nflows through the circuit. \nIf this current is not interrupted immediately, it may damage the transformer, electrodes and \nassociated electrical components. Therefore, the test set incorporates several protective devices that \ndisconnect the high-voltage supply immediately after breakdown. \n \n3.4.1. Over Current Relay (OCR) \nThe over current relay (OCR) coil is connected in series with the high-voltage circuit. Under normal \noperating conditions, only a very small current flows through the oil. \nWhen electrical breakdown occurs, the oil momentarily behaves almost like a short circuit. \nConsequently, the current rises abruptly and energizes the OCR. The relay then trips the circuit, \ndisconnecting the high-voltage supply and protecting the equipment from damage. \n \nFigure 3.4.1. Over current relay used for protection during oil breakdown. \n \n \n\n3.4.2. Contactor \nThe contactor is an electromagnetically operated switch that controls the main power supplied to the \ntest set. \nWhenever the ON switch is pressed, the contactor closes and energizes the machine. Conversely, \noperation of the OFF switch, OCR, or any safety interlock de-energizes the contactor, thereby \ndisconnecting the entire power circuit. \nThus, the contactor serves as the main switching device of the oil breakdown voltage test set. \n \nFigure 3.4.2. Electromagnetic contactor controlling the power supplied to the test set. \n \n3.5. Control System \nBesides generating high voltage, the test set must also ensure safe and convenient operation. Several \ncontrol switches and electrical interlocks are therefore incorporated into the control circuit. \nThese switches not only simplify operation but also prevent accidental energization of the high-\nvoltage system. \n \n3.5.1 ON Switch \nThe ON switch momentarily energizes the contactor coil and starts the test set. Once the contactor \ncloses, its auxiliary contact maintains the supply even after the ON switch is released. \n \nFigure 3.5.1. ON switch used to energize the oil test set. \n \n3.5.2. OFF Switch \nThe OFF switch momentarily interrupts the contactor coil circuit. This de-energizes the contactor and \ndisconnects the entire machine from the supply. \n \nFigure 3.5.2. OFF switch used to disconnect the oil test set. \n \n3.5.3. Door Safety Switch \nSince the equipment operates at very high voltages, accidental access to the test chamber during \noperation must be prevented. \nThe upper door of the test set therefore incorporates safety switches. If the door is opened while the \nmachine is energized, these switches immediately disconnect the contactor coil, thereby switching off \nthe high-voltage supply. \nThis arrangement protects the operator from accidental electric shock. \n\n \nFigure 3.5.3. Door safety switch preventing operation when the test chamber is open. \n \n3.5.4. OCR Switch \nThe OCR switch is mechanically operated by the over current relay whenever electrical breakdown \noccurs. It immediately disconnects the contactor coil, causing the machine to trip automatically. \nThus, the machine is automatically switched off immediately after oil breakdown. \n \nFigure 3.5.4. OCR switch used for automatic tripping after breakdown. \n \n3.5.5. Zero Switch \nThe zero switch ensures that the motorized variac is in its zero-voltage position before the test set can \nbe energized. \nThis prevents accidental application of high voltage immediately after switching on the equipment. \nOnce the contactor is energized, its auxiliary contact bypasses the zero switch, allowing normal \noperation until breakdown occurs. \nThe zero switch therefore serves as an important safety interlock. \n \nFigure 3.5.5. Zero switch ensuring safe energization of the test set. \n \n3.5.6. Memory Switch \nImmediately after electrical breakdown, the OCR trips the machine and the variac voltage returns to \nzero. Consequently, the voltmeter also returns to zero, making it impossible to observe the breakdown \nvoltage. \nTo overcome this difficulty, the machine incorporates a memory switch. After breakdown, pressing \nthe memory switch reconnects the voltmeter to the variac output without energizing the high-voltage \ntransformer. The voltmeter therefore indicates the voltage that existed at the instant of breakdown. \nThis arrangement allows the breakdown voltage to be read safely even after the machine has been \nswitched off. \n\n \nFigure 3.5.6. Memory switch used for recalling the breakdown voltage after tripping. \n \n3.6. Measurement System \nThe applied voltage must be measured accurately throughout the test in order to determine the \nbreakdown voltage of the oil. \nInstead of measuring the extremely high secondary voltage directly, the voltmeter is connected to the \nprimary side of the high-voltage transformer. The instrument is calibrated in terms of the \ncorresponding secondary voltage and therefore indicates the applied breakdown voltage directly in \nkV (rms). \nThis arrangement eliminates the need for an expensive high-voltage measuring instrument while still \nproviding accurate measurement of breakdown voltage. \nFigure 3.6. Voltmeter calibrated to indicate the transformer secondary voltage. \n \n3.7. Complete Oil Breakdown Voltage Test Set \nAfter understanding the individual functional blocks, it becomes easier to identify them on the actual \nlaboratory equipment. The complete oil breakdown voltage test set integrates the high-voltage \ngeneration system, protection system, control system and measurement system into a single enclosed \nunit. \nThe enclosure not only protects the internal electrical components but also prevents accidental \ncontact with high-voltage parts during operation. The oil-filled test cell is placed inside the chamber, \nwhere the breakdown voltage test is carried out safely according to the procedure specified in IS \n6792:2017. \n          \n \nFigure 3.7. Photograph of the oil breakdown voltage test set used for determination of transformer \noil breakdown voltage. \n \n\nChapter 4 \nExperimental Procedure for Breakdown Voltage Test \n \n4.1 Introduction \nIn the previous chapter, the construction and operation of the oil breakdown voltage test set were \ndiscussed. The machine automatically generates the high voltage, raises it at the specified rate, \nmeasures the applied voltage, and disconnects the circuit immediately after breakdown. \nThe next step is to understand how the breakdown voltage test is performed according to IS \n6792:2017. \nAlthough the experiment appears simple, every step of the testing procedure has been carefully \nstandardized. The specified procedure minimizes experimental errors and ensures that the measured \nbreakdown voltage truly represents the dielectric strength of the transformer oil. If the procedure is \nnot followed correctly, identical oil samples tested in different laboratories may produce significantly \ndifferent results. \n \n4.2 Preparation of the Oil Sample \nThe transformer oil sample is first poured carefully into the clean and dry test cell until the electrodes \nare completely immersed. \nImmediately after pouring, numerous tiny air bubbles become trapped inside the oil due to turbulence \nduring filling. If voltage is applied immediately, these bubbles produce regions of lower dielectric \nstrength and may initiate premature breakdown. \nTherefore, IS 6792 recommends allowing the oil to remain undisturbed for sufficient time so that all \nentrapped air bubbles escape naturally before the test is started. \nThe oil-filled test cell is then carefully placed inside the oil test set, and the safety enclosure is closed \nbefore energizing the equipment. \n \n4.3 Application of High Voltage \nAfter ensuring that the variac is in the zero position, the machine is switched ON. \nThe motorized variac automatically increases the voltage at a constant rate of approximately 2 ± 0.2 \nkV/s, exactly as specified by IS 6792. \nAs the voltage rises, the electric field between the two spherical electrodes also increases \ncontinuously. Initially, transformer oil behaves as an excellent insulator and only an extremely small \nleakage current flows through it. \nWhen the electric field exceeds the dielectric strength of the oil, complete electrical breakdown occurs \nbetween the electrodes. \nThe sudden increase in current is detected by the over-current relay, which immediately trips the \ncontactor and disconnects the high-voltage supply. \nThe breakdown voltage is then read using the memory switch discussed in the previous chapter. \n \n4.4 Transient Breakdown \nNot every visible spark between the electrodes represents the actual breakdown voltage of the \ntransformer oil. \nAs discussed in Chapter 1, transformer oil may contain suspended water droplets, cellulose fibres, \ncotton fibres, or other impurities. Under the influence of the electric field, these impurities gradually \nalign themselves between the electrodes and may momentarily bridge the electrode gap. \nThis temporary conducting path may produce a small spark known as a transient breakdown. \nSince the impurity bridge is extremely weak, it is immediately destroyed by the heat produced during \nthe discharge. The insulating property of the oil is therefore restored almost instantaneously, and the \ncurrent falls back to its normal value without causing complete electrical breakdown. \n\nBecause the duration of the transient current is extremely short, the over-current relay does not \nreceive sufficient time to operate. Consequently, the machine does not trip during a transient \nbreakdown, and the voltage continues to increase automatically. \nThus, transient breakdowns are self-restoring discharges and should not be mistaken for the actual \ndielectric failure of the insulating oil. \n \nFigure 4.4. Transient breakdown caused by suspended impurities bridging the electrode gap. \n \n4.5 Why Transient Breakdowns are Ignored \nIS 6792 specifically requires that transient breakdowns be ignored during the test. \nThis is because transient discharges are caused by local impurities rather than by complete failure of \nthe insulating oil. Recording the voltage corresponding to a transient spark would therefore \nunderestimate the true dielectric strength of the oil. \nOnly the voltage at which a complete breakdown occurs is considered the breakdown voltage of the \noil sample. \nA complete breakdown is characterized by a sustained conducting path between the electrodes, a \nsudden rise in current, and automatic tripping of the test set by the over-current relay. \n \n4.6 Number of Breakdown Tests \nIS 6792 recommends that the breakdown voltage be measured six times on the same oil filling. \nAfter every complete breakdown, a waiting period of at least two minutes is allowed before the next \nreading is taken. This interval permits the ionized oil to recover its insulating properties and allows \nany gas bubbles produced during breakdown to disappear. \nThe average of the six measured values is taken as the breakdown voltage of the oil sample. \nMultiple observations reduce the influence of random variations and provide a more reliable estimate \nof the dielectric strength of the insulating oil. \n \n4.7 Excessive Transient Breakdowns \nAlthough occasional transient breakdowns are expected in practical transformer oil, an excessive \nnumber of transient discharges indicates that the oil contains a significant quantity of suspended \nimpurities or moisture. \n\nAccording to IS 6792, if more than two transient breakdowns occur during any one determination \nbefore a complete breakdown is obtained, the test result may no longer represent the true dielectric \nstrength of the oil. \nIn such a situation, the test should be discontinued and a fresh set of six observations should be \nperformed using a newly prepared oil sample after ensuring that the test cell is clean. \nFrequent transient breakdowns therefore indicate poor oil condition and possible contamination by \nmoisture, fibres, or other suspended particles. \n \n4.8 Interpretation of Test Results \nThe measured breakdown voltage provides valuable information regarding the condition of \ntransformer oil. \nA high breakdown voltage indicates that the oil is clean, dry, and possesses good insulating properties. \nA reduction in breakdown voltage generally indicates the presence of moisture, suspended impurities, \ndissolved gases, or ageing products. \nIf the average breakdown voltage is close to the lower acceptable limit, the oil should be subjected to \nsuitable treatment such as filtration, vacuum dehydration, or reprocessing before further use. \nIf the breakdown voltage remains low even after treatment, the insulating oil has deteriorated beyond \nrecovery and should be replaced. \nThus, the breakdown voltage test serves as a rapid and effective method for assessing the \nserviceability of transformer oil. \n \n4.9 Significance of the Experiment \nAt first glance, the breakdown voltage experiment may appear to be a simple laboratory exercise. \nHowever, its practical importance is considerable. \nPower transformers used in generating stations, transmission networks, industries, and distribution \nsystems operate continuously under high electrical stress. Failure of transformer insulation can lead \nto prolonged power outages, expensive repairs, equipment replacement, and serious safety hazards. \nPeriodic determination of the breakdown voltage enables maintenance engineers to identify \ndeterioration of transformer oil before catastrophic failure occurs. The test assists in deciding whether \nthe oil can continue in service, requires filtration or vacuum treatment, or should be completely \nreplaced. \nSince the test is simple, economical, and highly sensitive to moisture and contamination, it has become \none of the most widely performed routine maintenance tests on oil-filled electrical equipment \nthroughout the world. \nThus, the knowledge gained from this experiment extends far beyond the laboratory. It forms the \nbasis of condition monitoring, preventive maintenance, and reliability assessment of high-voltage \ntransformers used in modern power systems. \n \n4.10 Chapter Summary \nIn this chapter, the standardized procedure for determining the breakdown voltage of transformer oil \naccording to IS 6792:2017 has been discussed. The preparation of the oil sample, application of \nvoltage, occurrence of transient and complete breakdowns, interpretation of results, and significance \nof repeated observations have been explained. The scientific reasoning behind each experimental step \ndemonstrates that the procedure is carefully designed to obtain accurate, repeatable, and meaningful \nmeasurements of the dielectric strength of transformer oil.",
+  "chunks": [
+    {
+      "text": "Chapter 1 \nIntroduction to Transformer Oil \n \n1.1. What is Transformer Oil? \nTransformer oil, also known as insulating oil, is a specially processed liquid dielectric used in oil-filled \nelectrical equipment. It is obtained from the fractional distillation of crude petroleum and consists of \na carefully refined mixture of various hydrocarbons. Unlike ordinary lubricating oils, transformer oil is \nspecifically manufactured to possess excellent electrical insulating properties, good heat transfer",
+      "index": 0,
+      "metadata": {
+        "page": 1
+      }
+    },
+    {
+      "text": "capability, chemical stability, and long service life. \nFresh transformer oil is a clear and transparent liquid that is free from suspended particles, moisture, \nand other contaminants. Its clear appearance indicates that the oil is clean and suitable for use in \nelectrical equipment. Throughout its service life, transformer oil remains in direct contact with \ntransformer windings, magnetic cores, insulation paper, and metallic components. Therefore, its",
+      "index": 1,
+      "metadata": {
+        "page": 1
+      }
+    },
+    {
+      "text": "condition directly affects the reliability, efficiency, and service life of the equipment. \n \nFigure 1.1. Fresh transformer oil showing its clear and transparent appearance. \n \n1.2. Production of Transformer Oil by Fractional Distillation \nTransformer oil is obtained from crude petroleum, which is a naturally occurring mixture of hundreds \nof different hydrocarbon compounds. Since these hydrocarbons have different boiling points, they can",
+      "index": 2,
+      "metadata": {
+        "page": 1
+      }
+    },
+    {
+      "text": "be separated by a process known as fractional distillation. \nIn fractional distillation, crude oil is first heated in a furnace to a high temperature until most of it \nvaporizes. The hot vapours are then introduced into a tall fractionating column, where the \ntemperature gradually decreases from the bottom to the top of the column. \nAs the vapours rise through the column, each hydrocarbon condenses at a particular temperature",
+      "index": 3,
+      "metadata": {
+        "page": 1
+      }
+    },
+    {
+      "text": "according to its boiling point. Hydrocarbons having lower boiling points condense near the top of the \ncolumn, while heavier hydrocarbons having higher boiling points condense closer to the bottom. In \nthis way, crude petroleum is separated into several useful fractions, each having different physical \nproperties and industrial applications. \nSome of the important products obtained by fractional distillation are petroleum gas, gasoline,",
+      "index": 4,
+      "metadata": {
+        "page": 1
+      }
+    },
+    {
+      "text": "naphtha, kerosene, diesel, fuel oil, lubricating oil, and bitumen. \nTransformer oil is produced from carefully refined lubricating oil fractions obtained during this \nprocess. These fractions undergo further refining and purification to remove waxes, sulphur \ncompounds, aromatic hydrocarbons, moisture, acids, and other undesirable impurities. The refining \nprocess improves the dielectric strength, oxidation stability, and thermal characteristics of the oil,",
+      "index": 5,
+      "metadata": {
+        "page": 1
+      }
+    },
+    {
+      "text": "making it suitable for use as an insulating and cooling medium in electrical equipment. \nThe quality of transformer oil therefore depends not only on the source of crude petroleum but also \non the refining and purification processes employed during its manufacture.",
+      "index": 6,
+      "metadata": {
+        "page": 1
+      }
+    },
+    {
+      "text": "Figure 1.2. Fractional distillation of crude petroleum showing the various products obtained from the \nfractionating column. \n \n1.3. Functions and Uses of Transformer Oil \nTransformer oil performs several important functions simultaneously inside oil-filled electrical \nequipment. \n \n \nFigure 1.3. Photograph of a large power transformer. \n \nThe primary function of transformer oil is to provide electrical insulation. It fills the space between",
+      "index": 7,
+      "metadata": {
+        "page": 2
+      }
+    },
+    {
+      "text": "conductors operating at different voltages and prevents the flow of current through the insulating \nmedium. By maintaining a high dielectric strength, transformer oil prevents electrical breakdown and \nensures safe operation of the transformer under normal as well as abnormal operating conditions. \nThe second important function is cooling. During operation, heat is continuously generated in \ntransformer windings due to copper losses and in the magnetic core due to hysteresis and eddy",
+      "index": 8,
+      "metadata": {
+        "page": 2
+      }
+    },
+    {
+      "text": "current losses. Transformer oil absorbs this heat and carries it to the tank walls and radiators, from \nwhere it is dissipated to the surrounding atmosphere. Effective cooling prevents excessive \ntemperature rise and significantly increases the life of the insulation system.",
+      "index": 9,
+      "metadata": {
+        "page": 2
+      }
+    },
+    {
+      "text": "Transformer oil also serves as a diagnostic medium. During the service life of a transformer, the \nphysical, chemical, and electrical properties of the oil gradually change due to ageing and internal \nfaults. By periodically examining these changes, engineers can assess the condition of the transformer \nand identify developing problems before they result in equipment failure. \nThus, transformer oil simultaneously performs three essential functions: \ni. \nElectrical insulation",
+      "index": 10,
+      "metadata": {
+        "page": 3
+      }
+    },
+    {
+      "text": "i. \nElectrical insulation  \nii. Heat dissipation (cooling)  \niii. Condition monitoring of the transformer  \n \n1.4. Oxidation of Transformer Oil \nTransformer oil does not remain unchanged throughout its service life. During continuous operation, \nit is exposed to elevated temperatures, atmospheric oxygen, electrical stresses, and metallic \ncomponents present inside the transformer. These conditions gradually initiate a chemical process \nknown as oxidation.",
+      "index": 11,
+      "metadata": {
+        "page": 3
+      }
+    },
+    {
+      "text": "known as oxidation. \nOxidation occurs when oxygen reacts with the hydrocarbon molecules present in transformer oil. \nInitially, the reaction proceeds slowly, but over an extended period it produces acidic compounds, \ngums, resins, and other oxidation products. These substances gradually deteriorate both the insulating \nand cooling properties of the oil. \nThe rate of oxidation increases significantly with temperature. Consequently, transformers operating",
+      "index": 12,
+      "metadata": {
+        "page": 3
+      }
+    },
+    {
+      "text": "under overload conditions or inadequate cooling experience faster deterioration of transformer oil. If \noxidation continues unchecked, the quality of the oil progressively declines, reducing the reliability \nand service life of the transformer. \n \n \nFigure 1.4. Progressive ageing of transformer oil due to oxidation during service. \n \n1.5. Formation of Sludge in Transformer Oil \nOne of the most undesirable consequences of oxidation is the formation of sludge. During prolonged",
+      "index": 13,
+      "metadata": {
+        "page": 3
+      }
+    },
+    {
+      "text": "service, oxidation products polymerize and form a thick brown semi-solid material known as sludge. \nSludge gradually settles at the bottom of the transformer tank and deposits on transformer windings, \ncore laminations, cooling ducts, and radiator passages. Since sludge is a poor conductor of heat, it acts \nas an insulating barrier between the hot windings and the surrounding oil. Consequently, the transfer \nof heat from the windings to the oil becomes less efficient.",
+      "index": 14,
+      "metadata": {
+        "page": 3
+      }
+    },
+    {
+      "text": "Poor heat transfer causes the winding temperature to rise, accelerating the ageing of both the \ntransformer oil and the solid insulation. Sludge deposits may also block oil circulation passages and \ncooling tubes, thereby reducing the cooling efficiency of the transformer.",
+      "index": 15,
+      "metadata": {
+        "page": 3
+      }
+    },
+    {
+      "text": "Figure 1.5. Coating of sludge on transformer windings causing overheating and damage. \n \n1.6. Why Transformer Oil Needs Periodic Checking \nThe quality of transformer oil gradually deteriorates during normal service. Therefore, periodic \nexamination of transformer oil is essential to ensure that it continues to perform its insulating and \ncooling functions effectively. \nNo single laboratory test can completely evaluate the condition of transformer oil. Different tests",
+      "index": 16,
+      "metadata": {
+        "page": 4
+      }
+    },
+    {
+      "text": "examine different physical, chemical, and electrical properties, each providing useful information \nregarding a specific aspect of oil quality. Regular monitoring allows maintenance engineers to identify \ndeterioration at an early stage and take corrective action before serious damage occurs. \nPeriodic examination helps detect: \ni. \nMoisture contamination  \nii. Oxidation  \niii. Sludge formation  \niv. Loss of insulating capability  \nv. Presence of suspended impurities",
+      "index": 17,
+      "metadata": {
+        "page": 4
+      }
+    },
+    {
+      "text": "v. Presence of suspended impurities  \nvi. General ageing of the oil  \nEarly detection of these problems improves transformer reliability, minimizes maintenance costs, and \nextends equipment life. \n \n \nFigure 1.6. Collection of oil sample for checking.",
+      "index": 18,
+      "metadata": {
+        "page": 4
+      }
+    },
+    {
+      "text": "1.7. Hygroscopic Nature of Transformer Oil \nTransformer oil is hygroscopic, meaning that it has the tendency to absorb moisture from the \nsurrounding atmosphere. \nMoisture may enter transformer oil during transportation, storage, maintenance, filtration, or refilling \noperations if proper precautions are not taken. Even a very small amount of moisture significantly \nreduces the insulating capability of the oil.",
+      "index": 19,
+      "metadata": {
+        "page": 5
+      }
+    },
+    {
+      "text": "reduces the insulating capability of the oil. \nWater may exist in transformer oil in three different forms, namely dissolved water, free water, and \nemulsified water. Dissolved water consists of individual water molecules uniformly dispersed within \nthe oil and is generally invisible to the naked eye. Free water appears when the moisture content \nexceeds the solubility limit of the oil; owing to its higher density, it separates from the oil and settles",
+      "index": 20,
+      "metadata": {
+        "page": 5
+      }
+    },
+    {
+      "text": "at the bottom of the transformer tank or storage container. Emulsified water exists as extremely fine \nwater droplets suspended throughout the oil, forming a stable emulsion. Among these forms, \ndissolved water is usually present in small quantities under normal operating conditions, whereas free \nand emulsified water are more harmful because they significantly reduce the dielectric strength of the \noil and promote electrical breakdown.",
+      "index": 21,
+      "metadata": {
+        "page": 5
+      }
+    },
+    {
+      "text": "oil and promote electrical breakdown. \n \nFigure 1.7. Different forms of moisture present in transformer oil: (a) dissolved water, (b) free water, \nand (c) emulsified water. \n \nWater possesses a relative permittivity of approximately 80, whereas transformer oil has a relative \npermittivity of only about 2.2. Since water molecules are highly polar, they become aligned when \nsubjected to an electric field. Tiny water droplets suspended in the oil move towards regions of high",
+      "index": 22,
+      "metadata": {
+        "page": 5
+      }
+    },
+    {
+      "text": "electric field intensity and may eventually form conductive bridges between electrodes. \nThese bridges greatly reduce the dielectric strength of transformer oil and increase the possibility of \nelectrical breakdown. \n \nFigure 1.7. Alignment of moisture droplets in transformer oil under an electric field.",
+      "index": 23,
+      "metadata": {
+        "page": 5
+      }
+    },
+    {
+      "text": "1.8. Effect of Impurities in Transformer Oil \nTransformer oil may also become contaminated by suspended impurities such as dust, paper fibres, \ncotton fibres, carbon particles, and other foreign materials. \nFibrous impurities are particularly harmful because they readily absorb moisture present in the oil. \nAfter absorbing moisture, their relative permittivity increases considerably. Under the influence of an",
+      "index": 24,
+      "metadata": {
+        "page": 6
+      }
+    },
+    {
+      "text": "electric field, these fibres are attracted towards regions of high electric stress and gradually align \nthemselves along the electric field lines. \nAs several fibres align successively, they form conductive bridges between the electrodes. These \nbridges locally intensify the electric field and initiate electrical discharges at voltages much lower than \nthose expected for clean transformer oil. \nConsequently, even a small amount of suspended impurity can substantially reduce the dielectric",
+      "index": 25,
+      "metadata": {
+        "page": 6
+      }
+    },
+    {
+      "text": "strength of transformer oil and increase the likelihood of premature electrical breakdown. \n \n \nFigure 1.8. Fibrous impurities bridging the electrode gap inside transformer oil. \n \n \n1.9. Ageing and Its Adverse Effects on Transformer Oil \nDuring prolonged service, transformer oil undergoes a gradual process known as ageing. Ageing is the \ncumulative deterioration of the oil caused by oxidation, thermal stress, electrical stress, and catalytic \naction of metals such as copper, iron, and lead.",
+      "index": 26,
+      "metadata": {
+        "page": 6
+      }
+    },
+    {
+      "text": "action of metals such as copper, iron, and lead. \nAs ageing progresses, the oil gradually changes from a clear transparent liquid to a darker coloured \nliquid because of the accumulation of oxidation products. Acids and resins produced during ageing \nattack the solid insulation and metallic components inside the transformer, resulting in corrosion and \ndeterioration of insulation. \nSimultaneously, sludge formation increases and further reduces heat transfer from the windings to",
+      "index": 27,
+      "metadata": {
+        "page": 6
+      }
+    },
+    {
+      "text": "the oil. The resulting increase in operating temperature accelerates the ageing process, producing a \nself-sustaining cycle of deterioration. \nThe rate of ageing increases due to: \ni. \nContinuous exposure to atmospheric oxygen.  \nii. Higher operating temperature.  \niii. Presence of catalytic metals such as copper, iron, and lead.  \niv. Continuous electrical stress inside the transformer.  \nIf ageing is allowed to continue unchecked, both the insulating and cooling properties of transformer",
+      "index": 28,
+      "metadata": {
+        "page": 6
+      }
+    },
+    {
+      "text": "oil deteriorate significantly, making the transformer increasingly susceptible to overheating and \nelectrical failure.",
+      "index": 29,
+      "metadata": {
+        "page": 7
+      }
+    },
+    {
+      "text": "Figure 1.9. Comparison between fresh transformer oil and aged transformer oil. \n \n1.10. Reprocessing of Transformer Oil \nTransformer oil does not always require complete replacement after deterioration. In many cases, its \nquality can be restored through a carefully controlled reprocessing procedure. Reprocessing removes \nmoisture, dissolved gases, suspended impurities, and certain ageing products, thereby improving the \ninsulating performance of the oil and extending its useful service life.",
+      "index": 30,
+      "metadata": {
+        "page": 7
+      }
+    },
+    {
+      "text": "The reprocessing of transformer oil is generally carried out through the following steps. \n \nStep 1: Heating of the Oil \nThe used transformer oil is first heated to approximately 90°C. Heating reduces the viscosity of the oil \nand facilitates the removal of moisture, dissolved gases, and other volatile contaminants. \n \nStep 2: Vacuum Dehydration and Degassing \nThe heated oil is then subjected to a vacuum. Under reduced pressure, dissolved moisture, dissolved",
+      "index": 31,
+      "metadata": {
+        "page": 7
+      }
+    },
+    {
+      "text": "gases, and volatile impurities evaporate and are separated from the oil. This process restores the \ninsulating quality of the oil by removing contaminants that significantly reduce its dielectric strength. \n \nStep 3: Filtration \nAfter vacuum treatment, the oil is passed through a series of filter papers or cartridge filters having \ngraded porosity. These filters remove suspended particles such as dust, cellulose fibres, carbon \nparticles, sludge fragments, and other solid contaminants.",
+      "index": 32,
+      "metadata": {
+        "page": 7
+      }
+    },
+    {
+      "text": "Step 4: Adsorption Treatment \nIn advanced oil treatment plants, the filtered oil is passed through suitable adsorbent materials. These \nadsorbents remove acidic compounds, polar oxidation products, resins, and other ageing products \nthat cannot be eliminated by ordinary filtration. \n \nStep 5: Quality Verification \nAfter treatment, the reprocessed oil is examined to ensure that its important insulating properties",
+      "index": 33,
+      "metadata": {
+        "page": 7
+      }
+    },
+    {
+      "text": "have been restored satisfactorily. Only after successful verification is the oil returned to service in the \ntransformer. \nProper reprocessing reduces maintenance costs, extends transformer life, minimizes environmental \nwaste, and delays the need for complete replacement of transformer oil.",
+      "index": 34,
+      "metadata": {
+        "page": 7
+      }
+    },
+    {
+      "text": "Figure 1.10. Typical transformer oil reprocessing plant showing heating, vacuum dehydration, \nfiltration, and storage units. \n \n \n \n1.11 Chapter Summary \nTransformer oil is one of the most important insulating materials used in high-voltage electrical \nequipment. Besides providing electrical insulation, it removes heat generated inside transformers and \nserves as an indicator of the condition of the insulation system. During service, however, the oil",
+      "index": 35,
+      "metadata": {
+        "page": 8
+      }
+    },
+    {
+      "text": "gradually deteriorates because of oxidation, moisture absorption, contamination, sludge formation, \nand ageing. These processes reduce both its insulating capability and cooling efficiency. Proper \nmaintenance and timely reprocessing of transformer oil help restore its quality, improve transformer \nreliability, and significantly extend the operational life of oil-filled electrical equipment.",
+      "index": 36,
+      "metadata": {
+        "page": 8
+      }
+    },
+    {
+      "text": "Chapter 2 \nStandards and Important Properties of Transformer Oil \n \n2.1. Why Standards are Necessary \nIn the previous chapter, it was seen that transformer oil gradually deteriorates during service because \nof oxidation, moisture ingress, suspended impurities, and ageing. Since transformer oil performs the \nimportant functions of electrical insulation and cooling, it is essential that its quality be maintained \nthroughout its service life.",
+      "index": 37,
+      "metadata": {
+        "page": 9
+      }
+    },
+    {
+      "text": "throughout its service life. \nA natural question therefore arises: How can one determine whether transformer oil is suitable for \nuse? Merely observing the colour of the oil is not sufficient because many undesirable changes cannot \nbe detected by visual inspection alone. Instead, several physical, chemical and electrical properties of \nthe oil must be measured and compared with acceptable values.",
+      "index": 38,
+      "metadata": {
+        "page": 9
+      }
+    },
+    {
+      "text": "To ensure that transformer oil possesses the required quality, national and international standards \nhave been developed. Internationally, standards for electrical insulating materials are developed by \nthe International Electrotechnical Commission (IEC), an independent global organization that prepares \ninternationally accepted standards for electrical, electronic, and related technologies. IEC standards",
+      "index": 39,
+      "metadata": {
+        "page": 9
+      }
+    },
+    {
+      "text": "establish uniform specifications, terminology, testing procedures, and performance requirements so \nthat electrical equipment manufactured in different countries can operate safely and reliably. In India, \nthese international practices are adopted and supplemented by the Bureau of Indian Standards (BIS) \nthrough the publication of Indian Standards (IS). BIS develops and maintains national standards that",
+      "index": 40,
+      "metadata": {
+        "page": 9
+      }
+    },
+    {
+      "text": "consider Indian operating conditions, climatic requirements, manufacturing practices, and regulatory \nneeds. By prescribing standardized test methods and acceptable limits for various properties, both IEC \nand IS standards ensure consistency in quality assessment, facilitate comparison of test results among \ndifferent laboratories, and promote the safe, reliable, and economical operation of electrical \nequipment.",
+      "index": 41,
+      "metadata": {
+        "page": 9
+      }
+    },
+    {
+      "text": "equipment.  \nThese standards specify the important properties that insulating oil should possess, prescribe the \nacceptable limits for each property, and recommend standardized test methods for their \ndetermination. Standardization ensures uniformity in testing, enables comparison of results obtained \nat different laboratories, and guarantees safe and reliable operation of electrical equipment. \nAmong the various standards available, IS 335:2018 is the principal Indian Standard governing unused",
+      "index": 42,
+      "metadata": {
+        "page": 9
+      }
+    },
+    {
+      "text": "mineral insulating oil used in transformers and switchgear. \n \n2.2. IS 335:2018 – Standard for Transformer Oil \nIS 335:2018 specifies the physical, chemical and electrical properties that unused mineral insulating \noil must satisfy before it can be used in electrical equipment. Besides defining the required limits of \nvarious properties, the standard also refers to appropriate methods for determining these properties.",
+      "index": 43,
+      "metadata": {
+        "page": 9
+      }
+    },
+    {
+      "text": "The standard includes a large number of quality parameters. However, for practical laboratory work \nand field applications, only a few of the most important properties are generally examined. These \nproperties provide valuable information regarding the suitability and condition of transformer oil. \nThe important properties discussed in this chapter are: \ni. \nAppearance  \nii. Pour Point  \niii. Flash Point  \niv. Acidity  \nv. Dielectric Dissipation Factor  \nvi. Breakdown Voltage",
+      "index": 44,
+      "metadata": {
+        "page": 9
+      }
+    },
+    {
+      "text": "vi. Breakdown Voltage  \n \n2.3. Appearance \nAppearance is one of the simplest physical properties of transformer oil and is evaluated by visual \ninspection under transmitted light.",
+      "index": 45,
+      "metadata": {
+        "page": 9
+      }
+    },
+    {
+      "text": "Fresh transformer oil should appear clear, bright and transparent, without any visible suspended \nparticles, free water or foreign contaminants. A cloudy appearance generally indicates the presence \nof moisture, suspended matter or contamination. \nAlthough appearance alone cannot determine the complete condition of transformer oil, visual \ninspection often provides an immediate indication of contamination. Therefore, it serves as a quick",
+      "index": 46,
+      "metadata": {
+        "page": 10
+      }
+    },
+    {
+      "text": "preliminary examination before conducting more elaborate laboratory tests. \n \n \nFigure 2.3. Visual appearance of transformer oil showing a clear and transparent sample. \n \n2.4. Pour Point \nThe pour point of transformer oil is the lowest temperature at which the oil just remains capable of \nflowing under specified test conditions. \nThe pour point should always be sufficiently lower than the lowest ambient temperature at which the",
+      "index": 47,
+      "metadata": {
+        "page": 10
+      }
+    },
+    {
+      "text": "transformer may be energized. According to IS 335, the pour point should be at least 10°C below the \nLowest Cold Start Energizing Temperature (LCSET). \nIf the ambient temperature falls below the pour point, the oil loses its ability to circulate properly. \nSince oil circulation is responsible for carrying heat away from the transformer windings, poor flow \ncan lead to inadequate cooling and possible overheating. Therefore, transformers installed in cold",
+      "index": 48,
+      "metadata": {
+        "page": 10
+      }
+    },
+    {
+      "text": "regions often require suitable heating arrangements before energization. \n \n2.5. Flash Point \nThe flash point is the lowest temperature at which the vapours produced by transformer oil ignite \nmomentarily when exposed to an external ignition source under specified conditions. \nIS 335 refers to IS 1448 (Part 21):2019 for the determination of flash point. For transformer oil, the \nflash point should not be less than 135°C.",
+      "index": 49,
+      "metadata": {
+        "page": 10
+      }
+    },
+    {
+      "text": "flash point should not be less than 135°C. \nSince transformers operate continuously under varying loading conditions, the flash point is an \nimportant safety parameter. A higher flash point reduces the possibility of fire and allows the \ntransformer to operate safely at elevated temperatures. \n \n2.6. Acidity \nFresh transformer oil should be chemically neutral and free from acidic compounds. \nDuring service, oxidation gradually produces organic acids which attack metallic parts and cellulose",
+      "index": 50,
+      "metadata": {
+        "page": 10
+      }
+    },
+    {
+      "text": "insulation inside the transformer. These acids also accelerate sludge formation, further reducing heat \ntransfer. \nAccording to IS 335, the maximum permissible acidity of unused transformer oil is 0.01 mg KOH per \ngram of oil. \nMaintaining low acidity therefore helps preserve the insulation system, minimizes corrosion, and \nincreases transformer life.",
+      "index": 51,
+      "metadata": {
+        "page": 10
+      }
+    },
+    {
+      "text": "2.7. Dielectric Dissipation Factor \nThe dielectric dissipation factor, commonly expressed as tan δ (tan delta), is an electrical property \nthat indicates the dielectric losses occurring within transformer oil when it is subjected to an \nalternating electric field. \nTo measure this property, the transformer oil is placed between two metallic electrodes, thereby \nforming the dielectric of a capacitor. An alternating voltage of specified frequency is then applied",
+      "index": 52,
+      "metadata": {
+        "page": 11
+      }
+    },
+    {
+      "text": "across the electrodes. In an ideal dielectric, the resulting current would lead the applied voltage by \nexactly 90°. However, because transformer oil possesses a small amount of electrical loss due to \nmolecular polarization, moisture, ageing products, and other contaminants, the phase angle becomes \nslightly less than 90°. The angle by which the phase difference deviates from 90° is called the loss \nangle (δ).",
+      "index": 53,
+      "metadata": {
+        "page": 11
+      }
+    },
+    {
+      "text": "angle (δ). \nThe dielectric dissipation factor, denoted by tan δ, is defined as the tangent of this loss angle. A small \nvalue of tan δ indicates that very little electrical energy is dissipated as heat within the oil, whereas a \nlarger value indicates increased dielectric losses caused by contamination or deterioration of the \ninsulating oil. \nAccording to IS 335:2018, the dielectric dissipation factor of unused transformer oil should not exceed",
+      "index": 54,
+      "metadata": {
+        "page": 11
+      }
+    },
+    {
+      "text": "0.005 at 90°C. Since dielectric losses increase as the oil deteriorates, tan δ serves as an important \nindicator of the overall condition and ageing of transformer oil. \nFrom Figure 2.7, it can be seen that the dielectric dissipation factor, tan δ, is equal to the ratio of the \nresistive current (IIRR) to the capacitive current (IICC). Thus, tan δ provides a direct measure of the \nresistive losses occurring within the transformer oil when it is subjected to an alternating electric field.",
+      "index": 55,
+      "metadata": {
+        "page": 11
+      }
+    },
+    {
+      "text": "As the value of tan δ increases, a larger portion of the electrical energy is dissipated as heat inside the \noil instead of being stored and released by the dielectric. Consequently, a high dielectric dissipation \nfactor leads to additional heating of the transformer oil, increases dielectric power losses, and \nindicates deterioration of the insulating properties due to moisture, oxidation products, or other \ncontaminants.",
+      "index": 56,
+      "metadata": {
+        "page": 11
+      }
+    },
+    {
+      "text": "contaminants. \n  \n \nFigure 2.7. Showing the loss angle in the case of lossy transformer oil. \n \n2.8. Breakdown Voltage of Transformer Oil \nAmong all the properties discussed so far, the breakdown voltage (BDV) is one of the most important \nelectrical properties of transformer oil. \nBreakdown voltage represents the maximum voltage that transformer oil can withstand before \nelectrical insulation fails and a conducting path is formed between two electrodes immersed in the \noil.",
+      "index": 57,
+      "metadata": {
+        "page": 11
+      }
+    },
+    {
+      "text": "oil. \nThe breakdown voltage is therefore a direct measure of the dielectric strength of transformer oil. \nClean, dry oil generally exhibits high breakdown voltage, whereas moisture, suspended impurities, \ndissolved gases and ageing products reduce its dielectric strength considerably.",
+      "index": 58,
+      "metadata": {
+        "page": 11
+      }
+    },
+    {
+      "text": "For fresh transformer oil, the breakdown voltage generally lies between 30 kV and more than 70 kV, \ndepending on the quality and condition of the oil. \nSince the breakdown voltage test is simple, quick and highly sensitive to contamination, it is widely \nused as a routine field test for deciding whether transformer oil requires filtration, treatment or \nreplacement. \n \n2.9. Standard for Breakdown Voltage Test",
+      "index": 59,
+      "metadata": {
+        "page": 12
+      }
+    },
+    {
+      "text": "2.9. Standard for Breakdown Voltage Test \nIn the previous section, it was seen that breakdown voltage is one of the important electrical \nproperties specified by IS 335:2018. However, this raises another important question: How is this \nproperty actually measured? \nIS 335 specifies what properties transformer oil should possess, the acceptable limits of those \nproperties, and their significance. Since a large number of physical, chemical, and electrical properties",
+      "index": 60,
+      "metadata": {
+        "page": 12
+      }
+    },
+    {
+      "text": "are covered in a single standard, it is not practical for IS 335 to describe the detailed testing procedure \nfor every individual property. \nInstead, for each property, IS 335 refers to another Indian Standard that contains the complete test \nmethod. Thus, IS 335 acts as a master specification, while the detailed experimental procedures are \ndescribed separately in dedicated testing standards. This approach avoids unnecessary repetition and",
+      "index": 61,
+      "metadata": {
+        "page": 12
+      }
+    },
+    {
+      "text": "allows each test method to be updated independently whenever required. \nFor example, IS 335 specifies that transformer oil must possess an adequate breakdown voltage and \nindicates the acceptable values. However, the detailed procedure for measuring breakdown voltage—\nincluding the test apparatus, electrode dimensions, electrode spacing, rate of voltage rise, number of \ntest repetitions, and precautions—is given in IS 6792:2017, titled \"Insulating Liquids—Determination",
+      "index": 62,
+      "metadata": {
+        "page": 12
+      }
+    },
+    {
+      "text": "of Breakdown Voltage at Power Frequency—Test Method.\" \nIn this laboratory experiment, the breakdown voltage of transformer oil will therefore be determined \nby following the procedure specified in IS 6792:2017, while the measured results will be interpreted \nwith reference to the requirements specified in IS 335:2018. \n \n2.10. Test Cell Used for Breakdown Voltage Measurement \nThe breakdown voltage test is performed using a specially designed test cell containing a pair of",
+      "index": 63,
+      "metadata": {
+        "page": 12
+      }
+    },
+    {
+      "text": "metallic electrodes immersed in transformer oil. \n \nFigure 2.10. Standard oil test cell showing spherical electrodes used for breakdown voltage \nmeasurement. \n \nAccording to IS 6792, the test cell shall be made of a transparent electrically insulating and chemically \ninert material. The cell capacity should lie between 350 mL and 600 mL, and no part of either electrode",
+      "index": 64,
+      "metadata": {
+        "page": 12
+      }
+    },
+    {
+      "text": "should be closer than 12 mm to the cell wall. The spacing between the electrodes shall be maintained \nat 2.50 ± 0.05 mm. \nThe standard permits the use of either hemispherical electrodes or spherical electrodes made of \nbrass, bronze or austenitic stainless steel. Both types produce a nearly uniform electric field suitable \nfor dielectric strength testing. \nIn the present laboratory experiment, spherical electrodes will be used for determining the \nbreakdown voltage of transformer oil.",
+      "index": 65,
+      "metadata": {
+        "page": 13
+      }
+    },
+    {
+      "text": "Chapter 3 \nBreakdown Voltage Test Set \n \n3.1. Need for a Breakdown Voltage Test Set \nIn the previous chapter, it was seen that the breakdown voltage of transformer oil is determined \naccording to IS 6792:2017. One of the important requirements specified by this standard is that the \napplied voltage should increase uniformly at a rate of approximately 2 ± 0.2 kV/s, starting from zero \nuntil electrical breakdown occurs.",
+      "index": 66,
+      "metadata": {
+        "page": 14
+      }
+    },
+    {
+      "text": "until electrical breakdown occurs. \nMaintaining such a constant rate of voltage rise is essential because the measured breakdown voltage \ndepends upon the rate at which the voltage is applied. If the voltage is increased too rapidly or too \nslowly, the breakdown voltage obtained may not represent the true dielectric strength of the \ninsulating oil. Therefore, the standard prescribes a fixed rate of voltage rise so that test results",
+      "index": 67,
+      "metadata": {
+        "page": 14
+      }
+    },
+    {
+      "text": "obtained at different laboratories remain consistent and comparable. \nIn practice, however, it is practically impossible for an operator to increase the voltage manually at \nsuch a precise and uniform rate. Moreover, the test involves voltages as high as 100 kV, making \nmanual operation unsafe. \nTo overcome these difficulties, a specially designed oil breakdown voltage test set is employed. The",
+      "index": 68,
+      "metadata": {
+        "page": 14
+      }
+    },
+    {
+      "text": "test set automatically raises the voltage at the specified rate, measures the applied voltage, detects \nthe occurrence of breakdown, disconnects the supply immediately after breakdown, and allows the \nbreakdown voltage to be recorded safely. \nThe operation of this equipment can be understood by studying its major functional blocks. \n \n3.2. Functional Blocks of the Oil Breakdown Voltage Test Set \n \n \nFigure 3.2. Functional schematic of the oil breakdown voltage test set.",
+      "index": 69,
+      "metadata": {
+        "page": 14
+      }
+    },
+    {
+      "text": "The oil breakdown voltage test set consists of several electrical and mechanical components working \ntogether to perform the breakdown voltage test accurately and safely. Although the machine appears \nto be a single unit externally, it actually consists of several interconnected circuits, each performing a \nspecific function. \n \nIf the schematic of the oil test set is examined carefully, it can be seen that the secondary winding of",
+      "index": 70,
+      "metadata": {
+        "page": 15
+      }
+    },
+    {
+      "text": "the high-voltage transformer is not connected in the conventional manner. Instead of using a single \nsecondary winding with one end earthed, the transformer has a centre-tapped secondary winding, \nwith the centre tap connected to earth and the two ends connected to the test cell. \nSuppose the transformer is designed to produce an output voltage of 100 kV. Since the secondary \nwinding is centre-tapped, each half of the winding develops only 50 kV with respect to earth. Thus,",
+      "index": 71,
+      "metadata": {
+        "page": 15
+      }
+    },
+    {
+      "text": "although the voltage between the two terminals is 100 kV, the maximum voltage that any winding \ninsulation has to withstand with respect to earth is only 50 kV. \nAs discussed in high-voltage engineering, the cost of insulation increases approximately as the cube \nof the operating voltage. If the insulation cost for a 50 kV winding is assumed to be x, then the \ninsulation cost for a conventional single 100 kV winding would be \n൬100\n50 ൰\n3\nxx= 23xx= 8xx.",
+      "index": 72,
+      "metadata": {
+        "page": 15
+      }
+    },
+    {
+      "text": "൬100\n50 ൰\n3\nxx= 23xx= 8xx. \n \nIn the centre-tapped arrangement, however, there are two 50 kV windings, each requiring insulation \ncosting x. Therefore, the total insulation cost becomes \nxx+ xx= 2xx. \n \nThus, by using a centre-tapped secondary winding and earthing its centre, the insulation cost is \nreduced from 8x to 2x, resulting in a saving of 6x, or approximately 75% of the insulation cost. This",
+      "index": 73,
+      "metadata": {
+        "page": 15
+      }
+    },
+    {
+      "text": "substantial reduction is the principal reason why high-voltage testing transformers are almost always \ndesigned with a centre-earthed secondary winding. \n  \nFor ease of understanding, the test set may be divided into three major functional systems: \nHigh-voltage generation system  \nMeasurement system  \nProtection and control system  \nEach of these systems is discussed in the following sections. \n \n3.3. High Voltage Generation System",
+      "index": 74,
+      "metadata": {
+        "page": 15
+      }
+    },
+    {
+      "text": "3.3. High Voltage Generation System \nThe purpose of the high-voltage generation system is to produce a continuously increasing high \nvoltage that is applied across the electrodes immersed in transformer oil. The generated voltage must \nincrease uniformly until electrical breakdown occurs. \nThe high-voltage generation system mainly consists of a motorized variac and a high-voltage step-up \ntransformer. \n \n3.3.1. Motorized Variac",
+      "index": 75,
+      "metadata": {
+        "page": 15
+      }
+    },
+    {
+      "text": "transformer. \n \n3.3.1. Motorized Variac \nThe motorized variac is a variable autotransformer whose output voltage can be increased smoothly \nfrom zero to approximately 230 V. Unlike manually operated variacs, the motorized variac is driven by \nan electric motor that rotates at a constant speed. Consequently, the output voltage increases \nuniformly with time. \nThe voltage rise is adjusted such that the corresponding output of the high-voltage transformer",
+      "index": 76,
+      "metadata": {
+        "page": 15
+      }
+    },
+    {
+      "text": "increases at approximately 2 kV/s, as specified in IS 6792. This ensures that the dielectric strength \nmeasured during the experiment is accurate and reproducible. \nThe motorized variac is operated using the increase and decrease controls provided on the test set.",
+      "index": 77,
+      "metadata": {
+        "page": 16
+      }
+    },
+    {
+      "text": "Figure 3.3.1. Motorized variac used for producing a uniform rate of voltage rise. \n3.3.2. High Voltage Step-up Transformer \nThe high-voltage transformer is the heart of the breakdown voltage test set. Its function is to step up \nthe low voltage supplied by the motorized variac to the high voltage required for testing transformer \noil. \nThe transformer used in the test set has a rating of approximately 230 V / 100 kV, 100 mA. Since the",
+      "index": 78,
+      "metadata": {
+        "page": 16
+      }
+    },
+    {
+      "text": "transformer operates on the principle of electromagnetic induction, the output voltage is directly \nproportional to the input voltage supplied by the variac. For example, if the variac supplies \napproximately 115 V, the transformer produces an output voltage of about 50 kV. \nThe secondary winding of the transformer is centre-earthed, so that only half of the total output \nvoltage appears with respect to earth at each terminal. Centre grounding considerably reduces the",
+      "index": 79,
+      "metadata": {
+        "page": 16
+      }
+    },
+    {
+      "text": "insulation requirement of the transformer and improves the overall safety of the equipment. \n \nFigure 3.3.2. High-voltage step-up transformer used in the oil breakdown voltage test set. \n \n3.4. Protection System \nDuring normal operation, transformer oil behaves as an excellent electrical insulator. However, at the \ninstant of breakdown, the insulating oil suddenly becomes highly conducting and a very large current \nflows through the circuit.",
+      "index": 80,
+      "metadata": {
+        "page": 16
+      }
+    },
+    {
+      "text": "flows through the circuit. \nIf this current is not interrupted immediately, it may damage the transformer, electrodes and \nassociated electrical components. Therefore, the test set incorporates several protective devices that \ndisconnect the high-voltage supply immediately after breakdown. \n \n3.4.1. Over Current Relay (OCR) \nThe over current relay (OCR) coil is connected in series with the high-voltage circuit. Under normal \noperating conditions, only a very small current flows through the oil.",
+      "index": 81,
+      "metadata": {
+        "page": 16
+      }
+    },
+    {
+      "text": "When electrical breakdown occurs, the oil momentarily behaves almost like a short circuit. \nConsequently, the current rises abruptly and energizes the OCR. The relay then trips the circuit, \ndisconnecting the high-voltage supply and protecting the equipment from damage. \n \nFigure 3.4.1. Over current relay used for protection during oil breakdown.",
+      "index": 82,
+      "metadata": {
+        "page": 16
+      }
+    },
+    {
+      "text": "3.4.2. Contactor \nThe contactor is an electromagnetically operated switch that controls the main power supplied to the \ntest set. \nWhenever the ON switch is pressed, the contactor closes and energizes the machine. Conversely, \noperation of the OFF switch, OCR, or any safety interlock de-energizes the contactor, thereby \ndisconnecting the entire power circuit. \nThus, the contactor serves as the main switching device of the oil breakdown voltage test set.",
+      "index": 83,
+      "metadata": {
+        "page": 17
+      }
+    },
+    {
+      "text": "Figure 3.4.2. Electromagnetic contactor controlling the power supplied to the test set. \n \n3.5. Control System \nBesides generating high voltage, the test set must also ensure safe and convenient operation. Several \ncontrol switches and electrical interlocks are therefore incorporated into the control circuit. \nThese switches not only simplify operation but also prevent accidental energization of the high-\nvoltage system. \n \n3.5.1 ON Switch",
+      "index": 84,
+      "metadata": {
+        "page": 17
+      }
+    },
+    {
+      "text": "voltage system. \n \n3.5.1 ON Switch \nThe ON switch momentarily energizes the contactor coil and starts the test set. Once the contactor \ncloses, its auxiliary contact maintains the supply even after the ON switch is released. \n \nFigure 3.5.1. ON switch used to energize the oil test set. \n \n3.5.2. OFF Switch \nThe OFF switch momentarily interrupts the contactor coil circuit. This de-energizes the contactor and \ndisconnects the entire machine from the supply.",
+      "index": 85,
+      "metadata": {
+        "page": 17
+      }
+    },
+    {
+      "text": "disconnects the entire machine from the supply. \n \nFigure 3.5.2. OFF switch used to disconnect the oil test set. \n \n3.5.3. Door Safety Switch \nSince the equipment operates at very high voltages, accidental access to the test chamber during \noperation must be prevented. \nThe upper door of the test set therefore incorporates safety switches. If the door is opened while the \nmachine is energized, these switches immediately disconnect the contactor coil, thereby switching off",
+      "index": 86,
+      "metadata": {
+        "page": 17
+      }
+    },
+    {
+      "text": "the high-voltage supply. \nThis arrangement protects the operator from accidental electric shock.",
+      "index": 87,
+      "metadata": {
+        "page": 18
+      }
+    },
+    {
+      "text": "Figure 3.5.3. Door safety switch preventing operation when the test chamber is open. \n \n3.5.4. OCR Switch \nThe OCR switch is mechanically operated by the over current relay whenever electrical breakdown \noccurs. It immediately disconnects the contactor coil, causing the machine to trip automatically. \nThus, the machine is automatically switched off immediately after oil breakdown. \n \nFigure 3.5.4. OCR switch used for automatic tripping after breakdown. \n \n3.5.5. Zero Switch",
+      "index": 88,
+      "metadata": {
+        "page": 18
+      }
+    },
+    {
+      "text": "3.5.5. Zero Switch \nThe zero switch ensures that the motorized variac is in its zero-voltage position before the test set can \nbe energized. \nThis prevents accidental application of high voltage immediately after switching on the equipment. \nOnce the contactor is energized, its auxiliary contact bypasses the zero switch, allowing normal \noperation until breakdown occurs. \nThe zero switch therefore serves as an important safety interlock.",
+      "index": 89,
+      "metadata": {
+        "page": 18
+      }
+    },
+    {
+      "text": "Figure 3.5.5. Zero switch ensuring safe energization of the test set. \n \n3.5.6. Memory Switch \nImmediately after electrical breakdown, the OCR trips the machine and the variac voltage returns to \nzero. Consequently, the voltmeter also returns to zero, making it impossible to observe the breakdown \nvoltage. \nTo overcome this difficulty, the machine incorporates a memory switch. After breakdown, pressing",
+      "index": 90,
+      "metadata": {
+        "page": 18
+      }
+    },
+    {
+      "text": "the memory switch reconnects the voltmeter to the variac output without energizing the high-voltage \ntransformer. The voltmeter therefore indicates the voltage that existed at the instant of breakdown. \nThis arrangement allows the breakdown voltage to be read safely even after the machine has been \nswitched off.",
+      "index": 91,
+      "metadata": {
+        "page": 19
+      }
+    },
+    {
+      "text": "Figure 3.5.6. Memory switch used for recalling the breakdown voltage after tripping. \n \n3.6. Measurement System \nThe applied voltage must be measured accurately throughout the test in order to determine the \nbreakdown voltage of the oil. \nInstead of measuring the extremely high secondary voltage directly, the voltmeter is connected to the \nprimary side of the high-voltage transformer. The instrument is calibrated in terms of the",
+      "index": 92,
+      "metadata": {
+        "page": 19
+      }
+    },
+    {
+      "text": "corresponding secondary voltage and therefore indicates the applied breakdown voltage directly in \nkV (rms). \nThis arrangement eliminates the need for an expensive high-voltage measuring instrument while still \nproviding accurate measurement of breakdown voltage. \nFigure 3.6. Voltmeter calibrated to indicate the transformer secondary voltage. \n \n3.7. Complete Oil Breakdown Voltage Test Set \nAfter understanding the individual functional blocks, it becomes easier to identify them on the actual",
+      "index": 93,
+      "metadata": {
+        "page": 19
+      }
+    },
+    {
+      "text": "laboratory equipment. The complete oil breakdown voltage test set integrates the high-voltage \ngeneration system, protection system, control system and measurement system into a single enclosed \nunit. \nThe enclosure not only protects the internal electrical components but also prevents accidental \ncontact with high-voltage parts during operation. The oil-filled test cell is placed inside the chamber,",
+      "index": 94,
+      "metadata": {
+        "page": 19
+      }
+    },
+    {
+      "text": "where the breakdown voltage test is carried out safely according to the procedure specified in IS \n6792:2017. \n          \n \nFigure 3.7. Photograph of the oil breakdown voltage test set used for determination of transformer \noil breakdown voltage.",
+      "index": 95,
+      "metadata": {
+        "page": 20
+      }
+    },
+    {
+      "text": "Chapter 4 \nExperimental Procedure for Breakdown Voltage Test \n \n4.1 Introduction \nIn the previous chapter, the construction and operation of the oil breakdown voltage test set were \ndiscussed. The machine automatically generates the high voltage, raises it at the specified rate, \nmeasures the applied voltage, and disconnects the circuit immediately after breakdown. \nThe next step is to understand how the breakdown voltage test is performed according to IS \n6792:2017.",
+      "index": 96,
+      "metadata": {
+        "page": 20
+      }
+    },
+    {
+      "text": "6792:2017. \nAlthough the experiment appears simple, every step of the testing procedure has been carefully \nstandardized. The specified procedure minimizes experimental errors and ensures that the measured \nbreakdown voltage truly represents the dielectric strength of the transformer oil. If the procedure is \nnot followed correctly, identical oil samples tested in different laboratories may produce significantly \ndifferent results. \n \n4.2 Preparation of the Oil Sample",
+      "index": 97,
+      "metadata": {
+        "page": 20
+      }
+    },
+    {
+      "text": "4.2 Preparation of the Oil Sample \nThe transformer oil sample is first poured carefully into the clean and dry test cell until the electrodes \nare completely immersed. \nImmediately after pouring, numerous tiny air bubbles become trapped inside the oil due to turbulence \nduring filling. If voltage is applied immediately, these bubbles produce regions of lower dielectric \nstrength and may initiate premature breakdown.",
+      "index": 98,
+      "metadata": {
+        "page": 20
+      }
+    },
+    {
+      "text": "strength and may initiate premature breakdown. \nTherefore, IS 6792 recommends allowing the oil to remain undisturbed for sufficient time so that all \nentrapped air bubbles escape naturally before the test is started. \nThe oil-filled test cell is then carefully placed inside the oil test set, and the safety enclosure is closed \nbefore energizing the equipment. \n \n4.3 Application of High Voltage \nAfter ensuring that the variac is in the zero position, the machine is switched ON.",
+      "index": 99,
+      "metadata": {
+        "page": 20
+      }
+    },
+    {
+      "text": "The motorized variac automatically increases the voltage at a constant rate of approximately 2 ± 0.2 \nkV/s, exactly as specified by IS 6792. \nAs the voltage rises, the electric field between the two spherical electrodes also increases \ncontinuously. Initially, transformer oil behaves as an excellent insulator and only an extremely small \nleakage current flows through it. \nWhen the electric field exceeds the dielectric strength of the oil, complete electrical breakdown occurs",
+      "index": 100,
+      "metadata": {
+        "page": 20
+      }
+    },
+    {
+      "text": "between the electrodes. \nThe sudden increase in current is detected by the over-current relay, which immediately trips the \ncontactor and disconnects the high-voltage supply. \nThe breakdown voltage is then read using the memory switch discussed in the previous chapter. \n \n4.4 Transient Breakdown \nNot every visible spark between the electrodes represents the actual breakdown voltage of the \ntransformer oil.",
+      "index": 101,
+      "metadata": {
+        "page": 20
+      }
+    },
+    {
+      "text": "transformer oil. \nAs discussed in Chapter 1, transformer oil may contain suspended water droplets, cellulose fibres, \ncotton fibres, or other impurities. Under the influence of the electric field, these impurities gradually \nalign themselves between the electrodes and may momentarily bridge the electrode gap. \nThis temporary conducting path may produce a small spark known as a transient breakdown.",
+      "index": 102,
+      "metadata": {
+        "page": 20
+      }
+    },
+    {
+      "text": "Since the impurity bridge is extremely weak, it is immediately destroyed by the heat produced during \nthe discharge. The insulating property of the oil is therefore restored almost instantaneously, and the \ncurrent falls back to its normal value without causing complete electrical breakdown.",
+      "index": 103,
+      "metadata": {
+        "page": 21
+      }
+    },
+    {
+      "text": "Because the duration of the transient current is extremely short, the over-current relay does not \nreceive sufficient time to operate. Consequently, the machine does not trip during a transient \nbreakdown, and the voltage continues to increase automatically. \nThus, transient breakdowns are self-restoring discharges and should not be mistaken for the actual \ndielectric failure of the insulating oil. \n \nFigure 4.4. Transient breakdown caused by suspended impurities bridging the electrode gap.",
+      "index": 104,
+      "metadata": {
+        "page": 21
+      }
+    },
+    {
+      "text": "4.5 Why Transient Breakdowns are Ignored \nIS 6792 specifically requires that transient breakdowns be ignored during the test. \nThis is because transient discharges are caused by local impurities rather than by complete failure of \nthe insulating oil. Recording the voltage corresponding to a transient spark would therefore \nunderestimate the true dielectric strength of the oil. \nOnly the voltage at which a complete breakdown occurs is considered the breakdown voltage of the \noil sample.",
+      "index": 105,
+      "metadata": {
+        "page": 21
+      }
+    },
+    {
+      "text": "oil sample. \nA complete breakdown is characterized by a sustained conducting path between the electrodes, a \nsudden rise in current, and automatic tripping of the test set by the over-current relay. \n \n4.6 Number of Breakdown Tests \nIS 6792 recommends that the breakdown voltage be measured six times on the same oil filling. \nAfter every complete breakdown, a waiting period of at least two minutes is allowed before the next",
+      "index": 106,
+      "metadata": {
+        "page": 21
+      }
+    },
+    {
+      "text": "reading is taken. This interval permits the ionized oil to recover its insulating properties and allows \nany gas bubbles produced during breakdown to disappear. \nThe average of the six measured values is taken as the breakdown voltage of the oil sample. \nMultiple observations reduce the influence of random variations and provide a more reliable estimate \nof the dielectric strength of the insulating oil. \n \n4.7 Excessive Transient Breakdowns",
+      "index": 107,
+      "metadata": {
+        "page": 21
+      }
+    },
+    {
+      "text": "4.7 Excessive Transient Breakdowns \nAlthough occasional transient breakdowns are expected in practical transformer oil, an excessive \nnumber of transient discharges indicates that the oil contains a significant quantity of suspended \nimpurities or moisture.",
+      "index": 108,
+      "metadata": {
+        "page": 22
+      }
+    },
+    {
+      "text": "According to IS 6792, if more than two transient breakdowns occur during any one determination \nbefore a complete breakdown is obtained, the test result may no longer represent the true dielectric \nstrength of the oil. \nIn such a situation, the test should be discontinued and a fresh set of six observations should be \nperformed using a newly prepared oil sample after ensuring that the test cell is clean.",
+      "index": 109,
+      "metadata": {
+        "page": 22
+      }
+    },
+    {
+      "text": "Frequent transient breakdowns therefore indicate poor oil condition and possible contamination by \nmoisture, fibres, or other suspended particles. \n \n4.8 Interpretation of Test Results \nThe measured breakdown voltage provides valuable information regarding the condition of \ntransformer oil. \nA high breakdown voltage indicates that the oil is clean, dry, and possesses good insulating properties. \nA reduction in breakdown voltage generally indicates the presence of moisture, suspended impurities,",
+      "index": 110,
+      "metadata": {
+        "page": 22
+      }
+    },
+    {
+      "text": "dissolved gases, or ageing products. \nIf the average breakdown voltage is close to the lower acceptable limit, the oil should be subjected to \nsuitable treatment such as filtration, vacuum dehydration, or reprocessing before further use. \nIf the breakdown voltage remains low even after treatment, the insulating oil has deteriorated beyond \nrecovery and should be replaced. \nThus, the breakdown voltage test serves as a rapid and effective method for assessing the",
+      "index": 111,
+      "metadata": {
+        "page": 22
+      }
+    },
+    {
+      "text": "serviceability of transformer oil. \n \n4.9 Significance of the Experiment \nAt first glance, the breakdown voltage experiment may appear to be a simple laboratory exercise. \nHowever, its practical importance is considerable. \nPower transformers used in generating stations, transmission networks, industries, and distribution \nsystems operate continuously under high electrical stress. Failure of transformer insulation can lead",
+      "index": 112,
+      "metadata": {
+        "page": 22
+      }
+    },
+    {
+      "text": "to prolonged power outages, expensive repairs, equipment replacement, and serious safety hazards. \nPeriodic determination of the breakdown voltage enables maintenance engineers to identify \ndeterioration of transformer oil before catastrophic failure occurs. The test assists in deciding whether \nthe oil can continue in service, requires filtration or vacuum treatment, or should be completely \nreplaced.",
+      "index": 113,
+      "metadata": {
+        "page": 22
+      }
+    },
+    {
+      "text": "replaced. \nSince the test is simple, economical, and highly sensitive to moisture and contamination, it has become \none of the most widely performed routine maintenance tests on oil-filled electrical equipment \nthroughout the world. \nThus, the knowledge gained from this experiment extends far beyond the laboratory. It forms the \nbasis of condition monitoring, preventive maintenance, and reliability assessment of high-voltage \ntransformers used in modern power systems. \n \n4.10 Chapter Summary",
+      "index": 114,
+      "metadata": {
+        "page": 22
+      }
+    },
+    {
+      "text": "4.10 Chapter Summary \nIn this chapter, the standardized procedure for determining the breakdown voltage of transformer oil \naccording to IS 6792:2017 has been discussed. The preparation of the oil sample, application of \nvoltage, occurrence of transient and complete breakdowns, interpretation of results, and significance \nof repeated observations have been explained. The scientific reasoning behind each experimental step",
+      "index": 115,
+      "metadata": {
+        "page": 22
+      }
+    },
+    {
+      "text": "demonstrates that the procedure is carefully designed to obtain accurate, repeatable, and meaningful \nmeasurements of the dielectric strength of transformer oil.",
+      "index": 116,
+      "metadata": {
+        "page": 22
+      }
+    }
+  ],
+  "metadata": {
+    "filename": "Insulating_Oil_Note.pdf",
+    "file_size": 1449908,
+    "pages": 22,
+    "words": 6898,
+    "characters": 48702,
+    "language": null,
+    "document_type": "pdf",
+    "title": "ca1f8dff8b95442e829f82c4d07e0042",
+    "author": "biswendu chatterjee",
+    "created_at": null,
+    "modified_at": null
+  },
+  "stats": {
+    "pages": 22,
+    "words": 6898,
+    "characters": 48702,
+    "chunks_created": 117,
+    "processing_time": 0.4652751999965403,
+    "ocr_used": false,
+    "cleaning_time": 0.06645430000207853,
+    "chunking_time": 0.009350700012873858
+  },
+  "warnings": []
+}

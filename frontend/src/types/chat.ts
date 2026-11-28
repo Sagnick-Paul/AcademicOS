@@ -1,5 +1,10 @@
 import type { UUID } from "./api";
 
+export type ChatContextType = {
+  type: "global" | "course" | "document";
+  id: UUID | null;
+};
+
 export type ChatRole = "user" | "assistant" | "system";
 export type RetrievalMode = "semantic" | "hybrid";
 
@@ -7,6 +12,7 @@ export interface ChatMessageSource {
   id: UUID;
   message_id: UUID;
   document_id: UUID;
+  document_title?: string | null;
   chunk_id: string;
   position: number;
   page_number?: number | null;
@@ -82,6 +88,7 @@ export interface ChatResponse {
 export interface SendMessagePayload {
   query: string;
   document_id?: UUID | null;
+  context?: ChatContextType;
   mode?: RetrievalMode;
   top_k?: number;
   score_threshold?: number | null;

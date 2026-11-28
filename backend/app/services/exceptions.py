@@ -27,6 +27,14 @@ class InactiveUserError(Exception):
     the password is correct, but the account has been deactivated."""
 
 
+class InvalidResetTokenError(Exception):
+    """Raised when a password reset token is missing, expired, or already used."""
+
+
+class RateLimitExceededError(Exception):
+    """Raised when too many password reset requests are made for a given identifier."""
+
+
 # ---------- Documents ----------
 
 

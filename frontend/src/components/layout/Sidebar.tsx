@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
-import { cn } from "@/lib/utils";
+import { useRouter, usePathname } from "next/navigation";
+import { cn } from "@/lib/utils/cn";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -11,17 +11,14 @@ interface SidebarProps {
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const router = useRouter();
-  const paths = ["/dashboard", "/courses", "/documents", "/knowledge", "/chat"];
+  const pathname = usePathname();
 
   const navItems = [
     { label: "Dashboard", path: "/dashboard", icon: "📊" },
     { label: "Courses", path: "/courses", icon: "📚" },
     { label: "Documents", path: "/documents", icon: "📄" },
     { label: "Knowledge", path: "/knowledge", icon: "🕸️" },
-    { label: "Chat", path: "/chat", icon: "🤖" },
   ];
-
-  const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/dashboard';
 
   return (
     <>
@@ -35,12 +32,12 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             <div
               key={item.label}
               onClick={() => router.push(item.path)}
-              className={`
-                px-3 py-2 rounded-md text-sm font-medium cursor-pointer transition-all duration-200 flex items-center gap-3
-                ${currentPath === item.path
+              className={cn(
+                "px-3 py-2 rounded-md text-sm font-medium cursor-pointer transition-all duration-200 flex items-center gap-3",
+                pathname === item.path
                   ? "text-[var(--fg-primary)] bg-[var(--bg-surface)] shadow-sm"
-                  : "text-[var(--fg-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--fg-primary)]"}
-              `}
+                  : "text-[var(--fg-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--fg-primary)]"
+              )}
             >
               <span className="text-lg">{item.icon}</span>
               {item.label}
@@ -58,11 +55,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       )}
 
       {/* Mobile Drawer */}
-      <div className={`
-        fixed top-0 left-0 h-full w-72 bg-[var(--bg-surface-alt)] z-50 transition-transform duration-300 ease-in-out transform
-        ${isOpen ? "translate-x-0" : "-translate-x-full"}
-        lg:hidden border-r border-[var(--border)]
-      `}>
+      <div className={cn(
+        "fixed top-0 left-0 h-full w-72 bg-[var(--bg-surface-alt)] z-50 transition-transform duration-300 ease-in-out transform lg:hidden border-r border-[var(--border)]",
+        isOpen ? "translate-x-0" : "-translate-x-full"
+      )}>
         <div className="p-6 flex flex-col gap-8">
           <div className="flex items-center justify-between mb-4">
             <div className="text-xl font-bold tracking-tight text-[var(--fg-primary)]">
@@ -80,12 +76,12 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   router.push(item.path);
                   onClose();
                 }}
-                className={`
-                  px-3 py-2 rounded-md text-sm font-medium cursor-pointer transition-all duration-200 flex items-center gap-3
-                  ${currentPath === item.path
+                className={cn(
+                  "px-3 py-2 rounded-md text-sm font-medium cursor-pointer transition-all duration-200 flex items-center gap-3",
+                  pathname === item.path
                     ? "text-[var(--fg-primary)] bg-[var(--bg-surface)] shadow-sm"
-                    : "text-[var(--fg-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--fg-primary)]"}
-                `}
+                    : "text-[var(--fg-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--fg-primary)]"
+                )}
               >
                 <span className="text-lg">{item.icon}</span>
                 {item.label}

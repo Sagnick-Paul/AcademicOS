@@ -11,7 +11,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.models.document import Document
+from app.db.models.document import Document, DocumentChunk
 from app.db.models.enums import DocumentType, DocumentUploadStatus
 from app.db.repositories.base import BaseRepository
 
@@ -122,3 +122,11 @@ class DocumentRepository(BaseRepository[Document]):
                 "document_metadata": document_metadata,
             },
         )
+
+    async def create_chunks(self, chunks: list[DocumentChunk]) -> None:
+        """Bulk insert document chunks.
+
+        The caller is responsible for flushing/committing the session.
+        """
+        self.session.add_all(chunks)
+

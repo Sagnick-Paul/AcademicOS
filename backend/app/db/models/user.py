@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, List
 
-from sqlalchemy import Boolean, String
+from sqlalchemy import Boolean, String, Integer
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin, UUIDPKMixin
@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from app.db.models.chat import ChatSession
     from app.db.models.course import Course
     from app.db.models.document import Document
+    from app.db.models.password_reset import PasswordReset
 
 
 class User(UUIDPKMixin, TimestampMixin, Base):
@@ -45,6 +46,9 @@ class User(UUIDPKMixin, TimestampMixin, Base):
     is_verified: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default="false"
     )
+    token_version: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, server_default="1"
+    )
 
     # Relationships
     # `cascade="all, delete-orphan"` enforces ownership semantics:
@@ -63,6 +67,13 @@ class User(UUIDPKMixin, TimestampMixin, Base):
     )
     chat_sessions: Mapped[List["ChatSession"]] = relationship(
         "ChatSession",
+        back_populates="user",
+        cascade="all, delete-orphan",
+        lazy="selectin",
+    )
+
+    password_resets: Mapped[List["PasswordReset"]] = relationship(
+        "PasswordReset",
         back_populates="user",
         cascade="all, delete-orphan",
         lazy="selectin",
